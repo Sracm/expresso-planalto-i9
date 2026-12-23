@@ -75,16 +75,16 @@
       </button>
 
       <!-- Direct Presentation Shortcuts organized by Day & Integration Manager -->
-      <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-0.5">
-        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Visão Diretor</a>
-        <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Capa</button>
-        <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Por Dia</button>
-        <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">21/12 · Simoni</button>
-        <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Gabi (i9)</button>
-        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">🤖 22/12 · RPA</button>
-        <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Disciplinar</button>
-        <button data-nav="leticia" onclick="goTo(14)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22–23/12 · Letícia</button>
-        <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Plano &amp; 08/01</button>
+      <nav class="flex flex-wrap items-center justify-center gap-1 py-0.5">
+        <a href="index.html" class="px-2 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Caderno</a>
+        <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Capa</button>
+        <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Por Dia</button>
+        <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">21/12 Simoni</button>
+        <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22/12 Gabi</button>
+        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">🤖 RPA</button>
+        <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Disciplinar</button>
+        <button data-nav="leticia" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">23/12 Letícia</button>
+        <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Plano</button>
       </nav>
 
       <!-- Clean Prev/Next + Index -->
@@ -1249,12 +1249,16 @@ function render() {
     const isAct = key === activeNav;
     if (key === 'rpa') {
       btn.className = isAct
-        ? 'nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition'
-        : 'nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition';
+        ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition'
+        : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition';
+    } else if (key === 'leticia') {
+      btn.className = isAct
+        ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-amber-500 bg-amber-500 text-white shadow-sm transition'
+        : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
     } else {
       btn.className = isAct
-        ? 'nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
-        : 'nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+        ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+        : 'nav-pill px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
     }
   });
 
