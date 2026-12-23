@@ -83,6 +83,7 @@
         <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Gabi (i9)</button>
         <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">🤖 22/12 · RPA</button>
         <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Disciplinar</button>
+        <button data-nav="leticia" onclick="goTo(14)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22–23/12 · Letícia</button>
         <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Plano &amp; 08/01</button>
       </nav>
 
@@ -1090,6 +1091,7 @@ function s14() {
           <div class="p-3.5 rounded-xl border border-slate-200"><strong>Simoni (Folha)</strong><p class="text-slate-600 mt-1">Conferência PDF × CSV e correção cirúrgica.</p></div>
           <div class="p-3.5 rounded-xl border border-slate-200"><strong>Gabi (DP / Ponto)</strong><p class="text-slate-600 mt-1">Valida Atestados e aprova Advertências.</p></div>
           <div class="p-3.5 rounded-xl border border-slate-200"><strong>Gestores de Operação</strong><p class="text-slate-600 mt-1">Lançam ocorrências com foto no i9.</p></div>
+          <div class="p-3.5 rounded-xl border border-amber-300 bg-amber-50/70"><strong class="text-amber-950">Letícia (Caixa / DRE / RGI)</strong><p class="text-slate-700 mt-1">Processo operacional e ativo; atenção na <strong>conciliação diária manual</strong> (motorista, dia e valor).</p></div>
         </div>
 
         <div class="space-y-2.5">
@@ -1098,17 +1100,19 @@ function s14() {
           <div class="p-3.5 rounded-xl bg-[#0b2244] text-white"><strong>Base Unificada (100%)</strong><p class="text-slate-300 mt-1">Motoristas + Equipe Interna (LGPD).</p></div>
           <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">Atestados + Sugestão RPA</strong><p class="text-slate-600 mt-1">IA + Trava Gabi → Robô no Transnet Web.</p></div>
           <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40"><strong class="text-indigo-800">Advertências &amp; BI</strong><p class="text-slate-600 mt-1">Foto obrigatória + painel de reincidências.</p></div>
+          <div class="p-3.5 rounded-xl border border-dashed border-amber-400 bg-amber-50/60"><strong class="text-amber-900">Conciliação Diária (Em Análise · 1 Dia)</strong><p class="text-slate-700 mt-1">Imersão prática de 1 dia com a Letícia para propor melhoria ou automação.</p></div>
         </div>
 
         <div class="flex flex-col space-y-2.5">
           <div class="py-2 px-3 rounded-xl bg-[#0b2244] text-white font-extrabold text-center">3. TRANSNET (ERP)</div>
           <div class="flex-1 p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col justify-between gap-3 text-center">
-            <div><div class="text-lg font-black tracking-wide">TRANSNET</div><div class="text-cyan-300 font-bold">ERP CENTRAL · FOLHA &amp; PONTO</div></div>
+            <div><div class="text-lg font-black tracking-wide">TRANSNET</div><div class="text-cyan-300 font-bold">ERP CENTRAL · FOLHA, PONTO &amp; FIN.</div></div>
             <div class="space-y-2">
               <div class="p-2.5 rounded-xl bg-white/10">← Envia PDF + CSV e Cadastro</div>
               <div class="p-2.5 rounded-xl bg-white/10">→ Recebe Atestados (RPA) e Advertências</div>
+              <div class="p-2.5 rounded-xl bg-amber-400/15 border border-amber-300/40 text-amber-200">⇄ Caixa, DRE/RGI &amp; Conciliação Diária (1 dia p/ diagnóstico)</div>
             </div>
-            <div class="text-slate-300">Folha e Ponto continuam no Transnet; o i9 automatiza a rotina.</div>
+            <div class="text-slate-300">Folha, Ponto e Financeiro continuam no Transnet; o i9 automatiza a rotina.</div>
           </div>
         </div>
 
@@ -1117,6 +1121,7 @@ function s14() {
           <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">Fechamento Ágil</strong><p class="text-slate-600 mt-1">Divergências apontadas na hora.</p></div>
           <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40"><strong class="text-amber-800">Gestão Preventiva</strong><p class="text-slate-600 mt-1">Alertas &gt;15d (INSS) e D-7 de retorno.</p></div>
           <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong class="text-blue-800">Governança &amp; Compliance</strong><p class="text-slate-600 mt-1">Trilha auditável (foto + print + protocolo).</p></div>
+          <div class="p-3.5 rounded-xl border border-amber-300 bg-amber-50/70"><strong class="text-amber-950">Conciliação Diária sem Redigitação</strong><p class="text-slate-700 mt-1">Mapeamento dedicado (1 dia) para eliminar digitação de motorista, dia e valor.</p></div>
         </div>
       </div>
       ${slideFooter('Arquitetura Funcional — Visão Alvo')}
@@ -1131,6 +1136,7 @@ function s15() {
     ['A2', 'Base Unificada no i9', 'Gabi / TI', 'Incluir Equipe Interna junto aos Motoristas.', 'P1 · FUNDAÇÃO', 'bg-blue-50 text-blue-700 border-blue-200'],
     ['A3', 'Atestados + Alertas + RPA Transnet', 'Gabi', 'IA + Trava + Robô RPA no Transnet Web (sem custo de API).', 'P2 · ALTO VALOR', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
     ['A4', 'Módulo Disciplinar + BI Gestores', 'Gabi / Op.', 'Foto obrigatória + aprovação + painel de reincidências.', 'P2 · GOVERNANÇA', 'bg-amber-50 text-amber-800 border-amber-200'],
+    ['A5', 'Fechamento Conciliação Diária (Caixa)', 'Letícia', 'Reservar 1 dia prático p/ analisar digitação manual (motorista, dia e valor) e propor automação.', 'EM ANÁLISE · 1 DIA', 'bg-amber-100 text-amber-900 border-amber-300'],
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
@@ -1235,6 +1241,7 @@ function render() {
     : (S.slide === 6 || S.slide === 7 || S.slide === 8 || S.slide === 10) ? 'atestados'
     : S.slide === 9 ? 'rpa'
     : (S.slide >= 11 && S.slide <= 13) ? 'disc'
+    : S.slide === 14 ? 'leticia'
     : 'plano';
 
   document.querySelectorAll('.nav-pill').forEach(btn => {
