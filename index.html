@@ -3,516 +3,766 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Expresso Planalto — Diagnóstico &amp; Sugestões por Dia e Gestor de Integração</title>
-  <meta name="description" content="Apresentação visual executiva organizada por dia e gestor de integração: 21/12 Simoni, 22/12 Gabi (i9 + RPA Sugerida no Transnet Web) e cronograma até 08/01." />
-  <meta property="og:title" content="Expresso Planalto — Automação & Melhoria por Dia e Gestor (21/12 a 08/01)" />
-  <meta property="og:description" content="Veja por dia e por gestor o que já foi mapeado, as sugestões de automação e o fluxo da RPA sugerida no Transnet Web." />
+  <title>Expresso Planalto — Caderno de Imersão, Melhorias &amp; Automação</title>
+  <meta name="description" content="Acompanhamento executivo da imersão por área da Expresso Planalto: anotações, sugestões de melhoria, evolução do i9 e proposta de RPA no Transnet Web." />
+  <meta property="og:title" content="Expresso Planalto — Caderno Executivo de Melhorias & Automação" />
+  <meta property="og:description" content="Veja todas as áreas da imersão, o que foi anotado em cada reunião e as sugestões de melhoria e RPA." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f1f5f9;
-      color: #0b1f3a;
+      background: #f8fafc;
+      color: #0f172a;
       margin: 0;
     }
-    .navy-hero {
-      background:
-        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.24), transparent 45%),
-        radial-gradient(circle at 12% 90%, rgba(20, 184, 166, 0.20), transparent 42%),
-        linear-gradient(135deg, #061326 0%, #0b2244 55%, #0f2f5f 100%);
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .rpa-hero {
-      background:
-        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.26), transparent 46%),
-        radial-gradient(circle at 15% 85%, rgba(45, 212, 191, 0.16), transparent 44%),
-        linear-gradient(135deg, #091730 0%, #0f254a 100%);
+    .fade-in { animation: fade 0.18s ease-out; }
+    @keyframes blinkSoft {
+      0%, 100% { background: #dc2626; color: #fff; }
+      50% { background: #991b1b; color: #fff; }
     }
-    .step-glow {
-      box-shadow: 0 0 0 2.5px #38bdf8, 0 14px 30px -10px rgba(56, 189, 248, 0.45);
-      transform: translateY(-3px);
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
-    }
-    .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+    .blink-tag { animation: blinkSoft 1.35s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     @media print { .no-print { display: none !important; } }
   </style>
 </head>
 <body class="antialiased">
 
-  <!-- TOP EXECUTIVE BAR -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center shadow-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-        </div>
-        <div>
-          <div class="text-xs font-black tracking-wide uppercase text-slate-900 leading-none">Expresso Planalto</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Imersão por Dia &amp; Gestor</div>
-        </div>
-      </div>
-
-      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
-        <a href="#dia-21" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">21/12 · Simoni</a>
-        <a href="#dia-22" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">22/12 · Gabi</a>
-        <a href="#rpa-sugerida" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-bold transition">🤖 RPA Sugerida</a>
-        <a href="#proximos-dias" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">22/12–08/01 · Próximos</a>
-      </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="slides.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition whitespace-nowrap">
-          📑 Slides &amp; Protótipos (16)
-        </a>
-        <button onclick="window.print()" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-[#0b2244] hover:bg-blue-700 text-white text-xs font-bold transition">
-          PDF
-        </button>
+  <!-- MOBILE TOP BAR -->
+  <div class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between no-print">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg bg-[#0b2244] text-white flex items-center justify-center font-bold text-xs">EP</div>
+      <div>
+        <div class="text-xs font-extrabold text-slate-900 leading-none">Expresso Planalto</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Imersão &amp; Melhorias</div>
       </div>
     </div>
-  </header>
+    <button onclick="toggleMobileMenu()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
+      Áreas (11)
+    </button>
+  </div>
 
-  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-6 space-y-8 pb-16">
+  <!-- LAYOUT SHELL: SIDEBAR (ALL AREAS) + CLEAN MAIN DOCUMENT -->
+  <div class="min-h-screen flex">
 
-    <!-- =====================================================================
-         1. CAPA EXECUTIVA POR DIA & GESTOR
-         ===================================================================== -->
-    <section class="navy-hero rounded-3xl p-6 sm:p-10 text-white shadow-xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <span class="px-3.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/35 text-cyan-200 text-xs font-bold tracking-wider uppercase">
-          Projeto Automação &amp; Melhoria · Organizado por Dia e Gestor
-        </span>
-        <span class="text-xs text-slate-300 font-medium">Ciclo de Imersão: 21/12/2026 a 08/01/2027 · Parcial 22/12</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <h1 class="text-3xl sm:text-4xl font-black leading-tight tracking-tight">
-            Diagnóstico &amp; Sugestões
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-teal-300 mt-1">
-              por Dia e Gestor de Integração
-            </span>
-          </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Acompanhamento executivo dia a dia de cada reunião de integração: <strong class="text-white">como o processo funciona hoje</strong>, <strong class="text-emerald-300">o que sugerimos automatizar na Plataforma i9</strong> e a <strong class="text-cyan-300">proposta de RPA no Transnet Web</strong> — consolidando tudo até o Master Plan em <strong class="text-white">08/01</strong>.
-          </p>
-          <div class="flex flex-wrap gap-2.5 pt-2 no-print">
-            <a href="#dia-21" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition">
-              ✓ 21/12 · Simoni ↓
-            </a>
-            <a href="#dia-22" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow transition">
-              ✓ 22/12 · Gabi &amp; RPA ↓
-            </a>
-            <a href="#proximos-dias" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">
-              📅 Próximos Dias (22/12–08/01) ↓
-            </a>
+    <!-- LEFT SIDEBAR: FULL MAP OF AREAS -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 sm:w-80 bg-white border-r border-slate-200 flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+      <!-- Brand Header -->
+      <div class="px-5 py-5 border-b border-slate-100">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0b2244] text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold tracking-wide uppercase text-slate-900">Expresso Planalto</div>
+              <div class="text-[11px] text-slate-500">Projeto Automação &amp; Melhoria</div>
+            </div>
           </div>
+          <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-400 hover:text-slate-700 text-sm font-bold px-2">✕</button>
         </div>
 
-        <!-- Live Progress Summary -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-          <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35">
-            <div class="text-xs text-emerald-300 font-bold uppercase">Dias Mapeados</div>
-            <div class="text-3xl font-black text-white mt-1">02</div>
-            <div class="text-xs text-slate-200 mt-1">21/12 (Simoni) e 22/12 Manhã (Simoni / Gabi)</div>
+        <!-- Clean Progress Meter -->
+        <div class="mt-4 pt-3.5 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-600">Progresso da Imersão</span>
+            <span class="font-bold text-slate-900">2 / 11 áreas</span>
           </div>
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
-            <div class="text-xs text-sky-300 font-bold uppercase">Sugestões Ativas</div>
-            <div class="text-3xl font-black text-sky-300 mt-1">04</div>
-            <div class="text-xs text-slate-300 mt-1">Melhorias mapeadas na Onda 1 (Adm-Fin &amp; DP)</div>
+          <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full bg-[#0b2244] rounded-full" style="width: 18%"></div>
           </div>
-          <div class="p-4 rounded-2xl bg-indigo-500/20 border border-indigo-400/40">
-            <div class="text-xs text-cyan-300 font-bold uppercase">RPA Sugerida</div>
-            <div class="text-2xl font-black text-cyan-300 mt-1">Transnet</div>
-            <div class="text-xs text-slate-200 mt-1">Lançamento auto de atestados sem custo de API</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/35">
-            <div class="text-xs text-amber-300 font-bold uppercase">Próximos Gestores</div>
-            <div class="text-2xl font-black text-amber-200 mt-1">12</div>
-            <div class="text-xs text-slate-200 mt-1">Agendas de 22/12 Tarde até 08/01 (Diretoria)</div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+            <span>4 sugestões registradas</span>
+            <span>Entrega: 08/01</span>
           </div>
         </div>
       </div>
 
-      <!-- Quick Filter Bar -->
-      <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap gap-3 text-slate-300">
-          <span><strong>Analista:</strong> Antonio · Dados &amp; Processos</span>
-          <span>·</span>
-          <span><strong>Diretoria:</strong> Guilherme Máximo</span>
-        </div>
-        <div class="flex items-center gap-1.5 no-print">
-          <span class="text-slate-400 mr-1">Filtrar visualização:</span>
-          <button id="f-todos" onclick="filterTimeline('todos')" class="px-3 py-1 rounded-full font-bold bg-cyan-400 text-slate-950 transition">Todos os Dias</button>
-          <button id="f-mapeados" onclick="filterTimeline('mapeados')" class="px-3 py-1 rounded-full font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">✓ Só Mapeados</button>
-          <button id="f-proximos" onclick="filterTimeline('proximos')" class="px-3 py-1 rounded-full font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">⏳ Próximos Dias</button>
-        </div>
+      <!-- Area List -->
+      <nav id="areaNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></nav>
+
+      <!-- Sidebar Footer -->
+      <div class="px-5 py-3.5 border-t border-slate-100 text-[11px] text-slate-500 space-y-1 bg-slate-50/60">
+        <div class="flex justify-between"><span>Analista:</span><strong class="text-slate-700">Antonio</strong></div>
+        <div class="flex justify-between"><span>Diretoria:</span><strong class="text-slate-700">Guilherme Máximo</strong></div>
       </div>
-    </section>
+    </aside>
 
-    <!-- =====================================================================
-         DIA 21/12 — SIMONI (CONCLUÍDO)
-         ===================================================================== -->
-    <section id="dia-21" data-group="mapeados" class="scroll-mt-16 space-y-4">
-      <!-- Day Banner -->
-      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white shadow-sm">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="px-3 py-1 rounded-xl bg-white text-emerald-700 font-mono text-sm font-black">21/12</span>
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Segunda-feira · Tarde · Adm-Fin</div>
-            <h2 class="text-base sm:text-lg font-black leading-tight">Folha — Horas Extras e Adicionais · Gestora: Simoni</h2>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-xs font-extrabold">✓ MAPEADO · 1 SUGESTÃO</span>
-        </div>
-      </div>
+    <!-- Mobile Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleMobileMenu()" class="hidden fixed inset-0 z-30 bg-slate-900/40 lg:hidden"></div>
 
-      <!-- Suggestion Card 1.1 -->
-      <article class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase text-blue-600">Sugestão 1.1 · Conciliador Automático de Folha (PDF × CSV)</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Eliminar a conferência manual evento por evento no fechamento da folha</h3>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">PRIORIDADE P1 · QUICK WIN</span>
-        </div>
+    <!-- MAIN CLEAN CONTENT AREA -->
+    <main class="flex-1 min-w-0">
+      <div id="mainContent" class="max-w-4xl mx-auto px-5 sm:px-10 py-8 sm:py-10"></div>
+    </main>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200 space-y-2.5">
-            <div class="text-xs font-extrabold uppercase text-red-700">🔴 Como está hoje (Manual)</div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200">Transnet: gera PDF + CSV</span>
-              <span class="text-red-400 font-black">→</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-red-200">Total global diverge</span>
-              <span class="text-red-400 font-black">→</span>
-              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white">👀 Caça manual linha por linha</span>
-            </div>
-            <p class="text-xs text-slate-600">Alto consumo de horas na janela crítica do fechamento e risco de erros que se anulam no valor total passarem despercebidos.</p>
-          </div>
+  </div>
 
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
-            <div class="text-xs font-extrabold uppercase text-emerald-700">🟢 Sugestão de Automação (Plataforma i9)</div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-800">
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">i9 lê PDF × CSV do Transnet</span>
-              <span class="text-emerald-500 font-black">→</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200">Cruza por código de evento</span>
-              <span class="text-emerald-500 font-black">→</span>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white">🎯 Coluna Diferença em &lt; 5s</span>
-            </div>
-            <p class="text-xs text-slate-700 font-medium">Simoni atua direto no evento divergente em minutos, com detecção de 100% das diferenças e histórico auditável por competência.</p>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="font-bold text-slate-700">✓ Ganho Direto: retorno imediato já no próximo fechamento mensal de HE e adicionais</span>
-          <a href="slides.html#slide-5" class="px-3.5 py-1.5 rounded-xl bg-[#0b2244] hover:bg-blue-700 text-white font-bold transition no-print">Testar Protótipo da Simoni →</a>
-        </div>
-      </article>
-    </section>
-
-    <!-- =====================================================================
-         DIA 22/12 MANHÃ — SIMONI / GABI (CONCLUÍDO · 3 SUGESTÕES + RPA)
-         ===================================================================== -->
-    <section id="dia-22" data-group="mapeados" class="scroll-mt-16 space-y-4">
-      <!-- Day Banner -->
-      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-blue-600 text-white shadow-sm">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="px-3 py-1 rounded-xl bg-white text-blue-700 font-mono text-sm font-black">22/12</span>
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Terça-feira · Manhã · Departamento Pessoal &amp; i9</div>
-            <h2 class="text-base sm:text-lg font-black leading-tight">Folha — Ponto, Hora Ociosa &amp; Plataforma i9 · Gestoras: Simoni / Gabi</h2>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-xs font-extrabold">✓ MAPEADO · 3 SUGESTÕES + 🤖 RPA</span>
-        </div>
-      </div>
-
-      <!-- 3 Suggestions from 22/12 Morning -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
-        <!-- 2.1 Base Unificada -->
-        <article class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-blue-700">SUGESTÃO 2.1</span>
-              <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-bold">FUNDAÇÃO · P1</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">Base Unificada no i9 (100% do Quadro)</h3>
-            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200 text-xs">
-              <strong class="text-red-700 block mb-1">🔴 Como está hoje:</strong>
-              O i9 exibe <strong>apenas Motoristas</strong>; Pessoal Interno (Adm, Manutenção, Apoio) fica sem cobertura no sistema.
-            </div>
-            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
-              <strong class="text-emerald-700 block mb-1">🟢 Sugestão de Automação:</strong>
-              Sincronizar o cadastro completo de colaboradores ativos do Transnet no i9 (<strong>Motoristas + Equipe Interna</strong>).
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-700">Visão 360° da empresa</span>
-            <a href="slides.html#slide-6" class="text-blue-600 font-bold hover:underline no-print">Ver slide →</a>
-          </div>
-        </article>
-
-        <!-- 2.2 Atestados + RPA -->
-        <article class="bg-white rounded-3xl border-2 border-indigo-500 p-5 shadow-md flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-indigo-700">SUGESTÃO 2.2</span>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-bold">🤖 RPA SUGERIDA</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">Atestados com IA, Alertas &amp; RPA Transnet</h3>
-            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200 text-xs">
-              <strong class="text-red-700 block mb-1">🔴 Como está hoje:</strong>
-              Fotos chegam no WhatsApp; Gabi baixa, lê manual e <strong>digita 3×</strong> (Transnet + i9 + Excel), sem alerta de retorno ou &gt;15d.
-            </div>
-            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs">
-              <strong class="text-indigo-800 block mb-1">🤖 Sugestão (IA + Trava + RPA):</strong>
-              IA lê foto e acha matrícula → tabela no i9 com alertas (<strong>&gt;15d</strong> e <strong>D-7</strong>) → Trava Gabi → <strong>Robô RPA lança no Transnet Web</strong>.
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-indigo-700">Zero Excel · Zero API</span>
-            <div class="flex gap-2 no-print">
-              <a href="slides.html#slide-8" class="text-blue-600 font-bold hover:underline">Tela →</a>
-              <a href="#rpa-sugerida" class="text-indigo-700 font-extrabold hover:underline">RPA ↓</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2.3 Advertências & Suspensões -->
-        <article class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-amber-700">SUGESTÃO 2.3</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">GOVERNANÇA · P2</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">Módulo de Advertências &amp; Suspensões</h3>
-            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200 text-xs">
-              <strong class="text-red-700 block mb-1">🔴 Como está hoje:</strong>
-              Módulo inativo no i9; gestores pedem por grupo de WhatsApp e Gabi digita manualmente no Transnet.
-            </div>
-            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
-              <strong class="text-emerald-700 block mb-1">🟢 Sugestão de Automação:</strong>
-              Ativar tela no i9 com <strong>foto obrigatória</strong> + datas de suspensão → aprovação Gabi → lançamento auto no Transnet + Painel BI.
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-700">Compliance + BI Gestores</span>
-            <a href="slides.html#slide-12" class="text-blue-600 font-bold hover:underline no-print">Testar tela →</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         DESTAQUE INTERATIVO: RPA SUGERIDA (22/12 · GABI — TRANSNET WEB)
-         ===================================================================== -->
-    <section id="rpa-sugerida" data-group="mapeados" class="rpa-hero rounded-3xl p-6 sm:p-8 text-white shadow-xl space-y-6 scroll-mt-16">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div class="space-y-1.5 max-w-3xl">
-          <span class="inline-block px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-300/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
-            🤖 Detalhe da Sugestão 2.2 (22/12 · Gabi) — RPA no Transnet Web
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
-            Modelo de Fluxo Executivo: Robô RPA no Transnet Web
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Para automatizar os lançamentos no Transnet <strong class="text-white">sem depender nem pagar por API do fornecedor</strong>, sugerimos um <strong class="text-cyan-300">Robô RPA</strong> que opera a própria interface Web após a <strong class="text-white">Trava Humana da Gabi</strong> — gravando print e protocolo de cada operação.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
-          <button id="btnSimRpa" onclick="playRpaDemo()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow-lg transition">
-            ▶ Simular Robô em Ação
-          </button>
-          <button id="btnModeNormal" onclick="setRpaView('normal')" class="px-3 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500 border-emerald-400 text-white">Fluxo Normal</button>
-          <button id="btnModeError" onclick="setRpaView('erro')" class="px-3 py-2 rounded-xl text-xs font-bold border transition bg-white/10 border-white/20 text-slate-200 hover:bg-white/20">E se o Transnet cair?</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="rpaStepsGrid"></div>
-
-      <div id="rpaLiveBanner" class="p-4 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm">
-        <span><strong class="text-cyan-300">Exemplo real:</strong> Atestado de <strong>Pedro Henrique (Mat. 4290 · CID J06.9 · 3 dias)</strong> — clique em <strong>"▶ Simular Robô em Ação"</strong> ou em qualquer etapa para acompanhar.</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-        <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
-          <div class="text-cyan-300 font-extrabold text-sm mb-1">💰 Zero Custo de API ERP</div>
-          <p class="text-slate-300 leading-relaxed">Roda direto no Transnet Web oficial, sem aguardar desenvolvimento do fornecedor.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
-          <div class="text-amber-300 font-extrabold text-sm mb-1">🔒 Trava Humana &amp; Zero Duplicidade</div>
-          <p class="text-slate-300 leading-relaxed">Só executa após o clique da Gabi, com fila travada impedindo qualquer lançamento duplicado.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/5 border border-white/15">
-          <div class="text-emerald-300 font-extrabold text-sm mb-1">📸 Print + Protocolo (LGPD)</div>
-          <p class="text-slate-300 leading-relaxed">Evidência completa salva no i9: foto médica protegida, aprovação da Gabi, protocolo e print da tela.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         PRÓXIMOS DIAS POR GESTOR DE INTEGRAÇÃO (22/12 TARDE A 08/01)
-         ===================================================================== -->
-    <section id="proximos-dias" data-group="proximos" class="space-y-4 scroll-mt-16">
-      <div class="flex flex-wrap items-end justify-between gap-3">
+  <!-- CLEAN EXAMPLE / PROTOTYPE MODAL (opens only when clicked) -->
+  <div id="demoModal" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this) closeModal()">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Continuidade da Imersão · Dia a Dia por Gestor</div>
-          <h2 class="text-2xl font-black text-slate-900 mt-0.5">Próximas Agendas de Integração (22/12 Tarde a 08/01)</h2>
-          <p class="text-xs text-slate-500 mt-1">Cada agenda abaixo receberá o mesmo modelo visual (<strong>Hoje × Sugestões de Automação / RPA</strong>) à medida que avançarmos no cronograma.</p>
+          <div id="modalEyebrow" class="text-[11px] font-bold uppercase tracking-wider text-blue-600"></div>
+          <h3 id="modalTitle" class="text-base font-extrabold text-slate-900"></h3>
         </div>
-        <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">12 Agendas · 4 Macroáreas Restantes</span>
+        <button onclick="closeModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700">Fechar</button>
       </div>
-
-      <div id="upcomingDaysGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- =====================================================================
-         RODAPÉ / ACESSO AOS SLIDES DETALHADOS
-         ===================================================================== -->
-    <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="text-xs space-y-1">
-        <div class="font-extrabold text-slate-900 text-sm">Quer ver os protótipos funcionando na prática?</div>
-        <p class="text-slate-600">Abra os 16 slides detalhados para testar o Conciliador da Simoni, a Trava de Atestados da Gabi, o Fluxo RPA e o Painel BI Disciplinar.</p>
-      </div>
-      <div class="flex flex-wrap gap-2 shrink-0 no-print">
-        <a href="slides.html" class="px-4 py-2.5 rounded-xl bg-[#0b2244] hover:bg-blue-700 text-white text-xs font-bold transition">📑 Abrir Slides &amp; Protótipos (16) →</a>
-      </div>
-    </section>
-
-  </main>
-
-<script>
-const UPCOMING = [
-  { date: '22/12', period: 'Tarde', area: 'Adm-Fin', areaCls: 'bg-blue-50 text-blue-700 border-blue-200', topic: 'Caixa e Conciliações', gestor: 'Letícia', status: 'PRÓXIMA AGENDA', stCls: 'bg-blue-600 text-white' },
-  { date: '23/12', period: 'Manhã', area: 'Adm-Fin', areaCls: 'bg-blue-50 text-blue-700 border-blue-200', topic: 'DRE e RGI Financeiro', gestor: 'Letícia', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '23/12', period: 'Tarde', area: 'Operação / Tráfego', areaCls: 'bg-indigo-50 text-indigo-700 border-indigo-200', topic: 'Escala', gestor: 'Josué', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '24/12', period: 'Manhã', area: 'Operação / Tráfego', areaCls: 'bg-indigo-50 text-indigo-700 border-indigo-200', topic: 'Tratativas', gestor: 'Tiago / Josué', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '28/12', period: 'Integral', area: 'Operação / CCO', areaCls: 'bg-indigo-50 text-indigo-700 border-indigo-200', topic: 'CCO — Cittati e Operação', gestor: 'Daniel', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '29/12', period: 'Manhã & Tarde', area: 'Operação / Rituais', areaCls: 'bg-indigo-50 text-indigo-700 border-indigo-200', topic: 'CCO Indicadores · Rituais Pessoal e Combustível', gestor: 'Daniel · Larissa / Guilherme Máximo', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '30/12', period: 'Manhã & Tarde', area: 'Telemetria', areaCls: 'bg-cyan-50 text-cyan-700 border-cyan-200', topic: 'Equipamento · Instrutores', gestor: 'Guilherme Siqueira · Fabiano / Helio', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '31/12', period: 'Manhã', area: 'SESMT', areaCls: 'bg-amber-50 text-amber-800 border-amber-200', topic: 'SESMT (interface direta c/ Atestados/CID)', gestor: 'Adriana', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '04/01', period: 'Manhã & Tarde', area: 'Manutenção', areaCls: 'bg-purple-50 text-purple-700 border-purple-200', topic: 'PCM Programação/Líderes · Almoxarifado', gestor: 'Fernando · Marivania', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '05/01', period: 'Manhã & Tarde', area: 'Manutenção', areaCls: 'bg-purple-50 text-purple-700 border-purple-200', topic: 'PCM SR / OS · Compras', gestor: 'Fernando · Marivania', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '06/01', period: 'Manhã & Tarde', area: 'Manutenção', areaCls: 'bg-purple-50 text-purple-700 border-purple-200', topic: 'PCM MKBF · Ritual Peças e Pneus', gestor: 'Fernando · Marivania', status: 'Agendado', stCls: 'bg-slate-100 text-slate-600' },
-  { date: '07/01 → 08/01', period: 'Consolidação & Final', area: 'Diretoria', areaCls: 'bg-emerald-50 text-emerald-700 border-emerald-200', topic: 'Revisão Master Plan · Conversa Final', gestor: 'Antonio → Guilherme Máximo', status: '🏁 MARCO FINAL', stCls: 'bg-[#0b2244] text-amber-300', highlight: true },
-];
-
-document.getElementById('upcomingDaysGrid').innerHTML = UPCOMING.map(u => `
-  <div class="p-4 rounded-2xl border ${u.highlight ? 'bg-[#0b2244] text-white border-[#0b2244]' : 'bg-white border-slate-200'} flex flex-col justify-between gap-3">
-    <div class="space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-black ${u.highlight ? 'bg-amber-400 text-slate-950' : 'bg-slate-900 text-white'}">${u.date}</span>
-          <span class="text-xs font-semibold ${u.highlight ? 'text-slate-300' : 'text-slate-500'}">${u.period}</span>
-        </div>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.stCls}">${u.status}</span>
-      </div>
-      <div class="text-sm font-extrabold leading-snug ${u.highlight ? 'text-white' : 'text-slate-900'}">${u.topic}</div>
-      <div class="text-xs ${u.highlight ? 'text-cyan-300' : 'text-slate-600'}"><strong>Gestor(es):</strong> ${u.gestor}</div>
-    </div>
-    <div class="pt-2 border-t ${u.highlight ? 'border-white/15' : 'border-slate-100'} flex items-center justify-between text-[11px]">
-      <span class="px-2 py-0.5 rounded-md border font-bold ${u.highlight ? 'bg-white/10 border-white/20 text-white' : u.areaCls}">${u.area}</span>
-      <span class="${u.highlight ? 'text-slate-300' : 'text-slate-400'}">${u.highlight ? 'Entrega completa do Master Plan' : 'Aguardando imersão'}</span>
+      <div id="modalBody" class="p-6"></div>
     </div>
   </div>
-`).join('');
 
-function filterTimeline(mode) {
-  ['todos', 'mapeados', 'proximos'].forEach(k => {
-    const b = document.getElementById('f-' + k);
-    b.className = k === mode
-      ? 'px-3 py-1 rounded-full font-bold bg-cyan-400 text-slate-950 transition'
-      : 'px-3 py-1 rounded-full font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
-  });
-  document.querySelectorAll('[data-group]').forEach(el => {
-    const g = el.getAttribute('data-group');
-    el.style.display = (mode === 'todos' || g === mode) ? '' : 'none';
-  });
-}
-
-const RPA_STEPS = [
-  { n: '01', icon: '📱', who: 'Gestor', title: 'Envia Foto no WhatsApp', desc: 'Gestor fotografa o atestado e envia no canal oficial.', live: '📱 Etapa 1/5: Gestor enviou foto do atestado de Pedro Henrique pelo WhatsApp oficial — imagem salva no cofre privado (LGPD).' },
-  { n: '02', icon: '✨', who: 'i9 + IA', title: 'IA Lê & Acha Matrícula', desc: 'Extrai Nome, CID e datas e cruza com a base ativa.', live: '✨ Etapa 2/5: IA extraiu automaticamente → Mat. 4290 · Pedro Henrique · 22/12 a 24/12 (3 dias) · CID J06.9.' },
-  { n: '03', icon: '🔒', who: 'Gabi (DP)', title: 'Trava Humana (1 Clique)', desc: 'Gabi confere Foto × Dados e clica em APROVAR.', live: '🔒 Etapa 3/5: Gabi conferiu a foto original lado a lado com os dados e clicou em APROVAR → liberado para o Robô RPA.' },
-  { n: '04', icon: '🤖', who: 'Robô RPA', title: 'Lança no Transnet Web', desc: 'Robô abre o Transnet Web e digita tudo em < 15s.', live: '🤖 Etapa 4/5: Robô RPA autenticou no Transnet Web, preencheu Matrícula 4290, datas e CID J06.9 e clicou em Salvar (11 segundos).' },
-  { n: '05', icon: '✅', who: 'Auditoria', title: 'Print, Protocolo & Alertas', desc: 'Salva comprovante no i9 e acende alertas >15d / D-7.', live: '✅ Etapa 5/5: Concluído! Protocolo #TR-1001 + Print da tela salvos no i9. Zero digitação manual e 100% auditável.' },
+<script>
+/* ============================================================================
+   DATA: TODAS AS ÁREAS DA IMERSÃO (21/12/2026 a 08/01/2027)
+   ============================================================================ */
+const AREAS = [
+  {
+    id: 'visao-geral',
+    isOverview: true,
+    label: 'Visão Geral da Imersão',
+    sub: 'Resumo executivo de todas as áreas',
+  },
+  {
+    id: '21-12-folha',
+    date: '21/12',
+    period: 'Tarde',
+    macro: 'Adm-Fin',
+    title: 'Folha — Horas Extras e Adicionais',
+    gestor: 'Simoni',
+    status: 'done', // done | next | planned | final
+    notes: [
+      'A folha é gerada no Transnet, mas para conferência são exportados dois arquivos separados: um relatório em PDF e uma base em CSV.',
+      'Hoje a conferência começa comparando apenas o valor total global; quando há diferença, a Simoni precisa verificar manualmente evento por evento.',
+      'Existe risco operacional alto no fechamento mensal, inclusive de erros que se compensam no valor total passarem sem ser percebidos.',
+    ],
+    suggestions: [
+      {
+        code: 'M1',
+        type: 'Automação · i9',
+        priority: 'Prioridade 1 (Ganho Rápido)',
+        title: 'Conciliador Automático de Folha (PDF × CSV)',
+        hoje: 'Conferência visual manual entre PDF e CSV, evento por evento, quando o total não fecha.',
+        proposta: 'Criar tela na Plataforma i9 que lê os dois arquivos do Transnet, cruza linha a linha por código de evento e destaca automaticamente apenas as divergências.',
+        ganho: 'Reduz horas de conferência para menos de 5 segundos e garante 100% de precisão no pagamento de horas extras e adicionais.',
+        demo: 'folha',
+        demoLabel: 'Ver simulação da tela de conferência',
+      },
+    ],
+  },
+  {
+    id: '22-12-dp-i9',
+    date: '22/12',
+    period: 'Manhã',
+    macro: 'Adm-Fin · DP',
+    title: 'Ponto, Hora Ociosa & Plataforma i9',
+    gestor: 'Simoni / Gabi',
+    status: 'done',
+    notes: [
+      'A Plataforma i9 atual mostra apenas motoristas — toda a equipe interna (administrativo, manutenção e apoio) fica de fora.',
+      'No processo de atestados médicos, os gestores enviam fotos no WhatsApp e a Gabi precisa digitar as mesmas informações 3 vezes (Transnet, i9 e planilha Excel), sem alerta de afastamento acima de 15 dias ou aviso de retorno.',
+      'O módulo de Advertências e Suspensões está inativo no i9; hoje os pedidos chegam por grupo de WhatsApp e a Gabi lança manualmente no Transnet, sem painel gerencial de reincidências.',
+    ],
+    suggestions: [
+      {
+        code: 'M2',
+        type: 'Melhoria Estrutural · i9',
+        priority: 'Prioridade 1 (Fundação)',
+        title: 'Unificar Cadastro no i9 (Motoristas + Equipe Interna)',
+        hoje: 'Plataforma i9 enxerga apenas motoristas; pessoal interno fica sem visibilidade integrada.',
+        proposta: 'Sincronizar o cadastro completo de colaboradores ativos do Transnet no i9 para contemplar 100% do quadro da empresa em um único lugar.',
+        ganho: 'Elimina a visão fragmentada e prepara a base para que atestados e ocorrências funcionem para toda a empresa.',
+      },
+      {
+        code: 'M3',
+        type: 'Sugestão de RPA + IA',
+        isRpa: true,
+        priority: 'Prioridade 2 (Alto Impacto)',
+        title: 'Gestão de Atestados com IA, Trava Humana & Robô RPA no Transnet Web',
+        hoje: 'Foto chega no WhatsApp → Gabi lê manualmente e digita 3 vezes (Transnet + i9 + Excel), sem alertas de INSS (>15d) ou retorno (D-7).',
+        proposta: 'Leitura automática da foto com IA + busca automática de matrícula → tabela no i9 com alertas (>15 dias e D-7) → conferência obrigatória da Gabi (Trava) → Robô RPA acessa o próprio Transnet Web e lança sozinho, salvando print e protocolo.',
+        ganho: 'Elimina a planilha Excel, zera a redigitação e não depende de pagar ou esperar por API do fornecedor do Transnet.',
+        demo: 'rpa',
+        demoLabel: 'Ver fluxo visual da RPA sugerida',
+        demo2: 'atestados',
+        demo2Label: 'Ver exemplo da tela de Atestados',
+      },
+      {
+        code: 'M4',
+        type: 'Novo Módulo · i9',
+        priority: 'Prioridade 2 (Governança)',
+        title: 'Ativar Módulo de Advertências & Suspensões com Foto Obrigatória',
+        hoje: 'Solicitações informais via WhatsApp e digitação manual no Transnet sem controle gerencial.',
+        proposta: 'Montar tela no i9 onde o Gestor lança com foto obrigatória do termo assinado e datas (quando suspensão) → fila de aprovação da Gabi → lançamento automático no Transnet + painel gerencial por funcionário e motivo.',
+        ganho: 'Processo disciplinar 100% documentado (segurança trabalhista) e visão de reincidências na mão dos gestores.',
+        demo: 'disciplinar',
+        demoLabel: 'Ver exemplo da tela de Advertências',
+      },
+    ],
+  },
+  {
+    id: '22-12-caixa',
+    date: '22/12',
+    period: 'Tarde',
+    macro: 'Adm-Fin',
+    title: 'Caixa e Conciliações',
+    gestor: 'Letícia',
+    status: 'next',
+    scope: 'Mapeamento da rotina de fechamento de caixa, conciliações bancárias/cartões e identificação de planilhas paralelas ou conferências manuais.',
+  },
+  {
+    id: '23-12-dre',
+    date: '23/12',
+    period: 'Manhã',
+    macro: 'Adm-Fin',
+    title: 'DRE e RGI Financeiro',
+    gestor: 'Letícia',
+    status: 'planned',
+    scope: 'Entendimento da montagem do DRE e RGI Financeiro, origem das bases no ERP e oportunidades de automação de consolidação gerencial.',
+  },
+  {
+    id: '23-12-escala',
+    date: '23/12',
+    period: 'Tarde',
+    macro: 'Operação / Tráfego',
+    title: 'Escala Operacional',
+    gestor: 'Josué',
+    status: 'planned',
+    scope: 'Fluxo de montagem e ajustes de escala, impacto de afastamentos/atestados (integração com alerta D-7) e gargalos operacionais.',
+  },
+  {
+    id: '24-12-tratativas',
+    date: '24/12',
+    period: 'Manhã',
+    macro: 'Operação / Tráfego',
+    title: 'Tratativas Operacionais',
+    gestor: 'Tiago / Josué',
+    status: 'planned',
+    scope: 'Fluxo de tratativas com motoristas, conexão com o módulo disciplinar no i9 e eliminação de controles manuais.',
+  },
+  {
+    id: '28-29-cco',
+    date: '28 e 29/12',
+    period: 'Integral / Manhã e Tarde',
+    macro: 'Operação / CCO',
+    title: 'CCO (Cittati & Indicadores) e Rituais',
+    gestor: 'Daniel · Larissa / Guilherme Máximo',
+    status: 'planned',
+    scope: 'Imersão no CCO (Cittati, operação e indicadores) e acompanhamento dos rituais de gestão de Pessoal e Combustível.',
+  },
+  {
+    id: '30-12-telemetria',
+    date: '30/12',
+    period: 'Manhã & Tarde',
+    macro: 'Telemetria',
+    title: 'Telemetria — Equipamentos & Instrutores',
+    gestor: 'Guilherme Siqueira · Fabiano / Helio',
+    status: 'planned',
+    scope: 'Diagnóstico de dados de telemetria, equipamentos, rotina dos instrutores e oportunidades de indicadores automáticos de condução e combustível.',
+  },
+  {
+    id: '31-12-sesmt',
+    date: '31/12',
+    period: 'Manhã',
+    macro: 'SESMT',
+    title: 'SESMT — Segurança e Medicina do Trabalho',
+    gestor: 'Adriana',
+    status: 'planned',
+    scope: 'Integração direta com o fluxo de atestados/CIDs, controle de exames (ASO), afastamentos INSS (>15 dias) e alertas preventivos.',
+  },
+  {
+    id: '04-06-manutencao',
+    date: '04 a 06/01',
+    period: '3 dias',
+    macro: 'Manutenção',
+    title: 'PCM, Almoxarifado, Compras & Peças/Pneus',
+    gestor: 'Fernando · Marivania',
+    status: 'planned',
+    scope: 'Programação de PCM, SR/OS, indicador MKBF, controle de Almoxarifado, fluxo de Compras e ritual de Peças e Pneus.',
+  },
+  {
+    id: '08-01-final',
+    date: '07 e 08/01',
+    period: 'Marco Final',
+    macro: 'Diretoria',
+    title: 'Consolidação & Entrega do Master Plan',
+    gestor: 'Antonio → Guilherme Máximo',
+    status: 'final',
+    scope: 'Consolidação de todas as 11 agendas mapeadas e apresentação final do Master Plan completo de automação e evolução da Plataforma i9.',
+  },
 ];
 
-let rpaActive = -1, rpaMode = 'normal', rpaTimer = null;
+let selectedId = 'visao-geral';
 
-function renderRpaSteps() {
-  document.getElementById('rpaStepsGrid').innerHTML = RPA_STEPS.map((st, idx) => {
-    const isAct = rpaActive === idx;
-    const isErr = rpaMode === 'erro' && idx === 3;
+// Interactive mini-demo states
+let demoFolhaFixed = { '042': false, '078': false };
+let demoAtApproved = false;
+let demoRpaStep = 0;
+let demoRpaErr = false;
+let demoDiscPhoto = true;
+let demoDiscApproved = false;
+
+function toggleMobileMenu() {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('mobileBackdrop');
+  const isOpen = !sb.classList.contains('-translate-x-full');
+  if (isOpen) {
+    sb.classList.add('-translate-x-full');
+    bd.classList.add('hidden');
+  } else {
+    sb.classList.remove('-translate-x-full');
+    bd.classList.remove('hidden');
+  }
+}
+
+function selectArea(id) {
+  selectedId = id;
+  // Close mobile drawer if open
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('mobileBackdrop').classList.add('hidden');
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function statusDot(status) {
+  if (status === 'done') return '<span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold flex items-center justify-center shrink-0">✓</span>';
+  if (status === 'next') return '<span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0">•</span>';
+  if (status === 'final') return '<span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center shrink-0">★</span>';
+  return '<span class="w-5 h-5 rounded-full border border-slate-300 text-slate-400 text-[10px] flex items-center justify-center shrink-0"></span>';
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('areaNav');
+  nav.innerHTML = AREAS.map(a => {
+    const active = a.id === selectedId;
+    if (a.isOverview) {
+      return `
+        <button onclick="selectArea('${a.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-center justify-between mb-2 ${active ? 'bg-[#0b2244] text-white' : 'text-slate-700 hover:bg-slate-100'}">
+          <div>
+            <div class="text-xs font-bold">${a.label}</div>
+            <div class="text-[11px] ${active ? 'text-slate-300' : 'text-slate-500'}">${a.sub}</div>
+          </div>
+          <span class="text-xs opacity-70">→</span>
+        </button>
+        <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Cronograma por Dia &amp; Gestor</div>
+      `;
+    }
+    const sugCount = a.suggestions ? a.suggestions.length : 0;
     return `
-      <div onclick="focusStep(${idx})" class="cursor-pointer relative p-4 rounded-2xl border transition ${
-        isAct ? 'bg-sky-500/20 border-sky-400 step-glow'
-        : isErr ? 'bg-amber-500/20 border-amber-400'
-        : 'bg-white/5 border-white/15 hover:bg-white/10'
-      }">
-        <div class="flex items-center justify-between mb-2">
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-black ${isAct ? 'bg-cyan-400 text-slate-950' : 'bg-white/10 text-cyan-200'}">ETAPA ${st.n}</span>
-          <span class="text-xl">${st.icon}</span>
+      <button onclick="selectArea('${a.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 ${active ? 'bg-slate-100 ring-1 ring-slate-300' : 'hover:bg-slate-50'}">
+        <div class="mt-0.5">${statusDot(a.status)}</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-mono font-bold ${a.status==='done' ? 'text-emerald-700' : a.status==='next' ? 'text-blue-700' : 'text-slate-400'}">${a.date}</span>
+            ${sugCount ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">${sugCount} ${sugCount===1?'sugestão':'sugestões'}</span>` : ''}
+          </div>
+          <div class="text-xs font-semibold text-slate-900 truncate mt-0.5">${a.title}</div>
+          <div class="text-[11px] text-slate-500 truncate">${a.gestor}</div>
         </div>
-        <div class="text-[11px] font-bold uppercase text-cyan-300">${st.who}</div>
-        <div class="text-sm font-extrabold text-white mt-0.5">${st.title}</div>
-        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${st.desc}</p>
-        ${idx < 4 ? '<div class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-[#0b2244] border border-cyan-400/50 text-cyan-300 items-center justify-center text-xs font-black">→</div>' : ''}
-      </div>
+      </button>
     `;
   }).join('');
 }
 
-function focusStep(idx) {
-  if (rpaTimer) { clearInterval(rpaTimer); rpaTimer = null; document.getElementById('btnSimRpa').textContent = '▶ Simular Robô em Ação'; }
-  rpaActive = idx;
-  renderRpaSteps();
-  document.getElementById('rpaLiveBanner').innerHTML = `<span>${RPA_STEPS[idx].live}</span>`;
+function renderOverview() {
+  const realAreas = AREAS.filter(a => !a.isOverview);
+  const doneAreas = realAreas.filter(a => a.status === 'done');
+
+  return `
+    <div class="fade-in space-y-8">
+      <!-- Clean Header -->
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-200">
+        <div class="space-y-2 max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acompanhamento Executivo · Diretoria</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Caderno de Imersão, Melhorias &amp; Automação
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Registro organizado por área e gestor de todas as reuniões do ciclo <strong>21/12 a 08/01</strong> — mostrando claramente o que foi observado em cada setor e quais automações ou melhorias estamos sugerindo.
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 no-print">
+          Exportar PDF
+        </button>
+      </div>
+
+      <!-- 3 Quiet Executive Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">Áreas no Cronograma</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">2 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni (21/12) e Gabi (22/12)</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">Melhorias já Mapeadas</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 <span class="text-sm font-medium text-slate-400">propostas prontas</span></div>
+          <div class="text-xs text-slate-500 mt-1">Folha, Base i9, Atestados e Disciplinar</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-medium text-slate-500">Destaque Técnico</div>
+          <div class="text-2xl font-extrabold text-[#0b2244] mt-1">RPA Transnet</div>
+          <div class="text-xs text-blue-700 font-medium mt-1">Sugerido p/ Atestados (sem custo de API)</div>
+        </div>
+      </div>
+
+      <!-- Summary Table of Mapped Suggestions -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Sugestões já Registradas (Clique para abrir o dossiê)</h2>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+          ${doneAreas.flatMap(area => area.suggestions.map(sug => `
+            <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-mono font-bold text-slate-500">${area.date} · ${area.gestor}</span>
+                  <span class="text-slate-300">•</span>
+                  <span class="px-2 py-0.5 rounded-md font-semibold ${sug.isRpa ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-700'}">${sug.type}</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900">${sug.title}</div>
+                <p class="text-xs text-slate-600 leading-relaxed">${sug.ganho}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 no-print">
+                ${sug.demo ? `<button onclick="openDemo('${sug.demo}')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap">Ver exemplo</button>` : ''}
+                <button onclick="selectArea('${area.id}')" class="px-3 py-1.5 rounded-lg bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap">Abrir área →</button>
+              </div>
+            </div>
+          `)).join('')}
+        </div>
+      </div>
+
+      <!-- Full Company Coverage Table -->
+      <div class="space-y-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Mapa Completo das Áreas (21/12 a 08/01)</h2>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[580px]">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <tr>
+                  <th class="py-3 px-4">Data</th>
+                  <th class="py-3 px-4">Área / Tema</th>
+                  <th class="py-3 px-4">Gestor</th>
+                  <th class="py-3 px-4 text-right">Situação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${realAreas.map(a => `
+                  <tr onclick="selectArea('${a.id}')" class="cursor-pointer hover:bg-slate-50 transition">
+                    <td class="py-3 px-4 font-mono font-semibold text-slate-600 whitespace-nowrap">${a.date}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-900">${a.title}</td>
+                    <td class="py-3 px-4 text-slate-600">${a.gestor}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      ${a.status==='done' ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">✓ Mapeado (${a.suggestions.length})</span>`
+                      : a.status==='next' ? `<span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold">Próxima agenda</span>`
+                      : a.status==='final' ? `<span class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold">Marco Final</span>`
+                      : `<span class="text-slate-400 font-medium">Agendado</span>`}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
-function setRpaView(mode) {
-  if (rpaTimer) { clearInterval(rpaTimer); rpaTimer = null; document.getElementById('btnSimRpa').textContent = '▶ Simular Robô em Ação'; }
-  rpaMode = mode; rpaActive = -1;
-  const bn = document.getElementById('btnModeNormal'), be = document.getElementById('btnModeError');
-  if (mode === 'normal') {
-    bn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500 border-emerald-400 text-white';
-    be.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition bg-white/10 border-white/20 text-slate-200 hover:bg-white/20';
-    document.getElementById('rpaLiveBanner').innerHTML = '<span><strong class="text-emerald-300">✓ Fluxo Normal:</strong> Após a Gabi aprovar na Trava, o Robô RPA lança no Transnet Web em <strong>&lt; 15 segundos</strong> e salva <strong>Protocolo + Print da tela</strong> no i9.</span>';
-  } else {
-    be.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition bg-amber-500 border-amber-400 text-slate-950';
-    bn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition bg-white/10 border-white/20 text-slate-200 hover:bg-white/20';
-    document.getElementById('rpaLiveBanner').innerHTML = '<span><strong class="text-amber-300">⚠ Contingência Automática:</strong> Se o Transnet Web oscilar, o Robô <strong>salva o print do erro</strong>, tenta novamente em <strong>2, 4 e 8 minutos</strong> e só alerta o DP se persistir — <strong>zero risco de perder ou duplicar um atestado</strong>.</span>';
+function renderAreaDetail(area) {
+  const idx = AREAS.findIndex(a => a.id === area.id);
+  const prevArea = idx > 1 ? AREAS[idx - 1] : null;
+  const nextArea = idx < AREAS.length - 1 ? AREAS[idx + 1] : null;
+
+  return `
+    <div class="fade-in space-y-8">
+      <!-- Breadcrumb & Header -->
+      <div class="space-y-3 pb-6 border-b border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <button onclick="selectArea('visao-geral')" class="hover:text-slate-900 font-medium">Visão Geral</button>
+            <span>/</span>
+            <span class="font-mono font-bold text-slate-700">${area.date} · ${area.period}</span>
+            <span>/</span>
+            <span>${area.macro}</span>
+          </div>
+          ${area.status==='done'
+            ? '<span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">✓ Reunião Concluída</span>'
+            : area.status==='next'
+              ? '<span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">Próxima Agenda</span>'
+              : area.status==='final'
+                ? '<span class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">Entrega Master Plan</span>'
+                : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">Agendado</span>'}
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">${area.title}</h1>
+        <div class="text-sm text-slate-600">Gestor de integração: <strong class="text-slate-900">${area.gestor}</strong></div>
+      </div>
+
+      ${area.status === 'done' ? `
+        <!-- 1. ANOTAÇÕES DA REUNIÃO -->
+        <section class="space-y-3">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Anotações da Imersão (Como funciona hoje)</h2>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+              ${area.notes.map(n => `
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2 shrink-0"></span>
+                  <span>${n}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. SUGESTÕES DE MELHORIA & AUTOMAÇÃO -->
+        <section class="space-y-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Sugestões de Melhoria &amp; Automação (${area.suggestions.length})</h2>
+          <div class="space-y-4">
+            ${area.suggestions.map(s => `
+              <article class="bg-white rounded-2xl border ${s.isRpa ? 'border-blue-300 ring-1 ring-blue-100' : 'border-slate-200'} p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span class="font-mono font-bold text-slate-400">${s.code}</span>
+                      <span class="px-2.5 py-0.5 rounded-md font-semibold ${s.isRpa ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">${s.type}</span>
+                      <span class="text-slate-500">${s.priority}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${s.title}</h3>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100 text-xs leading-relaxed">
+                  <div>
+                    <div class="font-bold text-slate-500 uppercase mb-1">Hoje</div>
+                    <p class="text-slate-600">${s.hoje}</p>
+                  </div>
+                  <div>
+                    <div class="font-bold text-blue-700 uppercase mb-1">Sugestão</div>
+                    <p class="text-slate-800 font-medium">${s.proposta}</p>
+                  </div>
+                  <div>
+                    <div class="font-bold text-emerald-700 uppercase mb-1">Ganho Esperado</div>
+                    <p class="text-slate-800">${s.ganho}</p>
+                  </div>
+                </div>
+
+                ${s.demo ? `
+                  <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 no-print">
+                    <button onclick="openDemo('${s.demo}')" class="px-3.5 py-2 rounded-xl bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold transition">
+                      ${s.demoLabel} →
+                    </button>
+                    ${s.demo2 ? `
+                      <button onclick="openDemo('${s.demo2}')" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                        ${s.demo2Label} →
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      ` : `
+        <!-- PENDING AREA PLACEHOLDER -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Escopo Previsto da Imersão</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${area.scope}</p>
+          <div class="pt-4 border-t border-slate-100 text-xs text-slate-500">
+            Assim que esta reunião for realizada, as <strong>anotações do cenário atual</strong> e as <strong>sugestões de melhoria/automação</strong> serão registradas nesta página para acompanhamento da Diretoria.
+          </div>
+        </section>
+      `}
+
+      <!-- Clean Bottom Prev / Next Area -->
+      <div class="pt-6 border-t border-slate-200 flex items-center justify-between gap-3 text-xs no-print">
+        ${prevArea
+          ? `<button onclick="selectArea('${prevArea.id}')" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-semibold text-slate-700">← ${prevArea.date} · ${prevArea.gestor}</button>`
+          : `<button onclick="selectArea('visao-geral')" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-semibold text-slate-700">← Visão Geral</button>`}
+        ${nextArea
+          ? `<button onclick="selectArea('${nextArea.id}')" class="px-3.5 py-2 rounded-xl bg-[#0b2244] hover:bg-blue-800 text-white font-semibold">${nextArea.date} · ${nextArea.gestor} →</button>`
+          : '<span></span>'}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   CLEAN ON-DEMAND INTERACTIVE EXAMPLES (MODAL)
+   ============================================================================ */
+let currentDemo = null;
+
+function openDemo(name) {
+  currentDemo = name;
+  renderModalContent();
+  document.getElementById('demoModal').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('demoModal').classList.add('hidden');
+  currentDemo = null;
+}
+
+function renderModalContent() {
+  const ey = document.getElementById('modalEyebrow');
+  const ti = document.getElementById('modalTitle');
+  const bd = document.getElementById('modalBody');
+
+  if (currentDemo === 'folha') {
+    ey.textContent = '21/12 · Simoni — Exemplo Interativo';
+    ti.textContent = 'Conciliador Automático de Folha (PDF × CSV)';
+    const rows = [
+      { c: '001', e: 'Salário Base', p: 980200, v: 980200 },
+      { c: '042', e: 'Hora Extra 50% — Operação', p: 148620.40, v: demoFolhaFixed['042'] ? 148620.40 : 146420.40 },
+      { c: '078', e: 'Adicional Noturno', p: 64150, v: demoFolhaFixed['078'] ? 64150 : 63900 },
+      { c: '105', e: 'DSR sobre Horas Extras', p: 41800, v: 41800 },
+    ];
+    const fmt = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <p class="text-slate-600">Exemplo ilustrativo de como o i9 aponta exatamente os eventos divergentes em segundos. Clique em <strong>Corrigir</strong> para testar:</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[500px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <tr><th class="py-2.5 px-3">Cód.</th><th class="py-2.5 px-3">Evento</th><th class="py-2.5 px-3 text-right">PDF</th><th class="py-2.5 px-3 text-right">CSV</th><th class="py-2.5 px-3 text-right">Diferença</th><th class="py-2.5 px-3 text-center">Status</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rows.map(r => {
+                const d = r.p - r.v; const div = Math.abs(d) > 0.01;
+                return `<tr class="${div ? 'bg-red-50/70' : ''}">
+                  <td class="py-2.5 px-3 font-mono font-bold">${r.c}</td>
+                  <td class="py-2.5 px-3 ${div ? 'font-bold text-red-800' : ''}">${r.e}</td>
+                  <td class="py-2.5 px-3 text-right font-mono">${fmt(r.p)}</td>
+                  <td class="py-2.5 px-3 text-right font-mono">${fmt(r.v)}</td>
+                  <td class="py-2.5 px-3 text-right font-mono font-bold ${div ? 'text-red-600' : 'text-emerald-600'}">${div ? '+' + fmt(d) : 'R$ 0,00'}</td>
+                  <td class="py-2.5 px-3 text-center">${div ? `<button onclick="demoFolhaFixed['${r.c}']=true; renderModalContent()" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold">Corrigir</button>` : '<span class="text-emerald-700 font-bold">OK</span>'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${(demoFolhaFixed['042'] || demoFolhaFixed['078']) ? `<button onclick="demoFolhaFixed={'042':false,'078':false}; renderModalContent()" class="text-blue-700 font-semibold hover:underline">↺ Restaurar exemplo</button>` : ''}
+      </div>
+    `;
+  } else if (currentDemo === 'rpa') {
+    ey.textContent = '22/12 · Gabi — Sugestão de RPA no Transnet Web';
+    ti.textContent = 'Modelo de Fluxo Executivo: RPA de Lançamento Automático';
+    const steps = [
+      ['1', 'Gestor (WhatsApp)', 'Envia a foto do atestado no canal oficial.'],
+      ['2', 'i9 + IA', 'Lê Nome, CID e datas e localiza a matrícula automaticamente.'],
+      ['3', 'Trava da Gabi (DP)', 'Conferência obrigatória Foto × Dados em 1 clique.'],
+      ['4', 'Robô RPA (Transnet Web)', 'Acessa a tela Web do Transnet e lança o atestado em < 15s.'],
+      ['5', 'Comprovante & Alertas', 'Salva Protocolo + Print da tela e atualiza alertas (>15d / D-7).'],
+    ];
+    bd.innerHTML = `
+      <div class="space-y-5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-slate-700"><strong>Por que RPA?</strong> Lança direto na tela Web do Transnet sem precisar pagar ou aguardar API do fornecedor.</span>
+          <div class="flex gap-1.5">
+            <button onclick="demoRpaErr=false; renderModalContent()" class="px-2.5 py-1 rounded-lg font-bold ${!demoRpaErr ? 'bg-[#0b2244] text-white' : 'bg-white border border-slate-200 text-slate-600'}">Fluxo Normal</button>
+            <button onclick="demoRpaErr=true; renderModalContent()" class="px-2.5 py-1 rounded-lg font-bold ${demoRpaErr ? 'bg-amber-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">Se o Transnet cair?</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          ${steps.map(([n,t,d], i) => `
+            <button onclick="demoRpaStep=${i}; renderModalContent()" class="text-left p-3.5 rounded-xl border transition ${demoRpaStep===i ? 'border-blue-600 bg-blue-50/50 ring-1 ring-blue-500' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+              <div class="font-mono font-bold text-blue-700 mb-1">PASSO 0${n}</div>
+              <div class="font-extrabold text-slate-900">${t}</div>
+              <p class="text-slate-600 mt-1 leading-relaxed">${d}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        ${!demoRpaErr ? `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <strong>Fluxo Normal:</strong> Nada entra no ERP sem o clique da Gabi. O robô consome 1 item por vez (zero duplicidade), digita no Transnet Web em menos de 15 segundos e devolve <strong>Protocolo + Print da tela</strong> para auditoria.
+          </div>
+        ` : `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
+            <strong>Contingência Automática:</strong> Se o Transnet Web oscilar ou der erro, o robô <strong>salva o print do erro</strong>, tenta novamente sozinho em <strong>2, 4 e 8 minutos</strong> e só alerta o DP se persistir — nenhum atestado é perdido ou duplicado.
+          </div>
+        `}
+      </div>
+    `;
+  } else if (currentDemo === 'atestados') {
+    ey.textContent = '22/12 · Gabi — Exemplo da Tela no i9';
+    ti.textContent = 'Tabela de Atestados (6 Colunas), Trava & Alertas';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        ${!demoAtApproved ? `
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <span><strong>🔒 Trava da Gabi:</strong> Mat. 4290 · Pedro Henrique Souza (Motorista) · 22/12 a 24/12 · CID J06.9 (03 dias)</span>
+            <button onclick="demoAtApproved=true; renderModalContent()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">✓ Aprovar → Enviar ao RPA</button>
+          </div>
+        ` : `
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between items-center text-emerald-900">
+            <span><strong>✓ Aprovado!</strong> Robô RPA lançou no Transnet e salvou o protocolo <strong>#TR-1001</strong>.</span>
+            <button onclick="demoAtApproved=false; renderModalContent()" class="underline font-bold">↺ Resetar</button>
+          </div>
+        `}
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <tr><th class="py-2.5 px-3">Mat.</th><th class="py-2.5 px-3">Funcionário</th><th class="py-2.5 px-3">Período</th><th class="py-2.5 px-3">CID</th><th class="py-2.5 px-3">Dias</th><th class="py-2.5 px-3">Alerta / Status</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${demoAtApproved ? '<tr class="bg-emerald-50/40"><td class="py-2.5 px-3 font-mono font-bold">4290</td><td class="py-2.5 px-3 font-semibold">Pedro Henrique (Motorista)</td><td class="py-2.5 px-3">22/12 a 24/12</td><td class="py-2.5 px-3 font-mono">J06.9</td><td class="py-2.5 px-3">03d</td><td class="py-2.5 px-3 text-emerald-700 font-bold">✓ Lançado RPA (#TR-1001)</td></tr>' : ''}
+              <tr class="bg-red-50/50"><td class="py-2.5 px-3 font-mono font-bold">4108</td><td class="py-2.5 px-3 font-semibold">Carlos Mendes (Motorista)</td><td class="py-2.5 px-3">08/12 a 27/12</td><td class="py-2.5 px-3 font-mono">M54.5</td><td class="py-2.5 px-3 font-bold text-red-700">20d</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full font-bold blink-tag">⚠ &gt; 15 DIAS (INSS)</span></td></tr>
+              <tr class="bg-red-50/50"><td class="py-2.5 px-3 font-mono font-bold">3812</td><td class="py-2.5 px-3 font-semibold">Roberto Costa (Motorista)</td><td class="py-2.5 px-3">15/12 a 24/12</td><td class="py-2.5 px-3 font-mono">S93.4 (+J11)</td><td class="py-2.5 px-3 font-bold text-red-700">10d (18d)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full font-bold blink-tag">⚠ SOMA CID DIFERENTE &gt; 15d</span></td></tr>
+              <tr class="bg-amber-50/50"><td class="py-2.5 px-3 font-mono font-bold">2094</td><td class="py-2.5 px-3 font-semibold">Ana Paula Silva (Adm.)</td><td class="py-2.5 px-3">16/12 a 29/12</td><td class="py-2.5 px-3 font-mono">K29.7</td><td class="py-2.5 px-3">14d</td><td class="py-2.5 px-3 text-amber-800 font-bold">📞 Alerta D-7 · Ligar avisando retorno</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } else if (currentDemo === 'disciplinar') {
+    ey.textContent = '22/12 · Gabi — Novo Módulo no i9';
+    ti.textContent = 'Advertências & Suspensões: Trava de Foto + Aprovação';
+    bd.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+          <div class="font-extrabold text-slate-900">1. Tela do Gestor (Trava de Foto)</div>
+          <div class="p-3 rounded-xl border-2 border-dashed ${demoDiscPhoto ? 'border-emerald-300 bg-emerald-50/50' : 'border-red-300 bg-red-50'}">
+            <div class="flex justify-between font-bold mb-1">
+              <span>Foto do Termo Assinado *</span>
+              <button onclick="demoDiscPhoto=!demoDiscPhoto; renderModalContent()" class="underline text-blue-700">${demoDiscPhoto ? 'Remover p/ testar' : 'Anexar foto'}</button>
+            </div>
+            <div class="${demoDiscPhoto ? 'text-emerald-700' : 'text-red-700 font-semibold'}">${demoDiscPhoto ? '✓ Foto_Suspensao_3920.jpg anexada' : '🔒 Envio bloqueado sem foto'}</div>
+          </div>
+          <div class="text-slate-600">Mat. 3920 · João Pereira · Suspensão · 23/12 a 24/12 (02 dias)</div>
+          <button ${!demoDiscPhoto ? 'disabled' : ''} onclick="demoDiscApproved=false; renderModalContent()" class="w-full py-2 rounded-lg font-bold ${demoDiscPhoto ? 'bg-[#0b2244] text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
+            ${demoDiscPhoto ? 'Liberado para enviar à Gabi' : '🔒 Anexe a foto primeiro'}
+          </button>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+          <div class="font-extrabold text-slate-900">2. Aprovação Gabi → Transnet</div>
+          <div class="p-3 rounded-xl border ${demoDiscApproved ? 'border-emerald-200 bg-emerald-50/50' : 'border-amber-200 bg-amber-50/50'} space-y-2">
+            <div><strong>Mat. 3920 · João Pereira</strong> · Suspensão (23/12 a 24/12)</div>
+            ${!demoDiscApproved
+              ? `<button onclick="demoDiscApproved=true; renderModalContent()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">✓ Aprovar → Gravar no Transnet</button>`
+              : `<div class="text-emerald-700 font-bold">✓ Aprovado e gravado no Transnet (#TR-9842) + Painel BI atualizado</div>`}
+          </div>
+        </div>
+      </div>
+    `;
   }
-  renderRpaSteps();
 }
 
-function playRpaDemo() {
-  const btn = document.getElementById('btnSimRpa');
-  if (rpaTimer) { clearInterval(rpaTimer); rpaTimer = null; btn.textContent = '▶ Simular Robô em Ação'; return; }
-  setRpaView('normal');
-  btn.textContent = '⏸ Pausar Simulação';
-  rpaActive = 0; renderRpaSteps();
-  document.getElementById('rpaLiveBanner').innerHTML = `<span>${RPA_STEPS[0].live}</span>`;
-  rpaTimer = setInterval(() => {
-    rpaActive++;
-    if (rpaActive >= RPA_STEPS.length) { clearInterval(rpaTimer); rpaTimer = null; btn.textContent = '▶ Simular Novamente'; return; }
-    renderRpaSteps();
-    document.getElementById('rpaLiveBanner').innerHTML = `<span>${RPA_STEPS[rpaActive].live}</span>`;
-  }, 1500);
+function render() {
+  renderSidebar();
+  const area = AREAS.find(a => a.id === selectedId) || AREAS[0];
+  document.getElementById('mainContent').innerHTML = area.isOverview ? renderOverview() : renderAreaDetail(area);
 }
 
-renderRpaSteps();
+render();
 </script>
 </body>
 </html>
