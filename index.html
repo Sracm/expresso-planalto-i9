@@ -75,13 +75,13 @@
         <div class="mt-4 pt-3.5 border-t border-slate-100">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="font-semibold text-slate-600">Progresso da Imersão</span>
-            <span class="font-bold text-slate-900">2 / 11 áreas</span>
+            <span class="font-bold text-slate-900">4 / 11 áreas</span>
           </div>
           <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="h-full bg-[#0b2244] rounded-full" style="width: 18%"></div>
+            <div class="h-full bg-[#0b2244] rounded-full" style="width: 36%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
-            <span>4 sugestões registradas</span>
+            <span>4 sugestões · 1 ponto em análise</span>
             <span>Entrega: 08/01</span>
           </div>
         </div>
@@ -216,8 +216,24 @@ const AREAS = [
     macro: 'Adm-Fin',
     title: 'Caixa e Conciliações',
     gestor: 'Letícia',
-    status: 'next',
-    scope: 'Mapeamento da rotina de fechamento de caixa, conciliações bancárias/cartões e identificação de planilhas paralelas ou conferências manuais.',
+    status: 'done',
+    notes: [
+      'Processo avaliado junto à Letícia: no geral, a rotina de Caixa e Conciliações encontra-se operacional e ativa.',
+      'Ponto de atenção identificado no fechamento da conciliação diária: a pessoa responsável ainda digita manualmente o nome do motorista, o dia e o valor do dia para realizar o fechamento.',
+      'Será necessário reservar 1 dia dedicado para acompanhar na prática a rotina manual realizada hoje e, a partir disso, propor melhoria ou automação específica.',
+    ],
+    suggestions: [
+      {
+        code: 'A1',
+        type: 'Ponto de Atenção · Imersão 1 Dia',
+        isAttention: true,
+        priority: 'Próxima Etapa (Aprofundamento)',
+        title: 'Aprofundar Fechamento da Conciliação Diária (Digitação Manual)',
+        hoje: 'No fechamento diário, a equipe ainda digita manualmente nome do motorista, dia e valor do dia.',
+        proposta: 'Dedicar 1 dia de acompanhamento prático da rotina manual atual para mapear a origem dos dados e propor melhoria ou automação (eliminando a digitação manual).',
+        ganho: 'Diagnóstico preciso da causa raiz para reduzir retrabalho diário e risco de erro de digitação no fechamento de caixa.',
+      },
+    ],
   },
   {
     id: '23-12-dre',
@@ -226,8 +242,23 @@ const AREAS = [
     macro: 'Adm-Fin',
     title: 'DRE e RGI Financeiro',
     gestor: 'Letícia',
-    status: 'planned',
-    scope: 'Entendimento da montagem do DRE e RGI Financeiro, origem das bases no ERP e oportunidades de automação de consolidação gerencial.',
+    status: 'done',
+    notes: [
+      'Alinhamento realizado com a Letícia sobre as rotinas de DRE e RGI Financeiro.',
+      'Aparentemente o processo encontra-se operacional e ativo, sem bloqueios críticos imediatos reportados nesta etapa.',
+      'O principal foco de aprofundamento na área financeira foi direcionado ao fechamento manual da conciliação diária (registrado em Caixa e Conciliações).',
+    ],
+    suggestions: [
+      {
+        code: 'OK',
+        type: 'Status · Processo Estável',
+        priority: 'Monitoramento Contínuo',
+        title: 'Processo Operacional e Ativo (Sem Gargalo Crítico Imediato)',
+        hoje: 'Rotinas de DRE e RGI Financeiro operando normalmente com a equipe financeira.',
+        proposta: 'Manter a operação atual estável e priorizar o tempo de engenharia/automação no ponto crítico identificado na conciliação diária.',
+        ganho: 'Foco de execução onde há maior retorno operacional imediato na frente Adm-Fin.',
+      },
+    ],
   },
   {
     id: '23-12-escala',
@@ -236,7 +267,7 @@ const AREAS = [
     macro: 'Operação / Tráfego',
     title: 'Escala Operacional',
     gestor: 'Josué',
-    status: 'planned',
+    status: 'next',
     scope: 'Fluxo de montagem e ajustes de escala, impacto de afastamentos/atestados (integração com alerta D-7) e gargalos operacionais.',
   },
   {
@@ -399,13 +430,13 @@ function renderOverview() {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Áreas no Cronograma</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">2 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
-          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni (21/12) e Gabi (22/12)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni (21/12), Gabi (22/12) e Letícia (22–23/12)</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
-          <div class="text-xs font-medium text-slate-500">Melhorias já Mapeadas</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 <span class="text-sm font-medium text-slate-400">propostas prontas</span></div>
-          <div class="text-xs text-slate-500 mt-1">Folha, Base i9, Atestados e Disciplinar</div>
+          <div class="text-xs font-medium text-slate-500">Melhorias &amp; Pontos de Atenção</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
+          <div class="text-xs text-amber-700 font-medium mt-1">Conciliação diária (Letícia): 1 dia de imersão</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Destaque Técnico</div>
@@ -426,7 +457,7 @@ function renderOverview() {
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span class="font-mono font-bold text-slate-500">${area.date} · ${area.gestor}</span>
                   <span class="text-slate-300">•</span>
-                  <span class="px-2 py-0.5 rounded-md font-semibold ${sug.isRpa ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-700'}">${sug.type}</span>
+                  <span class="px-2 py-0.5 rounded-md font-semibold ${sug.isRpa ? 'bg-blue-50 text-blue-800 border border-blue-200' : sug.isAttention ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'}">${sug.type}</span>
                 </div>
                 <div class="text-sm font-bold text-slate-900">${sug.title}</div>
                 <p class="text-xs text-slate-600 leading-relaxed">${sug.ganho}</p>
@@ -528,12 +559,12 @@ function renderAreaDetail(area) {
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Sugestões de Melhoria &amp; Automação (${area.suggestions.length})</h2>
           <div class="space-y-4">
             ${area.suggestions.map(s => `
-              <article class="bg-white rounded-2xl border ${s.isRpa ? 'border-blue-300 ring-1 ring-blue-100' : 'border-slate-200'} p-5 sm:p-6 space-y-4">
+              <article class="bg-white rounded-2xl border ${s.isRpa ? 'border-blue-300 ring-1 ring-blue-100' : s.isAttention ? 'border-amber-300 ring-1 ring-amber-100' : 'border-slate-200'} p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                       <span class="font-mono font-bold text-slate-400">${s.code}</span>
-                      <span class="px-2.5 py-0.5 rounded-md font-semibold ${s.isRpa ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">${s.type}</span>
+                      <span class="px-2.5 py-0.5 rounded-md font-semibold ${s.isRpa ? 'bg-[#0b2244] text-white' : s.isAttention ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}">${s.type}</span>
                       <span class="text-slate-500">${s.priority}</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${s.title}</h3>
