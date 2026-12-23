@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelo de Fluxo RPA Transnet — Apresentação Executiva Diretoria</title>
+    <meta name="description" content="Modelo de Fluxo Executivo — RPA de Lançamento Automático no Transnet Web (i9 · Supabase · Playwright) · Expresso Planalto." />
+  <meta property="og:title" content="Expresso Planalto — Fluxo Executivo RPA Transnet (Aprovação Diretoria)" />
+  <meta property="og:description" content="Fluxo interativo em 4 raias com Trava Humana (DP/Gabi), Fila Segura, Contingência/Retry e Evidência Automática no Transnet Web." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --sidebar: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #eff6ff;
+      --link: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #0284c7;
+      --chart-4: #7c3aed;
+      --chart-5: #ea580c;
+    }
+    [data-theme="dark"] {
+      --background: #071326;
+      --card: #0d1f3c;
+      --content: #0a1931;
+      --sidebar: #0a1931;
+      --border: #1e3a5f;
+      --card-border: #1e3a5f;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #162d50;
+      --secondary-foreground: #f1f5f9;
+      --accent: #162d50;
+      --link: #60a5fa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #38bdf8;
+      --chart-4: #a78bfa;
+      --chart-5: #fb923c;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 13%, transparent);
+      border-color: color-mix(in srgb, var(--success) 40%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 42%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 13%, transparent);
+      border-color: color-mix(in srgb, var(--error) 40%, transparent);
+      color: var(--error);
+    }
+    .tint-chart-2 {
+      background: color-mix(in srgb, var(--chart-2) 13%, transparent);
+      border-color: color-mix(in srgb, var(--chart-2) 40%, transparent);
+      color: var(--chart-2);
+    }
+    .tint-chart-4 {
+      background: color-mix(in srgb, var(--chart-4) 13%, transparent);
+      border-color: color-mix(in srgb, var(--chart-4) 40%, transparent);
+      color: var(--chart-4);
+    }
+
+    .node-active {
+      box-shadow: 0 0 0 2.5px var(--primary), 0 10px 24px -10px color-mix(in srgb, var(--primary) 45%, transparent);
+      transform: translateY(-2px);
+    }
+    .node-active-error {
+      box-shadow: 0 0 0 2.5px var(--error), 0 10px 24px -10px color-mix(in srgb, var(--error) 45%, transparent);
+      transform: translateY(-2px);
+    }
+    .node-active-warning {
+      box-shadow: 0 0 0 2.5px var(--warning), 0 10px 24px -10px color-mix(in srgb, var(--warning) 45%, transparent);
+      transform: translateY(-2px);
+    }
+    .node-dim {
+      opacity: 0.42;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- EXECUTIVE HEADER -->
+    <header class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+            <span class="w-4 h-0.5 bg-[var(--primary)] inline-block rounded-full"></span>
+            EXPRESSO PLANALTO · PROJETO AUTOMAÇÃO &amp; MELHORIA (i9 → TRANSNET)
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
+            Modelo de Fluxo Executivo: RPA de Lançamento Automático no Transnet Web
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            Arquitetura ponta a ponta para eliminar a tripla digitação de atestados médicos — mantendo a <strong>Trava Humana do DP (Gabi)</strong> antes do robô gravar no <strong>Transnet Web</strong>, com evidência visual (print + protocolo) e zero dependência de API do ERP.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+          <span class="px-3 py-1.5 rounded-full border tint-primary text-xs font-bold">VISÃO DIRETORIA</span>
+          <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold transition" title="Alternar tema Claro / Escuro">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold transition">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Executive KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4 pt-4 border-t border-[var(--border)] text-xs">
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/60">
+          <div class="text-[var(--muted-foreground)] font-semibold">Digitação no Transnet</div>
+          <div class="text-base font-black text-[var(--success)] mt-0.5">0% Manual</div>
+          <div class="text-[var(--muted-foreground)]">Robô preenche pós-aprovação</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/60">
+          <div class="text-[var(--muted-foreground)] font-semibold">Governança &amp; Risco</div>
+          <div class="text-base font-black text-[var(--warning)] mt-0.5">Trava 100% Humana</div>
+          <div class="text-[var(--muted-foreground)]">Nada entra sem aval da Gabi</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/60">
+          <div class="text-[var(--muted-foreground)] font-semibold">Rastreabilidade</div>
+          <div class="text-base font-black text-[var(--primary)] mt-0.5">Print + Protocolo</div>
+          <div class="text-[var(--muted-foreground)]">Evidência salva por lançamento</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/60">
+          <div class="text-[var(--muted-foreground)] font-semibold">Dependência de Fornecedor</div>
+          <div class="text-base font-black text-[var(--chart-2)] mt-0.5">Zero Custo de API</div>
+          <div class="text-[var(--muted-foreground)]">Opera direto no Transnet Web</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE SCENARIO & SIMULATOR BAR -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] mr-1">Cenário para demonstrar:</span>
+        <button id="sc-sucesso" onclick="setScenario('sucesso')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition"></button>
+        <button id="sc-retry" onclick="setScenario('retry')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition"></button>
+        <button id="sc-governanca" onclick="setScenario('governanca')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition"></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="playBtn" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shadow-sm">
+          ▶ Simular Passo a Passo
+        </button>
+        <button onclick="resetSim()" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN 4-SWIMLANE FLOW DIAGRAM -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold">Fluxo Operacional em 4 Raias (Clique em qualquer etapa para ver detalhes)</h2>
+          <p id="scenarioSubtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full border tint-primary font-semibold">👤 Ação Humana</span>
+          <span class="px-2.5 py-1 rounded-full border tint-success font-semibold">⚡ Automação / IA</span>
+          <span class="px-2.5 py-1 rounded-full border tint-chart-4 font-semibold">🤖 Robô RPA (Playwright)</span>
+        </div>
+      </div>
+
+      <div id="swimlaneContainer" class="space-y-3.5"></div>
+    </section>
+
+    <!-- INTERACTIVE STEP INSPECTOR -->
+    <section id="inspectorPanel" class="rounded-2xl border border-[var(--primary)]/45 bg-[var(--card)] p-4 sm:p-5 shadow-sm"></section>
+
+    <!-- GOVERNANCE, CONTINGENCY & EXECUTIVE SUMMARY -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: 3 Pillars of Security for the Board -->
+      <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold">Controles de Segurança &amp; Governança Embutidos no RPA</h2>
+          <span class="px-2.5 py-0.5 rounded-full border tint-success text-xs font-bold">PRONTO P/ AUDITORIA</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 space-y-1.5">
+            <div class="font-extrabold text-[var(--primary)]">1. Zero Duplicidade</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Fila atômica no Postgres (<code>FOR UPDATE SKIP LOCKED</code>): cada atestado aprovado é bloqueado para 1 único robô e jamais é lançado duas vezes no Transnet.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 space-y-1.5">
+            <div class="font-extrabold text-[var(--warning)]">2. Contingência &amp; Retry</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Se o Transnet Web ficar lento ou fora do ar, o RPA grava o print + trace do erro e reprocessa automaticamente (2 min → 4 min → 8 min) antes de alertar o DP.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 space-y-1.5">
+            <div class="font-extrabold text-[var(--success)]">3. Conformidade LGPD</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Fotos médicas ficam em Storage privado com RLS por perfil. Credenciais do Transnet e chaves ficam isoladas no servidor do robô (nunca expostas no navegador).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Before vs After + Next Steps -->
+      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+        <h2 class="text-sm font-extrabold">Impacto Direto na Operação (Antes × Com RPA)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] uppercase">
+                <th class="py-2 pr-2">Etapa</th>
+                <th class="py-2 px-2 text-[var(--error)]">Hoje (Manual)</th>
+                <th class="py-2 pl-2 text-[var(--success)]">Com RPA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-2 font-bold">Lançamento</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">3× (Transnet + i9 + Excel)</td>
+                <td class="py-2 pl-2 font-semibold">1 clique na Trava → Auto</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-bold">Tempo / item</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">5 a 8 min de digitação</td>
+                <td class="py-2 pl-2 font-semibold">&lt; 15 seg (robô)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-bold">Evidência</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">Sem print / sem log</td>
+                <td class="py-2 pl-2 font-semibold">Print + Protocolo + Log</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-bold">Implantação</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">Depende de TI/API ERP</td>
+                <td class="py-2 pl-2 font-semibold">Imediata via Transnet Web</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 pb-4">
+      <span><strong>Expresso Planalto</strong> · Modelo Funcional RPA Transnet (i9 · Supabase · Playwright)</span>
+      <span>Elaborado por Antonio · Inteligência de Dados &amp; Automação</span>
+    </footer>
+  </div>
+
+<script>
+const SCENARIOS = {
+  sucesso: {
+    id: 'sucesso',
+    label: '✓ 1. Fluxo Padrão (Sucesso)',
+    subtitle: 'Caminho feliz: Gestor envia foto → IA extrai e casa matrícula → Gabi aprova na Trava → Robô RPA lança no Transnet Web e devolve Protocolo + Print.',
+    sequence: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10', 'n11'],
+  },
+  retry: {
+    id: 'retry',
+    label: '⚠ 2. Contingência & Retry (Oscilação ERP)',
+    subtitle: 'Resiliência operacional: Transnet Web oscila ou retorna erro → RPA captura Print + Trace, aciona Retry automático (2/4/8 min) e só alerta o DP se esgotar tentativas.',
+    sequence: ['n4', 'n5', 'n6', 'n7', 'n9', 'n5'],
+  },
+  governanca: {
+    id: 'governanca',
+    label: '🔒 3. Governança, Trava & Alertas (>15d / D-7)',
+    subtitle: 'Conformidade trabalhista e LGPD: Foto no Storage privado (RLS), conferência obrigatória da Gabi na Trava e disparo de alertas piscantes (>15d INSS) e D-7.',
+    sequence: ['n1', 'n2', 'n3', 'n4', 'n11'],
+  },
+};
+
+const NODES = {
+  n1: {
+    id: 'n1', lane: 1, step: '01', actor: '👤 Gestor', tone: 'tint-primary',
+    title: 'Envio da Foto no WhatsApp',
+    short: 'Gestor fotografa o atestado e envia no canal oficial (WhatsApp / HelenaCRM).',
+    who: 'Gestor de Operações ou Administrativo (100% da empresa)',
+    before: 'Enviava em grupo informal; Gabi precisava baixar manualmente cada imagem.',
+    after: 'Webhook dispara na hora para o Supabase — zero download manual.',
+    control: 'Canal oficial com registro de remetente, data e hora.',
+    output: 'Evento Webhook → media_id + imagem salva em Supabase Storage privado (LGPD).',
+  },
+  n2: {
+    id: 'n2', lane: 2, step: '02', actor: '⚡ IA + Match', tone: 'tint-success',
+    title: 'Leitura IA + Match de Matrícula',
+    short: 'Edge Function + Visão IA extrai Nome, CID e Datas; Postgres cruza o nome e acha a Matrícula.',
+    who: 'Supabase Edge Function + IA Multimodal (Gemini Vision) + Postgres',
+    before: 'Gabi lia a foto no olho e procurava a matrícula manualmente no Transnet.',
+    after: 'Extração automática em segundos + tabela oficial de 6 colunas preenchida.',
+    control: 'Validação automática de datas (Data Fim ≥ Data Início) e cálculo de dias.',
+    output: '{ matricula: "4290", nome: "Pedro Henrique Souza", inicio: "22/12/2026", fim: "24/12/2026", cid: "J06.9", dias: 3 }',
+  },
+  n3: {
+    id: 'n3', lane: 2, step: '03', actor: '👤 Trava DP', tone: 'tint-warning',
+    title: 'Trava do Analista (Gabi)',
+    short: 'Gabi vê Foto × Dados extraídos lado a lado e clica em APROVAR (ou ajusta se necessário).',
+    who: 'Analista de DP (Gabi) — acesso autenticado com RLS (perfil dp_analista)',
+    before: 'Redigitava os mesmos dados no Transnet, no i9 e na planilha Excel.',
+    after: '1 clique de validação: o sistema só libera para o RPA após aprovação explícita.',
+    control: 'Bloqueio rígido no banco: status_trava = APROVADO + aprovado_por (UUID) + timestamp.',
+    output: 'Trigger no Postgres muda rpa_status de AGUARDANDO_TRAVA → PENDENTE.',
+  },
+  n4: {
+    id: 'n4', lane: 2, step: '04', actor: '⚡ Fila Segura', tone: 'tint-success',
+    title: 'Fila Atômica (SKIP LOCKED)',
+    short: 'Atestado aprovado entra na fila do Supabase com trava anti-duplicidade para o robô.',
+    who: 'Supabase PostgreSQL (RPC claim_next_atestado_rpa restrita à service_role)',
+    before: 'Sem controle de fila ou status; risco de esquecer ou lançar duas vezes.',
+    after: 'Índice parcial enxuto + FOR UPDATE SKIP LOCKED garante 1 lançamento único por registro.',
+    control: 'Recuperação automática de lock travado (>10 min) e isolamento de permissões.',
+    output: 'Status atualizado para PROCESSANDO (worker_id: "rpa-transnet-pc01", tentativa: 1/3).',
+  },
+  n5: {
+    id: 'n5', lane: 3, step: '05', actor: '🤖 RPA Login', tone: 'tint-chart-4',
+    title: 'Worker Playwright + Sessão Transnet',
+    short: 'Robô Python/Playwright captura o item da fila e abre/valida sessão no Transnet Web.',
+    who: 'Worker RPA (Python 3.13 + Playwright Chromium — modo visível ou headless)',
+    before: 'Analista precisava abrir o Transnet e navegar menu por menu a cada foto.',
+    after: 'Worker fica em modo contínuo (--watch) consumindo a fila em segundos.',
+    control: 'Credenciais isoladas no .env do servidor/PC dedicado; seletores em JSON configurável.',
+    output: 'Sessão autenticada no Transnet Web + Playwright Tracing ligado para auditoria.',
+  },
+  n6: {
+    id: 'n6', lane: 3, step: '06', actor: '🤖 RPA Form', tone: 'tint-chart-4',
+    title: 'Preenchimento Automático no ERP',
+    short: 'Robô navega até Atestados, busca a Matrícula e preenche Início, Fim, Dias e CID.',
+    who: 'TransnetPlaywrightBot (seletores desacoplados em config/selectors.json)',
+    before: 'Digitação manual propensa a erro de troca de dígito em CID ou data.',
+    after: 'Preenchimento exato com os dados já conferidos na Trava da Gabi (< 15 seg).',
+    control: 'Auto-wait nativo do Playwright + leitura de alertas/erros retornados pelo próprio Transnet.',
+    output: 'Formulário submetido no Transnet Web (botão Salvar acionado).',
+  },
+  n7: {
+    id: 'n7', lane: 3, step: '07', actor: '🤖 Validação', tone: 'tint-chart-4',
+    title: 'Confirmação: Salvou com Sucesso?',
+    short: 'Robô verifica a mensagem de sucesso/protocolo na tela ou detecta erro/timeout.',
+    who: 'Motor de verificação do RPA (sem depender de "cliques cegos")',
+    before: 'Sem registro estruturado de quando e qual protocolo foi gerado.',
+    after: 'Captura o número do protocolo exibido na tela e tira screenshot de página inteira.',
+    control: 'Decisão determinística: Sucesso → Protocolo + Print | Erro → Trace + Retry.',
+    output: 'Decisão: SUCESSO (#TR-1001 + atestado_905.png) ou FALHA (trace_905.zip).',
+  },
+  n8: {
+    id: 'n8', lane: 3, step: '08', actor: '⚡ Evidência', tone: 'tint-success',
+    title: 'Grava Protocolo & Evidência no i9',
+    short: 'RPA chama complete_atestado_rpa: marca CONCLUÍDO, salva protocolo, duração e print.',
+    who: 'RPC complete_atestado_rpa (Supabase) + tabela rpa_execucoes_log',
+    before: 'Sem trilha de auditoria ligando foto do WhatsApp ao lançamento no ERP.',
+    after: 'Rastreabilidade total: Foto Original ↔ Aprovação Gabi ↔ Protocolo Transnet ↔ Print.',
+    control: 'Log imutável de cada execução (worker, tentativa, duração em ms, protocolo).',
+    output: 'rpa_status = CONCLUIDO | protocolo = #TR-1001 | duracao = 11.400 ms.',
+  },
+  n9: {
+    id: 'n9', lane: 3, step: '08B', actor: '⚠ Contingência', tone: 'tint-error',
+    title: 'Retry Automático + Alerta DP',
+    short: 'Em erro/timeout, salva Print + Trace e reagenda (2 → 4 → 8 min); após 3 falhas alerta o DP.',
+    who: 'RPC fail_atestado_rpa (backoff exponencial automático)',
+    before: 'Oscilação do sistema interrompia o trabalho e exigia retrabalho manual.',
+    after: 'Auto-recuperação transparente sem perder registros; só escala para humano se persistir.',
+    control: 'Playwright Trace (.zip) + Screenshot do erro permitem diagnóstico imediato.',
+    output: 'rpa_status = RETRY (próxima tentativa em +2 min) ou ERRO após 3 tentativas.',
+  },
+  n10: {
+    id: 'n10', lane: 4, step: '09', actor: '🏢 ERP Central', tone: 'tint-primary',
+    title: 'Reflexo Oficial no Transnet (Ponto/Folha)',
+    short: 'Atestado gravado nativamente no ERP Transnet, refletindo direto na Folha e Ponto.',
+    who: 'Transnet Web (ERP Central — fonte oficial de Folha e Ponto)',
+    before: 'Dependia da velocidade de digitação manual para não atrasar fechamento da folha.',
+    after: 'Atualização contínua ao longo do dia — elimina gargalo no fechamento mensal.',
+    control: 'Transnet continua sendo o ERP central oficial (sem sistemas paralelos).',
+    output: 'Afastamento registrado na ficha do colaborador (Motorista ou Administrativo).',
+  },
+  n11: {
+    id: 'n11', lane: 4, step: '10', actor: '📊 Diretoria', tone: 'tint-chart-2',
+    title: 'Alertas (>15d / D-7) & Painel Diretoria',
+    short: 'View segura atualiza alertas piscantes (>15d INSS / CID diferente), D-7 e BI de absenteísmo.',
+    who: 'Plataforma i9 (CRM Evoluído) — Visão DP, Gestores e Diretoria',
+    before: 'Controle reativo em Excel, sem aviso prévio de retorno e sem visão em tempo real.',
+    after: 'Alerta automático >15d (único ou soma 60d), aviso D-7 para ligar e BI por CID/setor.',
+    control: 'View vw_atestados_alertas com security_invoker = true (respeita RLS).',
+    output: 'Painel em tempo real + SLA de aprovação + 100% de cobertura (Motoristas + Interno).',
+  },
+};
+
+const LANES = [
+  {
+    id: 1,
+    badge: 'RAIA 1 · ORIGEM',
+    title: 'Operação & Gestores',
+    sub: 'WhatsApp / HelenaCRM',
+    accent: 'bg-[var(--primary)] text-[var(--primary-foreground)]',
+    nodes: ['n1'],
+  },
+  {
+    id: 2,
+    badge: 'RAIA 2 · i9 + SUPABASE',
+    title: 'IA, Trava & Fila Segura',
+    sub: 'Governança & LGPD',
+    accent: 'bg-[var(--success)] text-white',
+    nodes: ['n2', 'n3', 'n4'],
+  },
+  {
+    id: 3,
+    badge: 'RAIA 3 · MOTOR RPA',
+    title: 'Robô Python + Playwright',
+    sub: 'Zero digitação + Retry',
+    accent: 'bg-[var(--chart-4)] text-white',
+    nodes: ['n5', 'n6', 'n7', 'n8', 'n9'],
+  },
+  {
+    id: 4,
+    badge: 'RAIA 4 · ERP & VALOR',
+    title: 'Transnet & Diretoria',
+    sub: 'Folha, Ponto & BI',
+    accent: 'bg-[var(--card)] border-2 border-[var(--primary)] text-[var(--foreground)]',
+    nodes: ['n10', 'n11'],
+  },
+];
+
+const state = {
+  scenario: 'sucesso',
+  selectedNode: 'n3',
+  playIndex: -1,
+  timer: null,
+};
+
+function setScenario(id) {
+  stopPlay();
+  state.scenario = id;
+  state.selectedNode = SCENARIOS[id].sequence[0];
+  render();
+}
+
+function selectNode(id) {
+  stopPlay();
+  state.selectedNode = id;
+  render();
+}
+
+function stopPlay() {
+  if (state.timer) {
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+  state.playIndex = -1;
+}
+
+function resetSim() {
+  stopPlay();
+  state.selectedNode = SCENARIOS[state.scenario].sequence[0];
+  render();
+}
+
+function togglePlay() {
+  if (state.timer) {
+    stopPlay();
+    render();
+    return;
+  }
+  const seq = SCENARIOS[state.scenario].sequence;
+  state.playIndex = 0;
+  state.selectedNode = seq[0];
+  render();
+
+  state.timer = setInterval(() => {
+    state.playIndex++;
+    if (state.playIndex >= seq.length) {
+      stopPlay();
+      render();
+      return;
+    }
+    state.selectedNode = seq[state.playIndex];
+    render();
+  }, 1500);
+}
+
+function render() {
+  const sc = SCENARIOS[state.scenario];
+
+  // Scenario buttons
+  Object.values(SCENARIOS).forEach(s => {
+    const btn = document.getElementById('sc-' + s.id);
+    if (!btn) return;
+    btn.textContent = s.label;
+    const active = s.id === state.scenario;
+    if (active) {
+      const activeCls = s.id === 'retry'
+        ? 'bg-[var(--error)] text-white border-[var(--error)]'
+        : s.id === 'governanca'
+          ? 'bg-[var(--warning)] text-white border-[var(--warning)]'
+          : 'bg-[var(--success)] text-white border-[var(--success)]';
+      btn.className = `px-3 py-1.5 rounded-xl border text-xs font-bold transition shadow-sm ${activeCls}`;
+    } else {
+      btn.className = 'px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold transition';
+    }
+  });
+
+  document.getElementById('scenarioSubtitle').textContent = sc.subtitle;
+  const playBtn = document.getElementById('playBtn');
+  playBtn.textContent = state.timer ? '⏸ Pausar Simulação' : '▶ Simular Passo a Passo';
+
+  // Render Swimlanes
+  const container = document.getElementById('swimlaneContainer');
+  container.innerHTML = LANES.map(lane => {
+    const colsClass = lane.nodes.length === 1
+      ? 'grid-cols-1'
+      : lane.nodes.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2'
+        : lane.nodes.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5';
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <!-- Lane Label -->
+        <div class="lg:col-span-2 rounded-xl p-3 flex flex-col justify-center ${lane.accent}">
+          <div class="text-xs font-bold opacity-85">${lane.badge}</div>
+          <div class="text-sm font-black mt-0.5 leading-snug">${lane.title}</div>
+          <div class="text-xs opacity-90 mt-0.5">${lane.sub}</div>
+        </div>
+
+        <!-- Lane Nodes -->
+        <div class="lg:col-span-10 grid ${colsClass} gap-2.5">
+          ${lane.nodes.map(nid => {
+            const node = NODES[nid];
+            const inScenario = sc.sequence.includes(nid);
+            const isSelected = state.selectedNode === nid;
+            const activeRing = isSelected
+              ? (nid === 'n9' ? 'node-active-error border-[var(--error)]' : nid === 'n3' ? 'node-active-warning border-[var(--warning)]' : 'node-active border-[var(--primary)]')
+              : 'border-[var(--border)] hover:border-[var(--primary)]/60';
+            const dimClass = !inScenario && !isSelected ? 'node-dim' : '';
+
+            return `
+              <button onclick="selectNode('${nid}')" class="text-left p-3 rounded-xl border bg-[var(--background)] transition flex flex-col justify-between gap-2 ${activeRing} ${dimClass}">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md border font-mono text-xs font-extrabold ${node.tone}">${node.step}</span>
+                    <span class="text-xs font-bold text-[var(--muted-foreground)] truncate">${node.actor}</span>
+                  </div>
+                  <div class="text-xs font-extrabold leading-snug text-[var(--foreground)]">${node.title}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${node.short}</p>
+                </div>
+                <div class="pt-1.5 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                  <span class="${isSelected ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]'}">${isSelected ? '● Em foco' : 'Ver detalhe'}</span>
+                  ${inScenario ? `<span class="font-bold text-[var(--success)]">No fluxo</span>` : `<span class="text-[var(--muted-foreground)]">Alternativo</span>`}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Render Inspector Panel
+  const sel = NODES[state.selectedNode];
+  document.getElementById('inspectorPanel').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg border font-mono text-xs font-black ${sel.tone}">ETAPA ${sel.step}</span>
+        <h3 class="text-sm sm:text-base font-extrabold">${sel.title}</h3>
+        <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">${sel.actor}</span>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)]">Responsável: <strong class="text-[var(--foreground)]">${sel.who}</strong></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/70 space-y-1">
+        <div class="font-extrabold text-[var(--error)] uppercase">Antes (Manual)</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">${sel.before}</p>
+      </div>
+      <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/70 space-y-1">
+        <div class="font-extrabold text-[var(--success)] uppercase">Com o RPA Transnet</div>
+        <p class="leading-relaxed font-medium">${sel.after}</p>
+      </div>
+      <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/70 space-y-1">
+        <div class="font-extrabold text-[var(--warning)] uppercase">Controle &amp; Segurança</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">${sel.control}</p>
+      </div>
+      <div class="p-3 rounded-xl border border-[var(--primary)]/40 bg-[var(--background)] space-y-1">
+        <div class="font-extrabold text-[var(--primary)] uppercase">Evidência / Saída Técnica</div>
+        <p class="font-mono leading-relaxed break-words">${sel.output}</p>
+      </div>
+    </div>
+  `;
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+  try { localStorage.setItem('i9-fluxo-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+}
+(function initTheme() {
+  try {
+    if (localStorage.getItem('i9-fluxo-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = '☀️';
+    }
+  } catch (e) {}
+})();
+render();
+</script>
+</body>
+</html>
