@@ -341,8 +341,8 @@ function s1() {
       <div class="mt-9 pt-5 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
         <div><div class="text-slate-400 uppercase font-semibold">Elaborado por</div><div class="text-white font-bold mt-0.5">Antonio · Analista de Dados</div></div>
         <div><div class="text-slate-400 uppercase font-semibold">Patrocínio / Diretoria</div><div class="text-white font-bold mt-0.5">Guilherme Máximo</div></div>
-        <div><div class="text-slate-400 uppercase font-semibold">Frentes Apresentadas</div><div class="text-white font-bold mt-0.5">Folha (Simoni) &amp; Ponto/i9 (Gabi)</div></div>
-        <div><div class="text-slate-400 uppercase font-semibold">Ciclo de Imersão</div><div class="text-white font-bold mt-0.5">21/12/2026 a 08/01/2027</div></div>
+        <div><div class="text-slate-400 uppercase font-semibold">Frentes Apresentadas</div><div class="text-white font-bold mt-0.5">Simoni (Folha), Gabi (DP/i9) &amp; Letícia (Caixa/DRE)</div></div>
+        <div><div class="text-slate-400 uppercase font-semibold">Ciclo de Imersão</div><div class="text-white font-bold mt-0.5">21/12/2026 a 08/01/2027 · Parcial 23/12</div></div>
       </div>
     </section>
   `;
@@ -382,7 +382,7 @@ function s2() {
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni) e 22/12 Manhã (Simoni / Gabi) — Mapeados', 'Próximos dias no Slide 03')}
+      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni), 22/12 (Gabi) e 22–23/12 (Letícia) — Mapeados', '4/11 Áreas Concluídas')}
 
       <!-- 4 Big Scannable Improvement Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
@@ -405,6 +405,18 @@ function s2() {
             </div>
           </div>
         `).join('')}
+      </div>
+
+      <!-- Agenda Letícia: Caixa/Conciliações & DRE/RGI -->
+      <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 mb-4 space-y-2 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-amber-950">📅 22/12 TARDE &amp; 23/12 MANHÃ · Caixa, Conciliações, DRE e RGI Financeiro (Letícia)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold">⚠ 1 DIA P/ APROFUNDAR</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-700"><strong class="text-emerald-700">Status Atual:</strong> Processos de Caixa, DRE e RGI estão <strong>operacionais e ativos</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-800"><strong class="text-amber-800">Ponto de Atenção:</strong> Fechamento da <strong>conciliação diária</strong> ainda digita manualmente <strong>nome do motorista, dia e valor do dia</strong> → reservar <strong>1 dia dedicado</strong> para acompanhar a rotina manual e propor melhoria/automação.</div>
+        </div>
       </div>
 
       <!-- Highlighted RPA Recommendation Banner -->
@@ -1136,7 +1148,7 @@ function s15() {
             </table>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-            <strong>Critério:</strong> Começar por <strong>A1 (Folha)</strong> entrega retorno imediato, <strong>A2 (Base i9)</strong> libera 100% da empresa e <strong>A3 (Atestados + RPA)</strong> elimina a tripla digitação sem depender de API do fornecedor.
+            <strong>Critério:</strong> Começar por <strong>A1 (Folha)</strong> entrega retorno imediato, <strong>A2 (Base i9)</strong> libera 100% da empresa e <strong>A3 (Atestados + RPA)</strong> elimina a tripla digitação sem depender de API do fornecedor. Em paralelo, reservar <strong>1 dia com a Letícia</strong> para analisar a digitação manual no fechamento da <strong>conciliação diária</strong> (motorista, dia e valor).
           </div>
         </div>
         <div class="lg:col-span-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
@@ -1183,7 +1195,7 @@ function s16() {
         <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2">
           <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">02</span>
           <h2 class="text-base font-extrabold text-white">Imersão nas Demais Áreas</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">Aplicar o mesmo diagnóstico em Caixa/DRE, Escala, Tratativas, CCO/Cittati, Telemetria, SESMT, PCM, Almoxarifado e Compras.</p>
+          <p class="text-xs text-slate-300 leading-relaxed">Reservar 1 dia prático na <strong>conciliação diária (Letícia)</strong> e avançar no diagnóstico em Escala (Josué), Tratativas, CCO/Cittati, Telemetria, SESMT, PCM, Almoxarifado e Compras.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2">
           <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">03</span>
