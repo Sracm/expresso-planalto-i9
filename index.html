@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expresso Planalto — Diagnóstico de Automação &amp; Evolução da Plataforma i9 (CRM)</title>
-    <meta name="description" content="Plano de ação visual e desenho funcional — Evolução da Plataforma i9 (CRM) integrada ao Transnet (ERP Central) · Expresso Planalto." />
-  <meta property="og:title" content="Expresso Planalto — Diagnóstico de Automação & Evolução da Plataforma i9 (CRM)" />
-  <meta property="og:description" content="Apresentação executiva interativa (15 slides) com protótipos funcionais: Conciliador PDF×CSV, Atestados com IA/Trava/D-7, Módulo Disciplinar e BI." />
+    <meta name="description" content="Plano de ação visual e desenho funcional — Evolução da Plataforma i9 (CRM) integrada ao Transnet (ERP Central) com sugestão de RPA · Expresso Planalto." />
+  <meta property="og:title" content="Expresso Planalto — Diagnóstico de Automação, Plataforma i9 & RPA Transnet" />
+  <meta property="og:description" content="Apresentação executiva interativa (16 slides) com protótipos funcionais: Conciliador PDF×CSV, Atestados com IA/Trava/D-7 + Modelo de Fluxo RPA Transnet Web, Módulo Disciplinar e BI." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -204,9 +204,9 @@
       <nav id="chapterNav" class="hidden lg:flex items-center gap-1 bg-[var(--background)] p-1 rounded-xl border border-[var(--border)] overflow-x-auto">
         <button data-chapter="1" onclick="goToSlide(1)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">1. Visão &amp; Agenda</button>
         <button data-chapter="2" onclick="goToSlide(4)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">2. Folha PDF×CSV</button>
-        <button data-chapter="3" onclick="goToSlide(6)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">3. i9 &amp; Atestados</button>
-        <button data-chapter="4" onclick="goToSlide(10)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">4. Advertências</button>
-        <button data-chapter="5" onclick="goToSlide(13)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">5. Arquitetura &amp; Plano</button>
+        <button data-chapter="3" onclick="goToSlide(6)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">3. i9, Atestados &amp; RPA</button>
+        <button data-chapter="4" onclick="goToSlide(11)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">4. Advertências</button>
+        <button data-chapter="5" onclick="goToSlide(14)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition whitespace-nowrap">5. Arquitetura &amp; Plano</button>
       </nav>
 
       <!-- Controls -->
@@ -217,10 +217,10 @@
         <button onclick="toggleFullscreen()" class="hidden sm:flex p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium items-center gap-1 transition" title="Tela Cheia (Apresentação)">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
         </button>
-        <button onclick="openSlideGrid()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium flex items-center gap-1.5 transition" title="Ver todos os 15 slides (Tecla G)">
+        <button onclick="openSlideGrid()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium flex items-center gap-1.5 transition" title="Ver todos os 16 slides (Tecla G)">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span class="hidden sm:inline">Slides</span>
-          <span id="slideCounterBadge" class="font-mono font-bold text-[var(--primary)]">01/15</span>
+          <span id="slideCounterBadge" class="font-mono font-bold text-[var(--primary)]">01/16</span>
         </button>
         <button id="prevBtn" onclick="prevSlide()" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] disabled:opacity-40 transition text-xs font-medium flex items-center gap-1" title="Slide anterior (←)">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -237,9 +237,9 @@
     <div class="lg:hidden border-t border-[var(--border)] px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
       <button data-chapter="1" onclick="goToSlide(1)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">1. Visão (1–3)</button>
       <button data-chapter="2" onclick="goToSlide(4)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">2. Folha (4–5)</button>
-      <button data-chapter="3" onclick="goToSlide(6)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">3. Atestados (6–9)</button>
-      <button data-chapter="4" onclick="goToSlide(10)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">4. Disciplinar (10–12)</button>
-      <button data-chapter="5" onclick="goToSlide(13)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">5. Arquitetura (13–15)</button>
+      <button data-chapter="3" onclick="goToSlide(6)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">3. Atestados &amp; RPA (6–10)</button>
+      <button data-chapter="4" onclick="goToSlide(11)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">4. Disciplinar (11–13)</button>
+      <button data-chapter="5" onclick="goToSlide(14)" class="chapter-btn px-2.5 py-1 rounded-lg text-xs font-medium transition">5. Arquitetura (14–16)</button>
     </div>
   </header>
 
@@ -255,7 +255,7 @@
         <span class="font-semibold text-[var(--foreground)]">Expresso Planalto</span> · Projeto Automação e Melhoria
       </div>
       <div id="slideDots" class="hidden md:flex items-center gap-1.5"></div>
-      <div id="footerRightLabel" class="text-xs text-[var(--muted-foreground)] font-mono shrink-0">01 / 15</div>
+      <div id="footerRightLabel" class="text-xs text-[var(--muted-foreground)] font-mono shrink-0">01 / 16</div>
     </div>
   </footer>
 
@@ -267,7 +267,7 @@
     <div class="max-w-5xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl p-4 sm:p-6">
       <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">Navegação Completa · 15 Slides Interativos</h2>
+          <h2 class="text-base sm:text-lg font-bold">Navegação Completa · 16 Slides Interativos</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Clique em qualquer slide para ir direto. Use ← / → no teclado para navegar.</p>
         </div>
         <button onclick="closeSlideGrid()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] text-xs font-semibold">Fechar (ESC)</button>
@@ -298,19 +298,26 @@ const SLIDES_META = [
   { id: 4, chapter: 2, tag: 'Frente 1 · Folha', title: 'Conferência de Folha no Transnet: Manual vs Automático', footer: 'Frente 1 — Folha de Pagamento (Horas Extras e Adicionais)' },
   { id: 5, chapter: 2, tag: 'Protótipo Interativo · Folha', title: 'Conciliador Automático PDF × CSV & Plano de Ação', footer: 'Proposta Funcional — Conciliador Automático de Folha (Simoni)' },
   { id: 6, chapter: 3, tag: 'Frente 2 · Plataforma i9', title: 'Diagnóstico da Plataforma i9: Lacuna de Cobertura e Fluxos Paralelos', footer: 'Frente 2 — Plataforma i9 e Rotinas de Departamento Pessoal (Gabi)' },
-  { id: 7, chapter: 3, tag: 'Frente 2A · Atestados', title: 'Atestados: Arquitetura Moderna Supabase + IA + Trava', footer: 'Frente 2A — Arquitetura Funcional Moderna de Atestados' },
+  { id: 7, chapter: 3, tag: 'Frente 2A · Atestados', title: 'Atestados: Arquitetura Moderna Supabase + IA + Trava + RPA', footer: 'Frente 2A — Arquitetura Funcional Moderna de Atestados' },
   { id: 8, chapter: 3, tag: 'Protótipo Interativo · Atestados', title: 'Tabela 6 Colunas, Trava do Analista e 3 Alertas Visuais', footer: 'Frente 2A — Tabela Estruturada de Atestados, Trava e Alertas' },
-  { id: 9, chapter: 3, tag: 'Roadmap Atestados', title: 'Roadmap de Implantação & Stack 100% Supabase', footer: 'Frente 2A — Mapa Estratégico de Melhoria e Implantação (Atestados)' },
-  { id: 10, chapter: 4, tag: 'Frente 2B · Fluxo Disciplinar', title: 'Advertências e Suspensões: Fluxo Swimlane & Regras', footer: 'Frente 2B — Fluxo Funcional do Novo Módulo de Advertências e Suspensões' },
-  { id: 11, chapter: 4, tag: 'Protótipo Interativo · Disciplinar', title: 'Lançamento (Foto Obrigatória) & Módulo de Aprovação (Gabi)', footer: 'Frente 2B — Conceito das Telas: Lançamento & Aprovação' },
-  { id: 12, chapter: 4, tag: 'BI Interativo · Disciplinar', title: 'Painel Gerencial de Advertências/Suspensões & Etapas i9', footer: 'Frente 2B — Painel Gerencial para Gestores e Plano de Implantação' },
-  { id: 13, chapter: 5, tag: 'Arquitetura Alvo', title: 'Arquitetura Alvo: i9 (CRM Evoluído) Integrado ao Transnet', footer: 'Arquitetura Funcional — Visão Alvo para Decisão da Diretoria' },
-  { id: 14, chapter: 5, tag: 'Priorização', title: 'Priorização Executiva & Matriz Impacto × Esforço', footer: 'Plano de Ação — Priorização de Curto e Médio Prazo' },
-  { id: 15, chapter: 5, tag: 'Próximos Passos', title: 'Da Imersão à Transformação: Caminho até 08/01', footer: 'Próximos Passos & Continuidade · Entrega Final 08/01/2027' },
+  { id: 9, chapter: 3, tag: 'Roadmap Atestados', title: 'Roadmap de Implantação & Stack 100% Supabase + RPA', footer: 'Frente 2A — Mapa Estratégico de Melhoria e Implantação (Atestados)' },
+  { id: 10, chapter: 3, tag: 'Sugestão RPA · Atestados', title: 'Modelo de Fluxo Executivo: RPA de Lançamento Automático no Transnet Web', footer: 'Frente 2A — Sugestão RPA (Playwright → Transnet Web)' },
+  { id: 11, chapter: 4, tag: 'Frente 2B · Fluxo Disciplinar', title: 'Advertências e Suspensões: Fluxo Swimlane & Regras', footer: 'Frente 2B — Fluxo Funcional do Novo Módulo de Advertências e Suspensões' },
+  { id: 12, chapter: 4, tag: 'Protótipo Interativo · Disciplinar', title: 'Lançamento (Foto Obrigatória) & Módulo de Aprovação (Gabi)', footer: 'Frente 2B — Conceito das Telas: Lançamento & Aprovação' },
+  { id: 13, chapter: 4, tag: 'BI Interativo · Disciplinar', title: 'Painel Gerencial de Advertências/Suspensões & Etapas i9', footer: 'Frente 2B — Painel Gerencial para Gestores e Plano de Implantação' },
+  { id: 14, chapter: 5, tag: 'Arquitetura Alvo', title: 'Arquitetura Alvo: i9 (CRM Evoluído) Integrado ao Transnet', footer: 'Arquitetura Funcional — Visão Alvo para Decisão da Diretoria' },
+  { id: 15, chapter: 5, tag: 'Priorização', title: 'Priorização Executiva & Matriz Impacto × Esforço', footer: 'Plano de Ação — Priorização de Curto e Médio Prazo' },
+  { id: 16, chapter: 5, tag: 'Próximos Passos', title: 'Da Imersão à Transformação: Caminho até 08/01', footer: 'Próximos Passos & Continuidade · Entrega Final 08/01/2027' },
 ];
 
 const state = {
   currentSlide: 1,
+
+  // Slide 10 (RPA Transnet Flow)
+  rpaScenario: 'sucesso',
+  rpaSelectedNode: 'n3',
+  rpaPlayIndex: -1,
+  rpaTimer: null,
 
   // Slide 1
   hubHover: null,
@@ -451,11 +458,12 @@ function fmtShortDateBR(iso) {
    ============================================================================ */
 function goToSlide(n) {
   if (state.pipeTimer) { clearInterval(state.pipeTimer); state.pipeTimer = null; }
-  state.currentSlide = Math.max(1, Math.min(15, n));
+  if (state.rpaTimer) { clearInterval(state.rpaTimer); state.rpaTimer = null; state.rpaPlayIndex = -1; }
+  state.currentSlide = Math.max(1, Math.min(SLIDES_META.length, n));
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function nextSlide() { if (state.currentSlide < 15) goToSlide(state.currentSlide + 1); }
+function nextSlide() { if (state.currentSlide < SLIDES_META.length) goToSlide(state.currentSlide + 1); }
 function prevSlide() { if (state.currentSlide > 1) goToSlide(state.currentSlide - 1); }
 
 function openSlideGrid() {
@@ -521,10 +529,10 @@ function renderSlideHeader(eyebrow, title, badgeText, badgeClass = 'tint-primary
 function setHubHover(id) {
   state.hubHover = id;
   const infoMap = {
-    transnet: { label: 'Transnet (ERP Central)', sub: 'Folha, Ponto e Cadastro Mestre', slide: 13 },
-    adv: { label: 'Advertências', sub: 'Foto obrigatória + Aprovação Gabi + BI', slide: 10 },
+    transnet: { label: 'Transnet (ERP Central)', sub: 'Folha, Ponto e Cadastro Mestre', slide: 14 },
+    adv: { label: 'Advertências', sub: 'Foto obrigatória + Aprovação Gabi + BI', slide: 11 },
     conciliador: { label: 'Conciliador PDF×CSV', sub: 'Conferência linha a linha em < 5 seg', slide: 5 },
-    atestados: { label: 'Atestados · D-7', sub: 'WhatsApp + IA + Trava + Alertas >15d', slide: 8 },
+    atestados: { label: 'Atestados · D-7 · RPA', sub: 'WhatsApp + IA + Trava + RPA Transnet Web', slide: 10 },
   };
   ['transnet', 'adv', 'conciliador', 'atestados'].forEach(k => {
     const line = document.getElementById('hub-line-' + k);
@@ -587,7 +595,7 @@ function renderSlide1() {
               <span class="text-2xl font-black text-[var(--success)]">Zero</span>
               <span class="text-xs text-[var(--muted-foreground)] leading-tight">Planilhas paralelas e redigitação alvo</span>
             </button>
-            <button onclick="goToSlide(14)" class="text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/75 hover:border-[var(--primary)] transition flex items-center gap-3">
+            <button onclick="goToSlide(15)" class="text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/75 hover:border-[var(--primary)] transition flex items-center gap-3">
               <span class="text-2xl font-black text-[var(--primary)]">100%</span>
               <span class="text-xs text-[var(--muted-foreground)] leading-tight">Visão funcional &amp; plano de ação</span>
             </button>
@@ -627,11 +635,11 @@ function renderSlide1() {
               </svg>
 
               <!-- Interactive Satellite Buttons -->
-              <button onmouseenter="setHubHover('transnet')" onmouseleave="setHubHover(null)" onclick="goToSlide(13)"
+              <button onmouseenter="setHubHover('transnet')" onmouseleave="setHubHover(null)" onclick="goToSlide(14)"
                 class="absolute top-[14%] left-[2%] px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm transition hover:scale-105 bg-[var(--card)] tint-primary">
                 Transnet (ERP Central)
               </button>
-              <button onmouseenter="setHubHover('adv')" onmouseleave="setHubHover(null)" onclick="goToSlide(10)"
+              <button onmouseenter="setHubHover('adv')" onmouseleave="setHubHover(null)" onclick="goToSlide(11)"
                 class="absolute top-[14%] right-[2%] px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm transition hover:scale-105 bg-[var(--card)] tint-success">
                 Advertências
               </button>
@@ -639,9 +647,9 @@ function renderSlide1() {
                 class="absolute bottom-[14%] left-[2%] px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm transition hover:scale-105 bg-[var(--card)] tint-chart-2">
                 Conciliador PDF×CSV
               </button>
-              <button onmouseenter="setHubHover('atestados')" onmouseleave="setHubHover(null)" onclick="goToSlide(8)"
+              <button onmouseenter="setHubHover('atestados')" onmouseleave="setHubHover(null)" onclick="goToSlide(10)"
                 class="absolute bottom-[14%] right-[2%] px-3 py-1.5 rounded-xl border text-xs font-bold shadow-sm transition hover:scale-105 bg-[var(--card)] tint-warning">
-                Atestados · D-7
+                Atestados · RPA
               </button>
             </div>
             <div id="hubTooltip" class="mt-2 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs text-center min-h-[38px] flex items-center justify-center">
@@ -679,8 +687,8 @@ function renderSlide2() {
   const rows = [
     { id: 1, title: '1. Conferência de Folha', sub: 'Horas Extras e Adicionais', origem: 'Simoni', data: '21/12', asis: 'Exporta PDF + CSV do Transnet; se o total diverge, confere manualmente evento por evento.', tobe: 'Novo módulo na Plataforma i9 conectado ao Transnet com cruzamento linha a linha e coluna de diferenças.', impacto: 'ALTÍSSIMO', tone: 'tint-success', slide: 5 },
     { id: 2, title: '2. Escopo do CRM i9', sub: 'Quadro de Colaboradores', origem: 'Gabi', data: '22/12', asis: 'Plataforma i9 exibe somente motoristas; pessoal interno fica sem visibilidade integrada.', tobe: 'Unificar cadastro de Motoristas e Equipe Interna na mesma base funcional do i9.', impacto: 'ESTRUTURAL', tone: 'tint-primary', slide: 6 },
-    { id: 3, title: '3. Gestão de Atestados', sub: 'CID, Dias e Retorno', origem: 'Gabi', data: '22/12', asis: 'Gestores enviam no WhatsApp; Gabi baixa, lê manual e lança 3x (Transnet + i9 + Excel), sem alertas.', tobe: 'WhatsApp + Supabase (Edge Function + IA) lê foto, busca matrícula → tabela + alertas (>15d / D-7) → trava → input auto ERP.', impacto: 'ALTÍSSIMO', tone: 'tint-success', slide: 8 },
-    { id: 4, title: '4. Advertências e Suspensões', sub: 'Fluxo Disciplinar', origem: 'Gabi', data: '22/12', asis: 'Módulo inativo no i9; pedidos chegam por WhatsApp e Gabi digita manualmente no Transnet.', tobe: 'Montar módulo no i9 (foto obrigatória + motivo + datas) → aprovação Gabi → input auto Transnet + painel gestores.', impacto: 'GOVERNANÇA', tone: 'tint-chart-2', slide: 11 },
+    { id: 3, title: '3. Gestão de Atestados', sub: 'CID, Dias, Retorno & RPA', origem: 'Gabi', data: '22/12', asis: 'Gestores enviam no WhatsApp; Gabi baixa, lê manual e lança 3x (Transnet + i9 + Excel), sem alertas.', tobe: 'WhatsApp + Supabase (Edge Function + IA) lê foto, busca matrícula → tabela + alertas (>15d / D-7) → trava → RPA no Transnet Web (zero custo API).', impacto: 'ALTÍSSIMO', tone: 'tint-success', slide: 10 },
+    { id: 4, title: '4. Advertências e Suspensões', sub: 'Fluxo Disciplinar', origem: 'Gabi', data: '22/12', asis: 'Módulo inativo no i9; pedidos chegam por WhatsApp e Gabi digita manualmente no Transnet.', tobe: 'Montar módulo no i9 (foto obrigatória + motivo + datas) → aprovação Gabi → input auto Transnet + painel gestores.', impacto: 'GOVERNANÇA', tone: 'tint-chart-2', slide: 12 },
   ];
   const filtered = state.summaryFilter === 'TODOS' ? rows : rows.filter(r => r.impacto === state.summaryFilter);
 
@@ -788,7 +796,7 @@ function renderSlide3() {
     { date: '05/01', week: 3, day: 'TER', cat: 'MANUTENCAO', items: ['Manhã: PCM — SR / OS (Fernando)', 'Tarde: Compras (Marivania)'], detail: 'Solicitações de Reparo (SR), Ordens de Serviço (OS) no PCM e fluxo de Compras com Marivania.' },
     { date: '06/01', week: 3, day: 'QUA', cat: 'MANUTENCAO', items: ['Manhã: PCM — MKBF (Fernando)', 'Tarde: Ritual — Peças e Pneus (Marivania)'], detail: 'Indicador MKBF (confiabilidade de frota) e ritual gerencial de Peças e Pneus.' },
     { date: '07/01', week: 3, day: 'QUI', cat: 'CONSOLIDACAO', items: ['Consolidação: Dúvidas, atrasos e assinaturas (Antonio)'], foot: 'Revisão final do Master Plan', detail: 'Dia dedicado à consolidação de todas as 5 macroáreas, saneamento de dúvidas e fechamento do Master Plan do i9.' },
-    { date: '08/01', week: 3, day: 'SEX', cat: 'MARCO', badge: 'MARCO FINAL', items: ['Conversa Final com Guilherme Máximo'], foot: 'Entrega completa do plano de automação & evolução do i9 (CRM)', detail: 'Apresentação executiva final do portfólio completo de automações e evolução da Plataforma i9 integrada ao Transnet.', slide: 15 },
+    { date: '08/01', week: 3, day: 'SEX', cat: 'MARCO', badge: 'MARCO FINAL', items: ['Conversa Final com Guilherme Máximo'], foot: 'Entrega completa do plano de automação & evolução do i9 (CRM)', detail: 'Apresentação executiva final do portfólio completo de automações e evolução da Plataforma i9 integrada ao Transnet.', slide: 16 },
   ];
 
   const categories = [
@@ -1184,9 +1192,9 @@ function renderSlide5() {
 /* ---------- SLIDE 06: DIAGNÓSTICO DA PLATAFORMA i9 ---------- */
 function renderSlide6() {
   const pillars = [
-    { tag: 'PILAR 1 · BASE ÚNICA', title: 'Unificação de Cadastro (Motoristas + Interno)', desc: 'Sincronizar o cadastro completo de colaboradores ativos do Transnet → i9 (matrícula, função, setor e gestor imediato), permitindo que a Gabi acompanhe toda a empresa em um único ambiente.', bullets: ['Fim da visão fragmentada (somente motoristas)', 'Dados cadastrais sempre alinhados ao Transnet'], tone: 'tint-primary', borderTop: 'border-t-[var(--primary)]', slide: 13 },
-    { tag: 'PILAR 2 · ATESTADOS & ALERTAS', title: 'WhatsApp + IA + Match → Trava → Transnet', desc: 'Leitura automática das fotos do WhatsApp via Supabase (Edge Functions + Storage + IA), busca automática de matrícula no Transnet, tabela estruturada (6 colunas), alertas (>15d e D-7) e trava do analista antes do input automático.', bullets: ['Elimina o triplo trabalho manual (Transnet + i9 + Excel)', 'Governança com trava + alertas piscantes (>15d) e D-7'], tone: 'tint-success', borderTop: 'border-t-[var(--success)]', slide: 8 },
-    { tag: 'PILAR 3 · NOVO MÓDULO DISCIPLINAR', title: 'Montar Advertências & Suspensões no i9', desc: 'Módulo ainda inativo no i9: criar tela p/ o Gestor lançar com foto obrigatória (matrícula, nome, motivo e datas da suspensão), fila de aprovação da Gabi, input automático no Transnet e painel gerencial.', bullets: ['Trava impede envio sem foto + zero digitação no Transnet', 'Painel p/ gestores por funcionário, mês, ano e motivos'], tone: 'tint-warning', borderTop: 'border-t-[var(--warning)]', slide: 11 },
+    { tag: 'PILAR 1 · BASE ÚNICA', title: 'Unificação de Cadastro (Motoristas + Interno)', desc: 'Sincronizar o cadastro completo de colaboradores ativos do Transnet → i9 (matrícula, função, setor e gestor imediato), permitindo que a Gabi acompanhe toda a empresa em um único ambiente.', bullets: ['Fim da visão fragmentada (somente motoristas)', 'Dados cadastrais sempre alinhados ao Transnet'], tone: 'tint-primary', borderTop: 'border-t-[var(--primary)]', slide: 14 },
+    { tag: 'PILAR 2 · ATESTADOS, ALERTAS & RPA', title: 'WhatsApp + IA + Match → Trava → RPA Transnet', desc: 'Leitura automática das fotos do WhatsApp via Supabase (Edge Functions + Storage + IA), busca automática de matrícula, tabela estruturada (6 colunas), alertas (>15d e D-7), trava do analista e sugestão de RPA Playwright no Transnet Web.', bullets: ['Elimina o triplo trabalho manual (Transnet + i9 + Excel)', 'Sugestão RPA: lançamento no Transnet Web sem custo de API'], tone: 'tint-success', borderTop: 'border-t-[var(--success)]', slide: 10 },
+    { tag: 'PILAR 3 · NOVO MÓDULO DISCIPLINAR', title: 'Montar Advertências & Suspensões no i9', desc: 'Módulo ainda inativo no i9: criar tela p/ o Gestor lançar com foto obrigatória (matrícula, nome, motivo e datas da suspensão), fila de aprovação da Gabi, input automático no Transnet e painel gerencial.', bullets: ['Trava impede envio sem foto + zero digitação no Transnet', 'Painel p/ gestores por funcionário, mês, ano e motivos'], tone: 'tint-warning', borderTop: 'border-t-[var(--warning)]', slide: 12 },
   ];
 
   return `
@@ -1287,13 +1295,13 @@ function renderSlide7() {
     { id: 3, head: '3. MATCH TRANSNET', sub: 'Busca de Matrícula', bullets: ['Atestado não tem matrícula', 'Consulta base ativa do Transnet (Mot. + Adm)', 'Faz o "bate" do Nome'], foot: 'MATRÍCULA AUTOMÁTICA', tone: 'tint-chart-4', log: 'Match Fuzzy Postgres (99.4%) → Matrícula 4290 · Pedro Henrique Souza · Perfil: Motorista (Ativo)' },
     { id: 4, head: '4. POSTGRES + ALERTAS', sub: 'Supabase DB & Cron', bullets: ['Tabela oficial (6 cols): Matr., Nome, Início, Fim, CID e Qtd. Dias Afastado', 'pg_cron + Realtime (>15d/D-7)'], foot: 'SUBSTITUI 100% O EXCEL', tone: 'tint-success', log: 'INSERT atestados (6 colunas) → pg_cron verifica soma 60d (3d <= 15d) · Status: AGUARDANDO_TRAVA' },
     { id: 5, head: '5. TRAVA DO ANALISTA', sub: 'Aprovação Obrigatória', bullets: ['Analista vê foto × tabela', 'Valida se Nome, Matrícula, CID e datas estão corretos', 'Clica APROVAR ou Ajustar'], foot: '🔒 CONTROLE DE QUALIDADE', tone: 'tint-warning', log: 'Gabi (Auth + RLS) compara foto original × dados extraídos e clica em APROVAR → libera fila pgmq' },
-    { id: 6, head: '6. INPUT TRANSNET', sub: 'pgmq + Edge Function', bullets: ['Pós-aprovação, fila pgmq dispara input no Transnet', 'Zero digitação humana', 'Retry auto + protocolo'], foot: 'SEM INTERFERÊNCIA HUMANA', tone: 'tint-primary', log: 'pgmq worker → POST Transnet ERP (200 OK) · Protocolo salvo: #AT-905 · Reflexo automático no Ponto/Folha' },
+    { id: 6, head: '6. INPUT TRANSNET (RPA)', sub: 'Sugestão: RPA Playwright', bullets: ['Pós-aprovação, fila segura aciona robô RPA no Transnet Web', 'Zero digitação & zero custo API', 'Print + protocolo + retry auto'], foot: '🤖 RPA TRANSNET WEB', tone: 'tint-primary', log: 'Worker RPA Playwright (SKIP LOCKED) → lança no Transnet Web em < 15s · Protocolo #TR-1001 + Print salvo no i9' },
   ];
   const cur = steps.find(s => s.id === state.atestadoPipeStep) || steps[0];
 
   return `
     <section class="space-y-4">
-      ${renderSlideHeader('FRENTE 2A · ATESTADOS MÉDICOS · ARQUITETURA MODERNA COM SUPABASE', 'Atestados: Do Triplo Trabalho à Automação com IA e Trava do Analista', 'Supabase + IA → Trava → Transnet', 'tint-success')}
+      ${renderSlideHeader('FRENTE 2A · ATESTADOS MÉDICOS · ARQUITETURA MODERNA COM SUPABASE + RPA', 'Atestados: Do Triplo Trabalho à Automação com IA, Trava e Sugestão de RPA', 'Supabase + IA → Trava → RPA Transnet', 'tint-success')}
 
       <!-- AS-IS Warning Strip -->
       <div class="rounded-xl border tint-error p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1305,9 +1313,10 @@ function renderSlide7() {
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--success)]">NOVO FLUXO FUNCIONAL PROPOSTO (TO-BE) — 6 ETAPAS INTEGRADAS</div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button onclick="runAtestadoPipeSim()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90">▶ Simular Fluxo (1 → 6)</button>
             <button onclick="goToSlide(8)" class="px-3 py-1.5 rounded-lg border tint-warning text-xs font-bold">Testar Tela &amp; Trava →</button>
+            <button onclick="goToSlide(10)" class="px-3 py-1.5 rounded-lg border tint-chart-4 text-xs font-bold">🤖 Ver Fluxo Executivo RPA →</button>
           </div>
         </div>
 
@@ -1582,14 +1591,14 @@ function renderSlide9() {
     { id: 1, tag: 'FASE 1 · BASE', title: 'Base Unificada (Postgres)', desc: 'Incluir administrativos + motoristas no Supabase Postgres, sincronizados com a tabela de funcionários do Transnet.', stack: 2, border: 'border-t-[var(--primary)]' },
     { id: 2, tag: 'FASE 2 · CAPTURA', title: 'WhatsApp + Edge + IA', desc: 'Conectar Meta Cloud API às Supabase Edge Functions + Storage + IA Multimodal para ler imagens/PDFs.', stack: 1, border: 'border-t-[var(--chart-2)]' },
     { id: 3, tag: 'FASE 3 · MATCH', title: 'Matrícula + pg_cron', desc: 'Cruzar Nome → Matrícula Transnet, gravar tabela de 6 colunas e ativar alertas (>15d, CID dif. e D-7) via pg_cron.', stack: 3, border: 'border-t-[var(--chart-4)]' },
-    { id: 4, tag: 'FASE 4 · TRAVA', title: 'Trava (RLS) + pgmq ERP', desc: 'Tela de Trava do Analista com RLS e disparo automático pós-aprovação via Supabase Queues (pgmq) p/ o Transnet.', stack: 4, border: 'border-t-[var(--warning)]' },
+    { id: 4, tag: 'FASE 4 · TRAVA + RPA', title: 'Trava (RLS) + RPA Transnet', desc: 'Tela de Trava do Analista com RLS + fila segura (SKIP LOCKED) acionando robô RPA Playwright no Transnet Web (sem depender de API).', stack: 4, border: 'border-t-[var(--warning)]' },
     { id: 5, tag: 'FASE 5 · GO-LIVE', title: 'Piloto & Fim do Excel', desc: 'Rodar 15 dias em paralelo com a Gabi, validar 100% de acurácia no Transnet e desligar a planilha Excel.', stack: 0, border: 'border-t-[var(--success)]' },
   ];
   const stackCards = [
     { id: 1, title: '1. Edge Functions + Meta API', desc: 'Recebe webhook oficial do WhatsApp nas Supabase Edge Functions e aciona IA Multimodal (Gemini/Azure) p/ ler fotos.' },
     { id: 2, title: '2. Postgres + Storage (LGPD)', desc: 'Tabela oficial de 6 colunas + base unificada (Mot.+Adm) + Storage privado p/ fotos com Auth e RLS por perfil.' },
     { id: 3, title: '3. pg_cron + Realtime', desc: 'Rotina diária automática calcula somas >15d (mesmo/outro CID) e D-7, exibindo alertas piscantes em tempo real.' },
-    { id: 4, title: '4. Queues (pgmq) → Transnet', desc: 'Pós-Trava do Analista, fila pgmq + Edge Function fazem input automático no ERP Transnet com retry garantido.' },
+    { id: 4, title: '4. Sugestão RPA (Playwright → Transnet Web)', desc: 'Pós-Trava do Analista, fila atômica (SKIP LOCKED) + robô RPA Playwright lança no Transnet Web com print, protocolo e retry automático — zero custo de API do ERP.' },
   ];
   const activePhase = phases.find(p => p.id === state.roadmapPhase) || phases[0];
 
@@ -1625,9 +1634,9 @@ function renderSlide9() {
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- Stack 100% Supabase -->
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-extrabold">Stack Tecnológica — 100% Supabase</h2>
-            <span class="px-2.5 py-0.5 rounded-full border tint-success text-xs font-bold">PLATAFORMA UNIFICADA</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold">Stack Tecnológica — Supabase + Sugestão RPA</h2>
+            <button onclick="goToSlide(10)" class="px-2.5 py-1 rounded-full border tint-chart-4 text-xs font-bold hover:opacity-90">🤖 Ver Modelo de Fluxo RPA (Slide 10) →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${stackCards.map(sc => {
@@ -1671,7 +1680,243 @@ function renderSlide9() {
   `;
 }
 
-/* ---------- SLIDE 10: FLUXO SWIMLANE ADVERTÊNCIAS & SUSPENSÕES ---------- */
+/* ---------- SLIDE 10 (NOVO): MODELO DE FLUXO EXECUTIVO — RPA TRANSNET WEB ---------- */
+const RPA_SCENARIOS = {
+  sucesso: {
+    id: 'sucesso',
+    label: '✓ 1. Fluxo Padrão (Sucesso)',
+    subtitle: 'Caminho feliz: Gestor envia foto → IA extrai e casa matrícula → Gabi aprova na Trava → Robô RPA lança no Transnet Web e devolve Protocolo + Print.',
+    sequence: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n10', 'n11'],
+  },
+  retry: {
+    id: 'retry',
+    label: '⚠ 2. Contingência & Retry (Oscilação ERP)',
+    subtitle: 'Resiliência operacional: Transnet Web oscila ou retorna erro → RPA captura Print + Trace, aciona Retry automático (2/4/8 min) e só alerta o DP se esgotar tentativas.',
+    sequence: ['n4', 'n5', 'n6', 'n7', 'n9', 'n5'],
+  },
+  governanca: {
+    id: 'governanca',
+    label: '🔒 3. Governança, Trava & Alertas (>15d / D-7)',
+    subtitle: 'Conformidade trabalhista e LGPD: Foto no Storage privado (RLS), conferência obrigatória da Gabi na Trava e disparo de alertas piscantes (>15d INSS) e D-7.',
+    sequence: ['n1', 'n2', 'n3', 'n4', 'n11'],
+  },
+};
+
+const RPA_NODES = {
+  n1: { id: 'n1', lane: 1, step: '01', actor: '👤 Gestor', tone: 'tint-primary', title: 'Envio da Foto no WhatsApp', short: 'Gestor fotografa o atestado e envia no canal oficial (WhatsApp / HelenaCRM).', who: 'Gestor de Operações ou Administrativo (100% da empresa)', before: 'Enviava em grupo informal; Gabi precisava baixar manualmente cada imagem.', after: 'Webhook dispara na hora para o Supabase — zero download manual.', control: 'Canal oficial com registro de remetente, data e hora.', output: 'Evento Webhook → media_id + imagem salva em Supabase Storage privado (LGPD).' },
+  n2: { id: 'n2', lane: 2, step: '02', actor: '⚡ IA + Match', tone: 'tint-success', title: 'Leitura IA + Match de Matrícula', short: 'Edge Function + Visão IA extrai Nome, CID e Datas; Postgres cruza o nome e acha a Matrícula.', who: 'Supabase Edge Function + IA Multimodal (Gemini Vision) + Postgres', before: 'Gabi lia a foto no olho e procurava a matrícula manualmente no Transnet.', after: 'Extração automática em segundos + tabela oficial de 6 colunas preenchida.', control: 'Validação automática de datas (Data Fim ≥ Data Início) e cálculo de dias.', output: '{ matricula: "4290", nome: "Pedro Henrique Souza", inicio: "22/12/2026", fim: "24/12/2026", cid: "J06.9", dias: 3 }' },
+  n3: { id: 'n3', lane: 2, step: '03', actor: '👤 Trava DP', tone: 'tint-warning', title: 'Trava do Analista (Gabi)', short: 'Gabi vê Foto × Dados extraídos lado a lado e clica em APROVAR (ou ajusta se necessário).', who: 'Analista de DP (Gabi) — acesso autenticado com RLS (perfil dp_analista)', before: 'Redigitava os mesmos dados no Transnet, no i9 e na planilha Excel.', after: '1 clique de validação: o sistema só libera para o RPA após aprovação explícita.', control: 'Bloqueio rígido no banco: status_trava = APROVADO + aprovado_por (UUID) + timestamp.', output: 'Trigger no Postgres muda rpa_status de AGUARDANDO_TRAVA → PENDENTE.' },
+  n4: { id: 'n4', lane: 2, step: '04', actor: '⚡ Fila Segura', tone: 'tint-success', title: 'Fila Atômica (SKIP LOCKED)', short: 'Atestado aprovado entra na fila do Supabase com trava anti-duplicidade para o robô.', who: 'Supabase PostgreSQL (RPC claim_next_atestado_rpa restrita à service_role)', before: 'Sem controle de fila ou status; risco de esquecer ou lançar duas vezes.', after: 'Índice parcial enxuto + FOR UPDATE SKIP LOCKED garante 1 lançamento único por registro.', control: 'Recuperação automática de lock travado (>10 min) e isolamento de permissões.', output: 'Status atualizado para PROCESSANDO (worker_id: "rpa-transnet-pc01", tentativa: 1/3).' },
+  n5: { id: 'n5', lane: 3, step: '05', actor: '🤖 RPA Login', tone: 'tint-chart-4', title: 'Worker Playwright + Sessão Transnet', short: 'Robô Python/Playwright captura o item da fila e abre/valida sessão no Transnet Web.', who: 'Worker RPA (Python 3.13 + Playwright Chromium — modo visível ou headless)', before: 'Analista precisava abrir o Transnet e navegar menu por menu a cada foto.', after: 'Worker fica em modo contínuo (--watch) consumindo a fila em segundos.', control: 'Credenciais isoladas no .env do servidor/PC dedicado; seletores em JSON configurável.', output: 'Sessão autenticada no Transnet Web + Playwright Tracing ligado para auditoria.' },
+  n6: { id: 'n6', lane: 3, step: '06', actor: '🤖 RPA Form', tone: 'tint-chart-4', title: 'Preenchimento Automático no ERP', short: 'Robô navega até Atestados, busca a Matrícula e preenche Início, Fim, Dias e CID.', who: 'TransnetPlaywrightBot (seletores desacoplados em config/selectors.json)', before: 'Digitação manual propensa a erro de troca de dígito em CID ou data.', after: 'Preenchimento exato com os dados já conferidos na Trava da Gabi (< 15 seg).', control: 'Auto-wait nativo do Playwright + leitura de alertas/erros retornados pelo próprio Transnet.', output: 'Formulário submetido no Transnet Web (botão Salvar acionado).' },
+  n7: { id: 'n7', lane: 3, step: '07', actor: '🤖 Validação', tone: 'tint-chart-4', title: 'Confirmação: Salvou com Sucesso?', short: 'Robô verifica a mensagem de sucesso/protocolo na tela ou detecta erro/timeout.', who: 'Motor de verificação do RPA (sem depender de "cliques cegos")', before: 'Sem registro estruturado de quando e qual protocolo foi gerado.', after: 'Captura o número do protocolo exibido na tela e tira screenshot de página inteira.', control: 'Decisão determinística: Sucesso → Protocolo + Print | Erro → Trace + Retry.', output: 'Decisão: SUCESSO (#TR-1001 + atestado_905.png) ou FALHA (trace_905.zip).' },
+  n8: { id: 'n8', lane: 3, step: '08', actor: '⚡ Evidência', tone: 'tint-success', title: 'Grava Protocolo & Evidência no i9', short: 'RPA chama complete_atestado_rpa: marca CONCLUÍDO, salva protocolo, duração e print.', who: 'RPC complete_atestado_rpa (Supabase) + tabela rpa_execucoes_log', before: 'Sem trilha de auditoria ligando foto do WhatsApp ao lançamento no ERP.', after: 'Rastreabilidade total: Foto Original ↔ Aprovação Gabi ↔ Protocolo Transnet ↔ Print.', control: 'Log imutável de cada execução (worker, tentativa, duração em ms, protocolo).', output: 'rpa_status = CONCLUIDO | protocolo = #TR-1001 | duracao = 11.400 ms.' },
+  n9: { id: 'n9', lane: 3, step: '08B', actor: '⚠ Contingência', tone: 'tint-error', title: 'Retry Automático + Alerta DP', short: 'Em erro/timeout, salva Print + Trace e reagenda (2 → 4 → 8 min); após 3 falhas alerta o DP.', who: 'RPC fail_atestado_rpa (backoff exponencial automático)', before: 'Oscilação do sistema interrompia o trabalho e exigia retrabalho manual.', after: 'Auto-recuperação transparente sem perder registros; só escala para humano se persistir.', control: 'Playwright Trace (.zip) + Screenshot do erro permitem diagnóstico imediato.', output: 'rpa_status = RETRY (próxima tentativa em +2 min) ou ERRO após 3 tentativas.' },
+  n10: { id: 'n10', lane: 4, step: '09', actor: '🏢 ERP Central', tone: 'tint-primary', title: 'Reflexo Oficial no Transnet (Ponto/Folha)', short: 'Atestado gravado nativamente no ERP Transnet, refletindo direto na Folha e Ponto.', who: 'Transnet Web (ERP Central — fonte oficial de Folha e Ponto)', before: 'Dependia da velocidade de digitação manual para não atrasar fechamento da folha.', after: 'Atualização contínua ao longo do dia — elimina gargalo no fechamento mensal.', control: 'Transnet continua sendo o ERP central oficial (sem sistemas paralelos).', output: 'Afastamento registrado na ficha do colaborador (Motorista ou Administrativo).' },
+  n11: { id: 'n11', lane: 4, step: '10', actor: '📊 Diretoria', tone: 'tint-chart-2', title: 'Alertas (>15d / D-7) & Painel Diretoria', short: 'View segura atualiza alertas piscantes (>15d INSS / CID diferente), D-7 e BI de absenteísmo.', who: 'Plataforma i9 (CRM Evoluído) — Visão DP, Gestores e Diretoria', before: 'Controle reativo em Excel, sem aviso prévio de retorno e sem visão em tempo real.', after: 'Alerta automático >15d (único ou soma 60d), aviso D-7 para ligar e BI por CID/setor.', control: 'View vw_atestados_alertas com security_invoker = true (respeita RLS).', output: 'Painel em tempo real + SLA de aprovação + 100% de cobertura (Motoristas + Interno).' },
+};
+
+const RPA_LANES = [
+  { id: 1, badge: 'RAIA 1 · ORIGEM', title: 'Operação & Gestores', sub: 'WhatsApp / HelenaCRM', accent: 'bg-[var(--primary)] text-[var(--primary-foreground)]', nodes: ['n1'] },
+  { id: 2, badge: 'RAIA 2 · i9 + SUPABASE', title: 'IA, Trava & Fila Segura', sub: 'Governança & LGPD', accent: 'bg-[var(--success)] text-white', nodes: ['n2', 'n3', 'n4'] },
+  { id: 3, badge: 'RAIA 3 · MOTOR RPA', title: 'Robô Python + Playwright', sub: 'Zero digitação + Retry', accent: 'bg-[var(--chart-4)] text-white', nodes: ['n5', 'n6', 'n7', 'n8', 'n9'] },
+  { id: 4, badge: 'RAIA 4 · ERP & VALOR', title: 'Transnet & Diretoria', sub: 'Folha, Ponto & BI', accent: 'bg-[var(--card)] border-2 border-[var(--primary)] text-[var(--foreground)]', nodes: ['n10', 'n11'] },
+];
+
+function stopRpaPlay() {
+  if (state.rpaTimer) { clearInterval(state.rpaTimer); state.rpaTimer = null; }
+  state.rpaPlayIndex = -1;
+}
+function setRpaScenario(id) {
+  stopRpaPlay();
+  state.rpaScenario = id;
+  state.rpaSelectedNode = RPA_SCENARIOS[id].sequence[0];
+  render();
+}
+function selectRpaNode(id) {
+  stopRpaPlay();
+  state.rpaSelectedNode = id;
+  render();
+}
+function toggleRpaPlay() {
+  if (state.rpaTimer) { stopRpaPlay(); render(); return; }
+  const seq = RPA_SCENARIOS[state.rpaScenario].sequence;
+  state.rpaPlayIndex = 0;
+  state.rpaSelectedNode = seq[0];
+  render();
+  state.rpaTimer = setInterval(() => {
+    state.rpaPlayIndex++;
+    if (state.rpaPlayIndex >= seq.length) {
+      stopRpaPlay();
+      showToast('Simulação do fluxo RPA concluída!', 'success');
+      render();
+      return;
+    }
+    state.rpaSelectedNode = seq[state.rpaPlayIndex];
+    render();
+  }, 1350);
+}
+
+function renderSlideRpaFlow() {
+  const sc = RPA_SCENARIOS[state.rpaScenario];
+  const sel = RPA_NODES[state.rpaSelectedNode] || RPA_NODES.n3;
+
+  return `
+    <section class="space-y-4">
+      ${renderSlideHeader('FRENTE 2A · ATESTADOS · SUGESTÃO ESTRATÉGICA DE RPA (ZERO CUSTO DE API)', 'Modelo de Fluxo Executivo: RPA de Lançamento Automático no Transnet Web', 'Sugestão Recomendada · Playwright + Supabase', 'tint-chart-4')}
+
+      <!-- 4 Executive KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div class="text-[var(--muted-foreground)] font-semibold">Digitação no Transnet</div>
+          <div class="text-base font-black text-[var(--success)] mt-0.5">0% Manual</div>
+          <div class="text-[var(--muted-foreground)]">Robô preenche pós-aprovação</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div class="text-[var(--muted-foreground)] font-semibold">Governança &amp; Risco</div>
+          <div class="text-base font-black text-[var(--warning)] mt-0.5">Trava 100% Humana</div>
+          <div class="text-[var(--muted-foreground)]">Nada entra sem aval da Gabi</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div class="text-[var(--muted-foreground)] font-semibold">Rastreabilidade</div>
+          <div class="text-base font-black text-[var(--primary)] mt-0.5">Print + Protocolo</div>
+          <div class="text-[var(--muted-foreground)]">Evidência salva por lançamento</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div class="text-[var(--muted-foreground)] font-semibold">Dependência de Fornecedor</div>
+          <div class="text-base font-black text-[var(--chart-2)] mt-0.5">Zero Custo de API</div>
+          <div class="text-[var(--muted-foreground)]">Opera direto no Transnet Web</div>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario & Simulator Bar -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-[var(--muted-foreground)] mr-1">Cenário:</span>
+          ${Object.values(RPA_SCENARIOS).map(s => {
+            const active = s.id === state.rpaScenario;
+            const activeCls = s.id === 'retry'
+              ? 'bg-[var(--error)] text-white border-[var(--error)]'
+              : s.id === 'governanca'
+                ? 'bg-[var(--warning)] text-white border-[var(--warning)]'
+                : 'bg-[var(--success)] text-white border-[var(--success)]';
+            return `<button onclick="setRpaScenario('${s.id}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition ${active ? activeCls : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]'}">${s.label}</button>`;
+          }).join('')}
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleRpaPlay()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition shadow-sm">
+            ${state.rpaTimer ? '⏸ Pausar Simulação' : '▶ Simular Passo a Passo'}
+          </button>
+          <button onclick="setRpaScenario(state.rpaScenario)" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold">↺</button>
+        </div>
+      </div>
+
+      <!-- 4-Swimlane Interactive Flow -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-extrabold">Fluxo Operacional em 4 Raias (Clique em qualquer etapa para inspecionar)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${sc.subtitle}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded-full border tint-primary font-semibold">👤 Humano</span>
+            <span class="px-2 py-0.5 rounded-full border tint-success font-semibold">⚡ Automação / IA</span>
+            <span class="px-2 py-0.5 rounded-full border tint-chart-4 font-semibold">🤖 Robô RPA</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${RPA_LANES.map(lane => {
+            const colsClass = lane.nodes.length === 1 ? 'grid-cols-1'
+              : lane.nodes.length === 2 ? 'grid-cols-1 sm:grid-cols-2'
+              : lane.nodes.length === 3 ? 'grid-cols-1 sm:grid-cols-3'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5';
+            return `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+                <div class="lg:col-span-2 rounded-xl p-3 flex flex-col justify-center ${lane.accent}">
+                  <div class="text-xs font-bold opacity-85">${lane.badge}</div>
+                  <div class="text-sm font-black mt-0.5 leading-snug">${lane.title}</div>
+                  <div class="text-xs opacity-90 mt-0.5">${lane.sub}</div>
+                </div>
+                <div class="lg:col-span-10 grid ${colsClass} gap-2">
+                  ${lane.nodes.map(nid => {
+                    const node = RPA_NODES[nid];
+                    const inScenario = sc.sequence.includes(nid);
+                    const isSel = state.rpaSelectedNode === nid;
+                    return `
+                      <button onclick="selectRpaNode('${nid}')" class="text-left p-2.5 rounded-xl border bg-[var(--background)] transition flex flex-col justify-between gap-1.5 ${isSel ? 'step-glow border-[var(--primary)]' : 'border-[var(--border)] hover:border-[var(--primary)]/60'} ${!inScenario && !isSel ? 'opacity-40' : ''}">
+                        <div class="space-y-1">
+                          <div class="flex items-center justify-between gap-1">
+                            <span class="px-1.5 py-0.5 rounded border font-mono text-xs font-extrabold ${node.tone}">${node.step}</span>
+                            <span class="text-xs font-bold text-[var(--muted-foreground)] truncate">${node.actor}</span>
+                          </div>
+                          <div class="text-xs font-extrabold leading-snug">${node.title}</div>
+                          <p class="text-xs text-[var(--muted-foreground)] leading-snug">${node.short}</p>
+                        </div>
+                        <div class="pt-1 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                          <span class="${isSel ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]'}">${isSel ? '● Em foco' : 'Detalhes'}</span>
+                          ${inScenario ? '<span class="font-bold text-[var(--success)]">Ativo</span>' : '<span class="text-[var(--muted-foreground)]">Alt.</span>'}
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Live Node Inspector -->
+      <div class="rounded-2xl border border-[var(--primary)]/45 bg-[var(--card)] p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg border font-mono text-xs font-black ${sel.tone}">ETAPA ${sel.step}</span>
+            <h3 class="text-sm font-extrabold">${sel.title}</h3>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">${sel.actor}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">Responsável: <strong class="text-[var(--foreground)]">${sel.who}</strong></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/70">
+            <div class="font-extrabold text-[var(--error)] uppercase mb-1">Antes (Manual)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${sel.before}</p>
+          </div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/70">
+            <div class="font-extrabold text-[var(--success)] uppercase mb-1">Com o RPA Transnet</div>
+            <p class="leading-relaxed font-medium">${sel.after}</p>
+          </div>
+          <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/70">
+            <div class="font-extrabold text-[var(--warning)] uppercase mb-1">Controle &amp; Segurança</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${sel.control}</p>
+          </div>
+          <div class="p-2.5 rounded-xl border border-[var(--primary)]/40 bg-[var(--background)]">
+            <div class="font-extrabold text-[var(--primary)] uppercase mb-1">Evidência / Saída</div>
+            <p class="font-mono leading-relaxed break-words">${sel.output}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Controls Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl border border-l-4 border-l-[var(--primary)] border-[var(--border)] bg-[var(--card)]">
+          <strong class="text-[var(--primary)]">1. Zero Duplicidade (SKIP LOCKED)</strong>
+          <p class="text-[var(--muted-foreground)] mt-1">Fila atômica no Postgres garante que cada atestado aprovado seja lançado uma única vez no Transnet.</p>
+        </div>
+        <div class="p-3.5 rounded-xl border border-l-4 border-l-[var(--warning)] border-[var(--border)] bg-[var(--card)]">
+          <strong class="text-[var(--warning)]">2. Contingência &amp; Retry Automático</strong>
+          <p class="text-[var(--muted-foreground)] mt-1">Em oscilação do Transnet Web, o robô salva Print + Trace e tenta novamente (2 → 4 → 8 min) antes de alertar o DP.</p>
+        </div>
+        <div class="p-3.5 rounded-xl border border-l-4 border-l-[var(--success)] border-[var(--border)] bg-[var(--card)]">
+          <strong class="text-[var(--success)]">3. Implantação Imediata (Sem API)</strong>
+          <p class="text-[var(--muted-foreground)] mt-1">Opera na interface Web oficial do Transnet com seletores configuráveis em JSON, eliminando espera e custo de API do fornecedor.</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- SLIDE 11: FLUXO SWIMLANE ADVERTÊNCIAS & SUSPENSÕES ---------- */
 function renderSlide10() {
   const isApprove = state.swimlanePath === 'APROVAR';
 
@@ -1696,7 +1941,7 @@ function renderSlide10() {
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="state.swimlanePath='APROVAR'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isApprove ? 'bg-[var(--success)] text-white border-[var(--success)]' : 'border-[var(--border)] bg-[var(--background)]'}">✓ Caminho SIM (Aprovado → ERP)</button>
             <button onclick="state.swimlanePath='DEVOLVER'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${!isApprove ? 'bg-[var(--warning)] text-white border-[var(--warning)]' : 'border-[var(--border)] bg-[var(--background)]'}">↩ Caminho NÃO (Devolve p/ Ajuste)</button>
-            <button onclick="goToSlide(11)" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Testar Telas ao Vivo →</button>
+            <button onclick="goToSlide(12)" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Testar Telas ao Vivo →</button>
           </div>
         </div>
 
@@ -2345,12 +2590,12 @@ function renderSlide13() {
               <div class="font-extrabold">Base Unificada (Supabase Postgres + RLS)</div>
               <p class="opacity-90 mt-1">100% do quadro ativo: Motoristas + Administrativos · Auth + RLS por perfil · Storage privado p/ fotos (LGPD).</p>
             </div>
-            <div onclick="goToSlide(8)" class="cursor-pointer p-3 rounded-xl border border-[var(--success)]/50 bg-[var(--background)] transition ${hl(['GABI'])}">
-              <div class="font-extrabold text-[var(--success)]">Atestados (WhatsApp + Supabase + IA → ERP)</div>
-              <p class="text-[var(--muted-foreground)] mt-1">Edge Function + IA lê foto, busca matrícula e grava tabela (6 cols) + pg_cron (&gt;15d / D-7); após trava → pgmq ERP.</p>
-              <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full border tint-error font-bold">🔒 TRAVA ANALISTA + ⚠ ALERTAS &gt;15D / D-7</span>
+            <div onclick="goToSlide(10)" class="cursor-pointer p-3 rounded-xl border border-[var(--success)]/50 bg-[var(--background)] transition ${hl(['GABI'])}">
+              <div class="font-extrabold text-[var(--success)]">Atestados (WhatsApp + Supabase + IA → RPA ERP)</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Edge Function + IA lê foto, busca matrícula e grava tabela (6 cols) + pg_cron (&gt;15d / D-7); após trava → robô RPA Playwright lança no Transnet Web.</p>
+              <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full border tint-error font-bold">🔒 TRAVA ANALISTA + 🤖 RPA TRANSNET WEB</span>
             </div>
-            <div onclick="goToSlide(11)" class="cursor-pointer p-3 rounded-xl border border-[var(--chart-2)]/50 bg-[var(--background)] transition ${hl(['GESTOR','GABI'])}">
+            <div onclick="goToSlide(12)" class="cursor-pointer p-3 rounded-xl border border-[var(--chart-2)]/50 bg-[var(--background)] transition ${hl(['GESTOR','GABI'])}">
               <div class="font-extrabold text-[var(--chart-2)]">Novo Módulo: Advertências &amp; Suspensões (i9)</div>
               <p class="text-[var(--muted-foreground)] mt-1">Foto obrigatória (Storage) + dados → aprovação Gabi → pgmq/Edge Function no Transnet + painel Realtime gestores.</p>
               <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full border tint-chart-2 font-bold">🔒 FOTO OBRIGATÓRIA + PAINEL GESTORES</span>
@@ -2419,8 +2664,8 @@ function renderSlide14() {
   const initiatives = [
     { id: 'A1', name: 'Conciliador de Folha (PDF × CSV)', sub: 'Conferência linha a linha', focal: 'Simoni', deliv: 'Novo módulo no i9 para leitura PDF/CSV + conexão Transnet; coluna automática de diferenças.', prio: 'P1 · QUICK WIN', tone: 'tint-success', x: 24, y: 20, bubbleBg: 'bg-[var(--success)]', slide: 5 },
     { id: 'A2', name: 'Base Unificada no i9', sub: 'Motoristas + Pessoal Interno', focal: 'Gabi / TI', deliv: 'Sincronizar cadastro completo de colaboradores ativos do Transnet para o i9.', prio: 'P1 · FUNDAÇÃO', tone: 'tint-primary', x: 42, y: 36, bubbleBg: 'bg-[var(--primary)]', slide: 6 },
-    { id: 'A3', name: 'Módulo Atestados + Alerta D-7', sub: 'Fim do Excel + Transnet', focal: 'Gabi', deliv: 'WhatsApp + Supabase (Edge/Storage/pg_cron) + IA → tabela 6 cols + alertas (>15d/D-7) + trava → pgmq ERP.', prio: 'P2 · ALTO VALOR', tone: 'tint-chart-2', x: 67, y: 22, bubbleBg: 'bg-[var(--chart-2)]', slide: 8 },
-    { id: 'A4', name: 'Novo Módulo Disciplinar (i9 → Transnet)', sub: 'Advertências, Suspensões & BI', focal: 'Gabi / Operação', deliv: 'Montar no i9/Supabase (Storage foto obrigatória, motivo, datas) + aprovação Gabi → pgmq ERP + painel gestores.', prio: 'P2 · GOVERNANÇA', tone: 'tint-warning', x: 84, y: 36, bubbleBg: 'bg-[var(--warning)]', slide: 11 },
+    { id: 'A3', name: 'Módulo Atestados + Alerta D-7 + RPA', sub: 'Fim do Excel + RPA Transnet Web', focal: 'Gabi', deliv: 'WhatsApp + Supabase (Edge/Storage/pg_cron) + IA → tabela 6 cols + alertas (>15d/D-7) + trava → Sugestão RPA Playwright no Transnet Web (zero custo API).', prio: 'P2 · ALTO VALOR', tone: 'tint-chart-2', x: 67, y: 22, bubbleBg: 'bg-[var(--chart-2)]', slide: 10 },
+    { id: 'A4', name: 'Novo Módulo Disciplinar (i9 → Transnet)', sub: 'Advertências, Suspensões & BI', focal: 'Gabi / Operação', deliv: 'Montar no i9/Supabase (Storage foto obrigatória, motivo, datas) + aprovação Gabi → input auto ERP + painel gestores.', prio: 'P2 · GOVERNANÇA', tone: 'tint-warning', x: 84, y: 36, bubbleBg: 'bg-[var(--warning)]', slide: 12 },
   ];
   const active = initiatives.find(i => i.id === state.priorityFocus) || initiatives[0];
 
@@ -2470,7 +2715,7 @@ function renderSlide14() {
             <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
               <h3 class="text-sm font-extrabold">Fatores Críticos de Sucesso</h3>
               <ul class="text-[var(--muted-foreground)] space-y-1 leading-relaxed">
-                <li>• <strong>Transnet:</strong> Confirmar com TI/fornecedor o meio de integração (API, banco ou conector).</li>
+                <li>• <strong>Transnet (Sugestão RPA):</strong> Usar robô RPA Playwright no Transnet Web para lançamento imediato sem custo/dependência de API do fornecedor (ou evoluir p/ API futura).</li>
                 <li>• <strong>Stack Supabase (i9):</strong> Centralizar Postgres (RLS), Storage privado, Edge Functions, pgmq e pg_cron.</li>
                 <li>• <strong>Adoção:</strong> Envolver Gestores de Operações no novo fluxo disciplinar.</li>
               </ul>
@@ -2523,9 +2768,9 @@ function renderSlide14() {
 /* ---------- SLIDE 15: PRÓXIMOS PASSOS & CONTINUIDADE ---------- */
 function renderSlide15() {
   const steps = [
-    { n: '01', title: 'Alinhamento com a Diretoria', desc: 'Validar os fluxos funcionais e prioridades da Onda 1 (Folha PDF×CSV, Base i9 Unificada, Atestados com Alerta D-7 e Workflow Disciplinar) antes de qualquer especificação técnica com TI/fornecedor.', action: 'Rever Priorização', slide: 14 },
+    { n: '01', title: 'Alinhamento com a Diretoria', desc: 'Validar os fluxos funcionais e prioridades da Onda 1 (Folha PDF×CSV, Base i9 Unificada, Atestados com Alerta D-7 + Sugestão de RPA Transnet Web e Workflow Disciplinar) antes de qualquer especificação técnica.', action: 'Rever Priorização', slide: 15 },
     { n: '02', title: 'Imersão nas Demais Áreas (22/12–06/01)', desc: 'Aplicar o mesmo método visual de diagnóstico (AS-IS → TO-BE) em Caixa/DRE, Escala, Tratativas, CCO/Cittati, Telemetria, SESMT, PCM, Almoxarifado e Compras.', action: 'Ver Cronograma', slide: 3 },
-    { n: '03', title: 'Master Plan do i9 (08/01)', desc: 'Apresentar na conversa final com Guilherme Máximo o portfólio completo de automações e evolução da Plataforma i9 (CRM Evoluído) integrada ao Transnet (ERP Central).', action: 'Ver Arquitetura', slide: 13 },
+    { n: '03', title: 'Master Plan do i9 (08/01)', desc: 'Apresentar na conversa final com Guilherme Máximo o portfólio completo de automações e evolução da Plataforma i9 (CRM Evoluído) integrada ao Transnet (ERP Central).', action: 'Ver Arquitetura', slide: 14 },
   ];
 
   return `
@@ -2572,10 +2817,11 @@ function renderSlide15() {
         <button onclick="toggleFullscreen()" class="hidden sm:flex p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium items-center gap-1 transition" title="Tela Cheia (Apresentação)">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
         </button>
-        <button onclick="openSlideGrid()" class="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-bold">Ver Grade dos 15 Slides</button>
+        <button onclick="openSlideGrid()" class="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-bold">Ver Grade dos 16 Slides</button>
         <button onclick="goToSlide(5)" class="px-3.5 py-2.5 rounded-xl border tint-success text-xs font-bold">Abrir Protótipo Folha</button>
         <button onclick="goToSlide(8)" class="px-3.5 py-2.5 rounded-xl border tint-warning text-xs font-bold">Abrir Protótipo Atestados</button>
-        <button onclick="goToSlide(11)" class="px-3.5 py-2.5 rounded-xl border tint-primary text-xs font-bold">Abrir Protótipo Disciplinar</button>
+        <button onclick="goToSlide(10)" class="px-3.5 py-2.5 rounded-xl border tint-chart-4 text-xs font-bold">🤖 Abrir Fluxo RPA Transnet</button>
+        <button onclick="goToSlide(12)" class="px-3.5 py-2.5 rounded-xl border tint-primary text-xs font-bold">Abrir Protótipo Disciplinar</button>
       </div>
 
       <!-- Footer Metadata -->
@@ -2606,22 +2852,23 @@ function renderSlide15() {
    ============================================================================ */
 const RENDERERS = {
   1: renderSlide1, 2: renderSlide2, 3: renderSlide3, 4: renderSlide4, 5: renderSlide5,
-  6: renderSlide6, 7: renderSlide7, 8: renderSlide8, 9: renderSlide9, 10: renderSlide10,
-  11: renderSlide11, 12: renderSlide12, 13: renderSlide13, 14: renderSlide14, 15: renderSlide15,
+  6: renderSlide6, 7: renderSlide7, 8: renderSlide8, 9: renderSlide9, 10: renderSlideRpaFlow,
+  11: renderSlide10, 12: renderSlide11, 13: renderSlide12, 14: renderSlide13, 15: renderSlide14, 16: renderSlide15,
 };
 
 function render() {
   const n = state.currentSlide;
+  const total = SLIDES_META.length;
   const meta = SLIDES_META[n - 1];
 
   // Progress bar & header chrome
-  document.getElementById('progressBar').style.width = ((n / 15) * 100).toFixed(2) + '%';
-  document.getElementById('slideCounterBadge').textContent = `${String(n).padStart(2,'0')}/15`;
+  document.getElementById('progressBar').style.width = ((n / total) * 100).toFixed(2) + '%';
+  document.getElementById('slideCounterBadge').textContent = `${String(n).padStart(2,'0')}/${total}`;
   document.getElementById('headerSlideSubtitle').textContent = `${meta.tag} · ${meta.title}`;
-  document.getElementById('footerRightLabel').textContent = `${meta.footer} · ${String(n).padStart(2,'0')} / 15`;
+  document.getElementById('footerRightLabel').textContent = `${meta.footer} · ${String(n).padStart(2,'0')} / ${total}`;
 
   document.getElementById('prevBtn').disabled = n <= 1;
-  document.getElementById('nextBtn').disabled = n >= 15;
+  document.getElementById('nextBtn').disabled = n >= total;
 
   // Chapter buttons active state
   document.querySelectorAll('.chapter-btn').forEach(btn => {
@@ -2666,7 +2913,7 @@ function toggleFullscreen() {
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   if (hashMatch) {
     const sn = parseInt(hashMatch[1], 10);
-    if (sn >= 1 && sn <= 15) state.currentSlide = sn;
+    if (sn >= 1 && sn <= SLIDES_META.length) state.currentSlide = sn;
   }
   const origGoTo = goToSlide;
   window.goToSlide = function(n) {
