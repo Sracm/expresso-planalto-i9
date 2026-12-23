@@ -74,16 +74,16 @@
         </div>
       </button>
 
-      <!-- Direct Presentation Shortcuts (clean, 1-click access to point out Improvements & RPA) -->
+      <!-- Direct Presentation Shortcuts organized by Day & Integration Manager -->
       <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-0.5">
         <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Visão Diretor</a>
         <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Capa</button>
-        <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">4 Melhorias</button>
-        <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Folha</button>
-        <button data-nav="atestados" onclick="goTo(7)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Atestados</button>
-        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">🤖 Sugestão RPA</button>
-        <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Advertências</button>
-        <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Plano</button>
+        <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Por Dia</button>
+        <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">21/12 · Simoni</button>
+        <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Gabi (i9)</button>
+        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">🤖 22/12 · RPA</button>
+        <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">22/12 · Disciplinar</button>
+        <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Plano &amp; 08/01</button>
       </nav>
 
       <!-- Clean Prev/Next + Index -->
@@ -137,21 +137,21 @@
 <script>
 const SLIDES = [
   { id: 1, sec: 'Capa', title: 'Diagnóstico de Automação & Evolução da Plataforma i9 (CRM)' },
-  { id: 2, sec: 'Visão Executiva', title: 'Sumário Executivo: Ganhos Rápidos dos 2 Primeiros Dias' },
-  { id: 3, sec: 'Cronograma', title: 'Cronograma de Imersão nas Áreas (21/12 a 08/01)' },
-  { id: 4, sec: 'Frente 1 · Folha', title: 'Conferência de Folha no Transnet: Manual vs Automático' },
-  { id: 5, sec: 'Frente 1 · Folha', title: 'Tela Interativa: Conciliador PDF × CSV & Plano de Ação' },
-  { id: 6, sec: 'Frente 2 · i9', title: 'Diagnóstico da Plataforma i9: Cobertura & 3 Pilares' },
-  { id: 7, sec: 'Frente 2A · Atestados', title: 'Atestados: Do Triplo Trabalho ao Fluxo Automático' },
-  { id: 8, sec: 'Frente 2A · Atestados', title: 'Tela Interativa: Tabela 6 Colunas, Trava & 3 Alertas' },
-  { id: 9, sec: 'Frente 2A · Sugestão RPA', title: 'Modelo de Fluxo Executivo: RPA no Transnet Web' },
-  { id: 10, sec: 'Frente 2A · Atestados', title: 'Roadmap de Implantação & Transformação (Antes × Depois)' },
-  { id: 11, sec: 'Frente 2B · Disciplinar', title: 'Advertências e Suspensões: Fluxo de Aprovação' },
-  { id: 12, sec: 'Frente 2B · Disciplinar', title: 'Tela Interativa: Lançamento (Foto Obrigatória) & Aprovação' },
-  { id: 13, sec: 'Frente 2B · Disciplinar', title: 'Painel Gerencial: Advertências & Suspensões' },
+  { id: 2, sec: 'Por Dia & Gestor', title: 'Sugestões Mapeadas por Dia e Gestor de Integração' },
+  { id: 3, sec: 'Cronograma Completo', title: 'Cronograma de Imersão por Dia e Gestor (21/12 a 08/01)' },
+  { id: 4, sec: '21/12 · Folha (Simoni)', title: '21/12 · Folha — Horas Extras e Adicionais (Simoni): Manual vs Auto' },
+  { id: 5, sec: '21/12 · Folha (Simoni)', title: '21/12 · Protótipo Conciliador PDF × CSV (Simoni)' },
+  { id: 6, sec: '22/12 · Ponto/i9 (Gabi)', title: '22/12 · Diagnóstico da Plataforma i9 (Simoni / Gabi)' },
+  { id: 7, sec: '22/12 · Atestados (Gabi)', title: '22/12 · Atestados: Do Triplo Trabalho ao Fluxo Automático (Gabi)' },
+  { id: 8, sec: '22/12 · Atestados (Gabi)', title: '22/12 · Protótipo Tabela 6 Colunas, Trava & 3 Alertas (Gabi)' },
+  { id: 9, sec: '22/12 · 🤖 RPA Sugerida', title: '22/12 · Modelo de Fluxo Executivo: RPA no Transnet Web (Gabi)' },
+  { id: 10, sec: '22/12 · Atestados (Gabi)', title: '22/12 · Roadmap de Atestados + RPA (Gabi)' },
+  { id: 11, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Advertências e Suspensões: Fluxo de Aprovação (Gabi)' },
+  { id: 12, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Protótipo Lançamento Foto Obrigatória & Aprovação (Gabi)' },
+  { id: 13, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Painel Gerencial de Advertências & Suspensões (Gabi)' },
   { id: 14, sec: 'Arquitetura Alvo', title: 'Arquitetura Alvo: i9 (CRM Evoluído) + Transnet (ERP)' },
   { id: 15, sec: 'Plano de Ação', title: 'Priorização Executiva & Matriz Impacto × Esforço' },
-  { id: 16, sec: 'Encerramento', title: 'Próximos Passos até a Entrega Final em 08/01' },
+  { id: 16, sec: '08/01 · Encerramento', title: 'Próximos Passos até a Entrega Final em 08/01 (Guilherme Máximo)' },
 ];
 
 const S = {
@@ -352,37 +352,37 @@ function s1() {
 function s2() {
   const cards = [
     {
-      num: 'MELHORIA 01', area: 'Folha (Simoni)', title: 'Conciliador Automático PDF × CSV',
+      num: '📅 21/12 · TARDE', area: 'Folha — Horas Extras e Adicionais (Simoni)', title: '1. Conciliador Automático PDF × CSV',
       hoje: 'Conferência manual evento por evento quando o total da folha diverge.',
       melhoria: 'Tela no i9 cruza PDF e CSV linha a linha e aponta exatamente onde está a diferença em < 5s.',
       ganho: 'Fechamento ágil e 100% das divergências detectadas',
-      badge: 'QUICK WIN · P1', bcls: 'bg-emerald-50 text-emerald-700 border-emerald-200', border: 'border-t-emerald-600', go: 5, btn: 'Abrir Protótipo Folha →'
+      badge: '✓ 21/12 · P1', bcls: 'bg-emerald-50 text-emerald-700 border-emerald-200', border: 'border-t-emerald-600', go: 5, btn: 'Abrir 21/12 (Simoni) →'
     },
     {
-      num: 'MELHORIA 02', area: 'Base i9 (Gabi)', title: 'Unificar Motoristas + Equipe Interna',
+      num: '📅 22/12 · MANHÃ', area: 'Ponto, Hora Ociosa & i9 (Simoni / Gabi)', title: '2. Base Unificada no i9 (100% do Quadro)',
       hoje: 'O i9 só mostra motoristas; equipe interna (Adm/Manutenção) fica fora do sistema.',
       melhoria: 'Sincronizar 100% dos colaboradores ativos do Transnet dentro da mesma base do i9.',
       ganho: 'Visão 360° da empresa em um único ambiente',
-      badge: 'FUNDAÇÃO · P1', bcls: 'bg-blue-50 text-blue-700 border-blue-200', border: 'border-t-blue-600', go: 6, btn: 'Ver Diagnóstico i9 →'
+      badge: '✓ 22/12 · P1', bcls: 'bg-blue-50 text-blue-700 border-blue-200', border: 'border-t-blue-600', go: 6, btn: 'Abrir 22/12 (Base i9) →'
     },
     {
-      num: 'MELHORIA 03 · 🤖 COM SUGESTÃO DE RPA', area: 'Atestados (Gabi)', title: 'Atestados com IA, Alertas & RPA no Transnet Web',
+      num: '📅 22/12 · MANHÃ · 🤖 RPA', area: 'Atestados Médicos (Gabi)', title: '3. Atestados com IA, Alertas & RPA Transnet Web',
       hoje: 'Foto chega no WhatsApp e Gabi digita 3× (Transnet + i9 + Excel), sem aviso de retorno.',
       melhoria: 'IA lê a foto → tabela no i9 com alertas (>15d e D-7) → Gabi aprova na Trava → Robô RPA lança sozinho no Transnet Web.',
       ganho: 'Fim do Excel + zero digitação + zero custo de API do ERP',
-      badge: 'ALTÍSSIMO · RPA', bcls: 'bg-indigo-600 text-white border-indigo-600', border: 'border-t-indigo-600 ring-2 ring-indigo-500/25', go: 9, btn: 'Ver Sugestão de RPA →'
+      badge: '🤖 22/12 · RPA', bcls: 'bg-indigo-600 text-white border-indigo-600', border: 'border-t-indigo-600 ring-2 ring-indigo-500/25', go: 9, btn: 'Abrir 22/12 (RPA) →'
     },
     {
-      num: 'MELHORIA 04', area: 'Disciplinar (Gabi)', title: 'Módulo de Advertências & Suspensões',
+      num: '📅 22/12 · MANHÃ', area: 'Advertências & Suspensões (Gabi)', title: '4. Novo Módulo Disciplinar no i9 + BI',
       hoje: 'Módulo inativo no i9; pedidos chegam por WhatsApp e vão manual para o Transnet.',
       melhoria: 'Gestor lança no i9 com foto obrigatória → Gabi aprova → grava automático no Transnet + painel BI.',
       ganho: '100% documentado com foto e controle de reincidências',
-      badge: 'GOVERNANÇA · P2', bcls: 'bg-amber-50 text-amber-800 border-amber-200', border: 'border-t-amber-500', go: 12, btn: 'Abrir Protótipo Disciplinar →'
+      badge: '✓ 22/12 · P2', bcls: 'bg-amber-50 text-amber-800 border-amber-200', border: 'border-t-amber-500', go: 12, btn: 'Abrir 22/12 (Disciplinar) →'
     },
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('RESUMO PARA A DIRETORIA · O QUE VAMOS MELHORAR', 'As 4 Melhorias Mapeadas + Sugestão de RPA no Transnet', 'Clique em qualquer card para abrir')}
+      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni) e 22/12 Manhã (Simoni / Gabi) — Mapeados', 'Próximos dias no Slide 03')}
 
       <!-- 4 Big Scannable Improvement Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
