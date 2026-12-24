@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévia para Validação — 24/12 · Tratativas Operacionais (Tiago)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0b2244;
+      --primary-foreground: #ffffff;
+      --accent: #f1f5f9;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 11%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 12%, transparent);
+      border-color: color-mix(in srgb, var(--success) 38%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+      color: var(--error);
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fade 0.18s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-16">
+
+    <!-- PREVIEW BANNER -->
+    <div class="rounded-2xl border tint-warning px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div><strong>PRÉVIA SEPARADA PARA VALIDAÇÃO</strong> — Ainda não foi publicada no GitHub nem alterada no projeto oficial. Revise e aprove para incorporarmos.</div>
+      <span class="font-mono font-bold">24/12 · Tratativas (Tiago)</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+            24/12 · Manhã · Operação / Tráfego · Gestor: Tiago (Tratativas)
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Plano de Apontamentos &amp; Sugestões — Tratativas Operacionais
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            Consolidação das 4 dores levantadas hoje com o Tiago em <strong>3 frentes práticas de melhoria e automação</strong>, incluindo o comparativo das 2 alternativas para rotas e pontos de parada dos motoristas.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full border tint-primary text-xs font-bold shrink-0">3 Sugestões · Pronto p/ Revisão</span>
+      </div>
+
+      <!-- CLEAN TABS -->
+      <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+        <button id="tab-dossie" onclick="setTab('dossie')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-reports" onclick="setTab('reports')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-fluxo" onclick="setTab('fluxo')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-rotas" onclick="setTab('rotas')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+      </div>
+    </header>
+
+    <!-- DYNAMIC CONTENT STAGE -->
+    <main id="stage" class="min-w-0"></main>
+
+  </div>
+
+<script>
+const S = {
+  tab: 'dossie',
+  // T1: Report Simulator
+  reportType: 'HORA', // HORA | TOP20
+  reportSent: false,
+  // T2: i9 -> Manutenção -> Botão Transnet Simulator
+  incStep: 1, // 1=Registrado no i9, 2=Manutenção apontou, 3=Decisão Tratativas, 4=Enviado ao Transnet
+  // T3: Rotas & Pontos de Parada
+  rotaOption: 'APP_PROPRIO', // APP_PROPRIO | MERCADO
+  selectedLinha: '07TR',
+  selectedStop: 11,
+};
+
+const LINHAS = {
+  '07TR': {
+    nome: '07TR — Pinheirinho / Estação Itaquá',
+    totalParadas: 28,
+    tempo: '52 min',
+    paradas: [
+      { n: 1, nome: 'Terminal / Ponto Inicial Pinheirinho', ref: 'Saída obrigatória' },
+      { n: 2, nome: 'Av. Ítalo Adami, 1420', ref: 'Em frente ao Mercado' },
+      { n: 10, nome: 'Estrada de São Bento (Ponto 10 — limite do Maps!)', ref: 'No Google Maps a rota acabaria aqui' },
+      { n: 11, nome: 'Rua Uberlândia, 310 (Ponto 11)', ref: 'Virar à direita após o posto' },
+      { n: 12, nome: 'Av. Vereador João Fernandes, 890 (Ponto 12)', ref: 'Parada obrigatória escola' },
+      { n: 18, nome: 'Praça Padre João Álvares (Centro)', ref: 'Ponto de controle de horário' },
+      { n: 28, nome: 'Estação Itaquaquecetuba (Ponto Final)', ref: 'Fim de viagem' },
+    ],
+  },
+  '14TR': {
+    nome: '14TR — Jardim Caiuby / Centro',
+    totalParadas: 34,
+    tempo: '64 min',
+    paradas: [
+      { n: 1, nome: 'Ponto Inicial Jd. Caiuby', ref: 'Saída da linha' },
+      { n: 10, nome: 'Estrada do Mandi (Ponto 10)', ref: 'Limite do Google Maps ultrapassado' },
+      { n: 11, nome: 'Rua Piracicaba, 205 (Ponto 11)', ref: 'Atenção: conversão fechada à esquerda' },
+      { n: 22, nome: 'Av. Emancipação, 450 (Ponto 22)', ref: 'Parada de alto embarque' },
+      { n: 34, nome: 'Terminal Centro Itaquá (Ponto Final)', ref: 'Fim de viagem' },
+    ],
+  },
+};
+
+const TABS = [
+  { id: 'dossie', label: '1. Como Ficará no Caderno (Resumo)' },
+  { id: 'reports', label: '2. Protótipo T1: Report Hora a Hora & Top 20' },
+  { id: 'fluxo', label: '3. Protótipo T2: i9 + Manutenção + Botão Transnet' },
+  { id: 'rotas', label: '4. Sugestão T3: Rotas & Pontos (2 Opções)' },
+];
+
+function setTab(id) {
+  S.tab = id;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ==================== TAB 1: COMO FICARÁ NO CADERNO ==================== */
+function renderDossie() {
+  return `
+    <div class="fade-in space-y-6">
+      <!-- 1. Anotações da Reunião -->
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">
+          1. Anotações da Imersão (Como funciona hoje em Tratativas)
+        </div>
+        <ul class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] mt-2 shrink-0"></span>
+            <span><strong>Report manual no Excel e WhatsApp:</strong> todos os dias a equipe monta em Excel o <strong>Top 20 Tratativas</strong> (carros quebrados, incidentes, desvios de rota, etc.) e envia manualmente um <strong>report hora a hora</strong> no grupo da Manutenção.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] mt-2 shrink-0"></span>
+            <span><strong>Gargalo de itinerário para motoristas em rota nova:</strong> para explicar outra linha ao motorista, usam o Google Maps — porém o Maps <strong>limita a 10 pontos de parada</strong> e <strong>não mostra os pontos oficiais de ônibus</strong>, levando motoristas a precisarem perguntar o caminho aos passageiros.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] mt-2 shrink-0"></span>
+            <span><strong>Dependência via WhatsApp entre áreas:</strong> o motorista avisa o incidente no WhatsApp → Tratativas repassa para a Manutenção → só após os apontamentos da Manutenção a equipe consegue decidir a ação operacional.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] mt-2 shrink-0"></span>
+            <span><strong>Triplo lançamento manual:</strong> a mesma ocorrência é controlada <strong>3 vezes</strong> — primeiro no <strong>Excel</strong>, depois preenchida no <strong>sistema i9</strong> e, por fim, redigitada no <strong>Transnet</strong>.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. As 3 Sugestões Estruturadas -->
+      <section class="space-y-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">
+          2. Sugestões de Melhoria &amp; Automação (3 Frentes)
+        </div>
+
+        <!-- T1 -->
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-mono font-bold text-[var(--muted-foreground)]">T1</span>
+                <span class="px-2 py-0.5 rounded-md border tint-primary font-semibold">Automação · Reports</span>
+                <span class="text-[var(--muted-foreground)]">Prioridade 1 (Ganho Rápido)</span>
+              </div>
+              <h2 class="text-base font-extrabold">Disparo Automático: Report Hora a Hora &amp; Top 20 Tratativas</h2>
+            </div>
+            <button onclick="setTab('reports')" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Ver protótipo →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)] text-xs leading-relaxed">
+            <div><div class="font-bold text-[var(--muted-foreground)] uppercase mb-1">Hoje</div><p class="text-[var(--muted-foreground)]">Montagem manual em Excel e envio manual a cada hora e no fechamento diário no grupo da Manutenção.</p></div>
+            <div><div class="font-bold text-[var(--primary)] uppercase mb-1">Sugestão</div><p class="font-medium">Usar os registros do i9 para gerar e disparar automaticamente (via cron + WhatsApp API/HelenaCRM) o resumo hora a hora e o ranking Top 20 diário.</p></div>
+            <div><div class="font-bold text-[var(--success)] uppercase mb-1">Ganho Esperado</div><p>Fim do Excel de reports, padronização da informação para a Manutenção e histórico em tempo real para a Diretoria.</p></div>
+          </div>
+        </article>
+
+        <!-- T2 -->
+        <article class="rounded-2xl border border-[var(--primary)]/50 bg-[var(--card)] p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-mono font-bold text-[var(--muted-foreground)]">T2</span>
+                <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Workflow i9 + RPA Transnet</span>
+                <span class="text-[var(--muted-foreground)]">Prioridade 1 (Elimina 3× Digitação)</span>
+              </div>
+              <h2 class="text-base font-extrabold">Registro Único no i9 + Retorno da Manutenção + Botão "Enviar ao Transnet"</h2>
+            </div>
+            <button onclick="setTab('fluxo')" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Simular fluxo →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)] text-xs leading-relaxed">
+            <div><div class="font-bold text-[var(--muted-foreground)] uppercase mb-1">Hoje</div><p class="text-[var(--muted-foreground)]">Incidente vai via WhatsApp para Tratativas e Manutenção; equipe lança a mesma informação 3× (Excel → i9 → Transnet).</p></div>
+            <div><div class="font-bold text-[var(--primary)] uppercase mb-1">Sugestão</div><p class="font-medium">Centralizar o chamado no i9 (fim do Excel) com campo de apontamento da Manutenção em tempo real e um <strong>botão "Enviar ao Transnet"</strong> acionando o mesmo motor RPA/integração.</p></div>
+            <div><div class="font-bold text-[var(--success)] uppercase mb-1">Ganho Esperado</div><p>Reduz de 3 digitações para 1, acelera a decisão operacional após o parecer da Manutenção e garante trilha auditável.</p></div>
+          </div>
+        </article>
+
+        <!-- T3 -->
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-mono font-bold text-[var(--muted-foreground)]">T3</span>
+                <span class="px-2 py-0.5 rounded-md border tint-success font-semibold">Operação · 2 Alternativas</span>
+                <span class="text-[var(--muted-foreground)]">Prioridade 2 (Qualidade Operacional)</span>
+              </div>
+              <h2 class="text-base font-extrabold">Guia de Rotas &amp; Pontos de Parada Ilimitados para Motoristas</h2>
+            </div>
+            <button onclick="setTab('rotas')" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Comparar 2 opções →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)] text-xs leading-relaxed">
+            <div><div class="font-bold text-[var(--muted-foreground)] uppercase mb-1">Hoje</div><p class="text-[var(--muted-foreground)]">Google Maps limita a 10 paradas e não exibe os pontos oficiais de ônibus — motoristas em linha nova acabam perguntando ao passageiro.</p></div>
+            <div><div class="font-bold text-[var(--primary)] uppercase mb-1">Sugestão (2 caminhos)</div><p class="font-medium"><strong>Opção A:</strong> App do Motorista (PWA no i9) com todas as linhas e paradas sem limite.<br/><strong>Opção B:</strong> Ferramenta pronta (Cittati ICS Motorista / OsmAnd + GPX / My Bus Driver GTFS).</p></div>
+            <div><div class="font-bold text-[var(--success)] uppercase mb-1">Ganho Esperado</div><p>Autonomia imediata para motoristas cobrindo rotas novas, fim de desvios por desconhecimento e melhor imagem ao passageiro.</p></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  `;
+}
+
+/* ==================== TAB 2: PROTÓTIPO T1 (REPORTS AUTOMÁTICOS) ==================== */
+function renderReports() {
+  const isHora = S.reportType === 'HORA';
+  const topItems = [
+    { pos: '01', tipo: 'Carro Quebrado (Mecânica)', qtd: 7, linha: '07TR / 14TR', status: 'Em atendimento Manutenção' },
+    { pos: '02', tipo: 'Desvio de Rota (Obra / Interdição)', qtd: 5, linha: '09TR / 03TR', status: 'Monitorado CCO' },
+    { pos: '03', tipo: 'Atraso Crítico / Trânsito', qtd: 4, linha: '14TR / 11TR', status: 'Ajuste de tabela' },
+    { pos: '04', tipo: 'Falha Elétrica / Porta / Validador', qtd: 4, linha: '05TR / 07TR', status: 'Troca de carro realizada' },
+  ];
+
+  const wppMsg = isHora
+    ? `🚌 *REPORT HORA A HORA — TRATATIVAS (10:00)*\n` +
+      `📅 24/12/2026 · Gerado automaticamente pelo i9\n\n` +
+      `• *Carros quebrados (última hora):* 2 (Pref. 4120 · 07TR | Pref. 4088 · 14TR)\n` +
+      `• *Desvios de rota ativos:* 1 (Obra Av. Ítalo Adami)\n` +
+      `• *Aguardando parecer Manutenção:* 1 chamado (#TRAT-104)\n\n` +
+      `🔗 Painel completo em tempo real no i9 (sem Excel).`
+    : `📊 *TOP 20 TRATATIVAS DO DIA — FECHAMENTO*\n` +
+      `📅 24/12/2026 · Total consolidado: 20 ocorrências\n\n` +
+      `1️⃣ Mecânica / Carro Quebrado: *7 (35%)*\n` +
+      `2️⃣ Desvio de Rota: *5 (25%)*\n` +
+      `3️⃣ Atraso / Trânsito: *4 (20%)*\n` +
+      `4️⃣ Elétrica / Validador: *4 (20%)*\n\n` +
+      `✅ 18 concluídas · ⏳ 2 em acompanhamento Manutenção\n` +
+      `🤖 Enviado automaticamente às 18h via i9 (zero rotina manual).`;
+
+  return `
+    <div class="fade-in space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">Protótipo T1 · Disparo Automático (Sem Excel)</div>
+            <h2 class="text-base font-extrabold">Report Hora a Hora &amp; Top 20 Tratativas → Grupo Manutenção</h2>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="S.reportType='HORA'; S.reportSent=false; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isHora ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)]'}">Report Hora a Hora</button>
+            <button onclick="S.reportType='TOP20'; S.reportSent=false; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${!isHora ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)]'}">Top 20 Diário</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <!-- Left: Live i9 Panel -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-bold text-[var(--muted-foreground)] uppercase">Dados em Tempo Real no i9 (alimentam o disparo automático)</div>
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-left border-collapse min-w-[440px]">
+                <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)] uppercase">
+                  <tr><th class="py-2.5 px-3">#</th><th class="py-2.5 px-3">Motivo / Categoria</th><th class="py-2.5 px-3 text-center">Qtd.</th><th class="py-2.5 px-3">Linhas</th><th class="py-2.5 px-3">Status</th></tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${topItems.map(r => `
+                    <tr>
+                      <td class="py-2.5 px-3 font-mono font-bold text-[var(--primary)]">${r.pos}</td>
+                      <td class="py-2.5 px-3 font-semibold">${r.tipo}</td>
+                      <td class="py-2.5 px-3 text-center font-black">${r.qtd}</td>
+                      <td class="py-2.5 px-3 font-mono text-[var(--muted-foreground)]">${r.linha}</td>
+                      <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${r.status}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl border tint-success">
+              <strong>Como funciona:</strong> Supabase <code>pg_cron</code> dispara a cada 60 min (report hora a hora) e no fechamento diário (Top 20) via WhatsApp Business API / HelenaCRM — sem ninguém abrir planilha.
+            </div>
+          </div>
+
+          <!-- Right: WhatsApp Auto-Preview -->
+          <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold">Prévia · Grupo Manutenção (WhatsApp)</span>
+                <span class="px-2 py-0.5 rounded-full border tint-primary font-bold">AUTO</span>
+              </div>
+              <pre class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] whitespace-pre-wrap font-sans text-xs leading-relaxed">${wppMsg}</pre>
+            </div>
+            ${!S.reportSent
+              ? `<button onclick="S.reportSent=true; render()" class="w-full py-2.5 rounded-xl bg-[var(--success)] text-white font-bold hover:opacity-90">▶ Simular Envio Automático no Grupo</button>`
+              : `<div class="p-2.5 rounded-xl border tint-success text-center font-bold">✓ Report disparado automaticamente no grupo da Manutenção!</div>`}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== TAB 3: PROTÓTIPO T2 (i9 -> MANUTENÇÃO -> TRANSNET) ==================== */
+function renderFluxo() {
+  const steps = [
+    { n: 1, title: '1. Registro Único no i9', desc: 'Incidente do motorista (Pref. 4120 · 07TR · Superaquecimento) entra direto no i9 — sem planilha Excel.' },
+    { n: 2, title: '2. Apontamento da Manutenção', desc: 'Manutenção recebe alerta no i9 e registra o parecer técnico ("Necessita troca de carro — recolher à garagem").' },
+    { n: 3, title: '3. Decisão de Tratativas', desc: 'Com o parecer imediato no mesmo chamado, Tratativas libera o carro reserva (Pref. 4188) e encerra a tratativa.' },
+    { n: 4, title: '4. Botão "Enviar ao Transnet"', desc: '1 clique no i9 aciona o envio automático (RPA Transnet Web) e retorna o protocolo oficial #TR-5510.' },
+  ];
+
+  return `
+    <div class="fade-in space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">Protótipo T2 · Fim do Triplo Trabalho (Excel → i9 → Transnet)</div>
+            <h2 class="text-base font-extrabold">Chamado Integrado: Tratativas ↔ Manutenção → Botão "Enviar ao Transnet"</h2>
+          </div>
+          <button onclick="S.incStep=1; render()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">↺ Reiniciar Simulação</button>
+        </div>
+
+        <!-- 4 Stepper Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          ${steps.map(st => {
+            const done = S.incStep > st.n;
+            const cur = S.incStep === st.n;
+            return `
+              <div class="p-3.5 rounded-xl border transition ${cur ? 'border-[var(--primary)] tint-primary' : done ? 'border-[var(--success)]/50 tint-success' : 'border-[var(--border)] bg-[var(--background)]/60 opacity-65'}">
+                <div class="font-extrabold">${done ? '✓ ' : ''}${st.title}</div>
+                <p class="mt-1.5 leading-relaxed text-[var(--foreground)] opacity-90">${st.desc}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Interactive Live Card Simulation -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold">#TRAT-104</span>
+              <strong class="text-sm">Prefixo 4120 · Linha 07TR · Carro Quebrado (Superaquecimento)</strong>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full border font-bold ${S.incStep===4 ? 'tint-success' : 'tint-warning'}">
+              ${S.incStep===1 ? 'AGUARDANDO MANUTENÇÃO' : S.incStep===2 ? 'PARECER PRONTO · DECISÃO TRATATIVAS' : S.incStep===3 ? 'PRONTO P/ ENVIAR AO TRANSNET' : '✓ LANÇADO NO TRANSNET (#TR-5510)'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--muted-foreground)] uppercase">1. Dados no i9 (Zero Excel)</div>
+              <div><strong>Motorista:</strong> Carlos Mendes (Mat. 4108)</div>
+              <div><strong>Horário:</strong> 09:42 · Av. Ítalo Adami</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--muted-foreground)] uppercase">2. Apontamento Manutenção</div>
+              <div>${S.incStep >= 2 ? '<span class="text-[var(--success)] font-bold">✓ Confirmado:</span> Vazamento mangueira — recolher veículo e enviar reserva.' : '<span class="text-[var(--warning)] font-semibold">Aguardando técnico apontar no i9...</span>'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--muted-foreground)] uppercase">3. Decisão &amp; Transnet</div>
+              <div>${S.incStep >= 3 ? '<strong>Ação:</strong> Carro reserva 4188 assumiu viagem.' : '<span class="text-[var(--muted-foreground)]">Aguardando decisão...</span>'}</div>
+              <div>${S.incStep === 4 ? '<span class="text-[var(--success)] font-bold">✓ Protocolo Transnet: #TR-5510 (RPA)</span>' : ''}</div>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="flex flex-wrap justify-end gap-2 pt-2">
+            ${S.incStep === 1 ? `<button onclick="S.incStep=2; render()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">🔧 Simular Apontamento da Manutenção →</button>` : ''}
+            ${S.incStep === 2 ? `<button onclick="S.incStep=3; render()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">✅ Simular Decisão de Tratativas (Carro Reserva) →</button>` : ''}
+            ${S.incStep === 3 ? `<button onclick="S.incStep=4; render()" class="px-4 py-2.5 rounded-xl bg-[var(--success)] text-white font-extrabold shadow">🤖 Botão: ENVIAR AO TRANSNET →</button>` : ''}
+            ${S.incStep === 4 ? `<span class="px-3.5 py-2 rounded-xl border tint-success font-bold">✓ Enviado ao Transnet sem redigitação! Print + Protocolo #TR-5510 salvos no i9.</span>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== TAB 4: SUGESTÃO T3 (2 OPÇÕES DE ROTAS & PARADAS) ==================== */
+function renderRotas() {
+  const isApp = S.rotaOption === 'APP_PROPRIO';
+  const linha = LINHAS[S.selectedLinha];
+
+  return `
+    <div class="fade-in space-y-5">
+      <!-- Problem & Switcher -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">Sugestão T3 · Resolvendo o Limite de 10 Paradas do Google Maps</div>
+            <h2 class="text-base sm:text-lg font-extrabold">2 Alternativas para o Motorista Ver Todas as Rotas e Pontos de Parada</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="S.rotaOption='APP_PROPRIO'; render()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${isApp ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              Opção 1: App Próprio do Motorista (i9)
+            </button>
+            <button onclick="S.rotaOption='MERCADO'; render()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${!isApp ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+              Opção 2: Aplicativos Prontos p/ Ônibus
+            </button>
+          </div>
+        </div>
+
+        ${isApp ? `
+          <!-- OPÇÃO 1: APP DO MOTORISTA (PWA NO i9) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pt-2">
+            <!-- Left: Explanation -->
+            <div class="lg:col-span-6 space-y-3 text-xs leading-relaxed">
+              <div class="p-4 rounded-xl border tint-primary space-y-1.5">
+                <div class="font-extrabold text-sm">Opção 1 — App do Motorista (Web App / PWA dentro da Plataforma i9)</div>
+                <p class="text-[var(--foreground)] opacity-90">Um aplicativo leve feito sob medida para a Expresso Planalto (abre direto no celular do motorista como app instalado, inclusive com suporte offline) alimentado pela base oficial de itinerários e pontos de parada da empresa (GTFS / KML / Cittati).</p>
+              </div>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]"><strong>✓ Sem limite de 10 paradas:</strong> exibe todos os 25, 40 ou 60 pontos oficiais da linha na ordem exata de ida e volta.</div>
+                <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]"><strong>✓ Pontos de referência operacionais:</strong> mostra alertas práticos gravados pelos instrutores (ex.: <em>"virar após o posto"</em>, <em>"conversão fechada"</em>) — o motorista nunca mais pergunta ao passageiro.</div>
+                <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]"><strong>✓ Integrado ao i9 (Zero licença mensal por motorista):</strong> o mesmo app pode ter o botão <strong>"Reportar Incidente"</strong> que já cai direto na fila de Tratativas (eliminando o WhatsApp informal!).</div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Mobile Mockup -->
+            <div class="lg:col-span-6">
+              <div class="max-w-sm mx-auto rounded-3xl border-2 border-[var(--border)] bg-[var(--background)] overflow-hidden shadow-md">
+                <div class="px-4 py-3 bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-between text-xs">
+                  <div>
+                    <div class="font-extrabold">i9 Motorista · Guia de Rotas</div>
+                    <div class="opacity-85">Pontos de parada oficiais (ilimitados)</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-white/20 font-mono font-bold">GPS ON</span>
+                </div>
+                <div class="p-3.5 space-y-3 text-xs">
+                  <div class="flex gap-1.5">
+                    ${Object.keys(LINHAS).map(k => `
+                      <button onclick="S.selectedLinha='${k}'; S.selectedStop=11; render()" class="flex-1 py-1.5 rounded-lg border font-bold ${S.selectedLinha===k ? 'border-[var(--primary)] tint-primary' : 'border-[var(--border)] bg-[var(--card)]'}">Linha ${k}</button>
+                    `).join('')}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                    <div>
+                      <div class="font-extrabold">${linha.nome}</div>
+                      <div class="text-[var(--muted-foreground)]">${linha.totalParadas} pontos oficiais · ~${linha.tempo}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full border tint-success font-bold">Sem limite</span>
+                  </div>
+
+                  <!-- Stop List -->
+                  <div class="space-y-1.5">
+                    ${linha.paradas.map(p => `
+                      <button onclick="S.selectedStop=${p.n}; render()" class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 ${S.selectedStop===p.n ? 'border-[var(--primary)] tint-primary' : 'border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]'}">
+                        <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold flex items-center justify-center shrink-0">${p.n}</span>
+                        <div class="min-w-0">
+                          <div class="font-bold leading-snug text-[var(--foreground)]">${p.nome}</div>
+                          <div class="text-[var(--muted-foreground)] mt-0.5">${p.ref}</div>
+                        </div>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="pt-1 flex gap-2">
+                    <button onclick="setTab('fluxo')" class="flex-1 py-2 rounded-xl border tint-error font-bold">⚠ Reportar Incidente → i9</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <!-- OPÇÃO 2: FERRAMENTAS DE MERCADO PARA ÔNIBUS -->
+          <div class="space-y-4 pt-2 text-xs">
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Aplicativos comuns de carro (Google Maps / Waze) recalculam rota e limitam paradas. Abaixo estão as <strong>4 melhores ferramentas voltadas especificamente para itinerário de ônibus com paradas ilimitadas</strong>:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl border border-[var(--primary)]/50 bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-sm">1. Cittati — ICS Motorista</strong>
+                  <span class="px-2 py-0.5 rounded-full border tint-success font-bold">JÁ NO ECOSSISTEMA</span>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">Módulo corporativo da própria <strong>Cittati</strong> (que a Expresso Planalto já usa no CCO / Cittamobi). Entrega ao motorista escala, itinerário detalhado no mapa e todos os pontos de parada oficiais.</p>
+                <div class="pt-1 text-[var(--primary)] font-semibold">Ação sugerida: validar na imersão de 28/12 (CCO — Daniel) se já faz parte do contrato atual.</div>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-sm">2. OsmAnd + Arquivo GPX/KML</strong>
+                  <span class="px-2 py-0.5 rounded-full border tint-primary font-bold">IMEDIATO / OFFLINE</span>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">App GPS offline muito usado por frotas: importa o traçado oficial da linha em <strong>GPX</strong> com <strong>pontos de parada ilimitados</strong> e faz navegação curva a curva por voz sem inventar atalhos fora da linha.</p>
+                <div class="pt-1 text-[var(--success)] font-semibold">Ideal como solução rápida de baixíssimo custo enquanto o módulo definitivo entra no ar.</div>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-sm">3. My Bus Driver GPS Companion</strong>
+                  <span class="px-2 py-0.5 rounded-full border tint-warning font-bold">PADRÃO GTFS</span>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">Desenvolvido especificamente para motoristas de ônibus: importa o arquivo <strong>GTFS</strong> da operação, mostra todos os pontos de parada sem limite e guia curva a curva indicando inclusive se está no horário.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-sm">4. OnBus (RedGPS)</strong>
+                  <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-bold">DESPACHO / FROTA</span>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">Plataforma de gestão de transporte coletivo com controle de itinerários complexos, dezenas/centenas de paradas sequenciadas e acompanhamento operacional em tempo real.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border tint-success">
+              <strong>Recomendação Executiva para a Diretoria:</strong> (1) Checar primeiro em <strong>28/12 com o Daniel (CCO)</strong> se o contrato da <strong>Cittati</strong> já libera o <em>ICS Motorista</em>; (2) se não incluir ou tiver custo alto por licença, construir a <strong>Opção 1 (App do Motorista dentro do próprio i9)</strong> usando os arquivos de rota da empresa — zero mensalidade por motorista e já integrado ao botão de Reportar Incidente para Tratativas!
+            </div>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  TABS.forEach(t => {
+    const btn = document.getElementById('tab-' + t.id);
+    if (!btn) return;
+    btn.textContent = t.label;
+    btn.className = t.id === S.tab
+      ? 'px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+      : 'px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition';
+  });
+
+  const stage = document.getElementById('stage');
+  if (S.tab === 'dossie') stage.innerHTML = renderDossie();
+  else if (S.tab === 'reports') stage.innerHTML = renderReports();
+  else if (S.tab === 'fluxo') stage.innerHTML = renderFluxo();
+  else stage.innerHTML = renderRotas();
+}
+
+render();
+</script>
+</body>
+</html>
