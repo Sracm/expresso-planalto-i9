@@ -340,7 +340,22 @@ function s1() {
         </div>
       </div>
 
-      <div class="mt-9 pt-5 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+      <!-- Clean 1-Line Executive Spotlight: RPA Atestados -->
+      <div class="mt-6 p-4 rounded-2xl bg-white/5 border border-cyan-400/35 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">🤖 Projeto Destaque · Proposta de Automação (Zero Excel)</div>
+          <div class="text-xs sm:text-sm font-bold text-white leading-snug">
+            RPA de Atestados Médicos:
+            <span class="text-sky-300">Grupo WhatsApp</span> → <span class="text-cyan-200">IA lê 6 campos</span> → <span class="text-amber-300">Aprovação no i9</span> → <span class="text-teal-300">Robô lança no Prontuário Transnet</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="goTo(9)" class="px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition">Ver Fluxo (Slide 9) →</button>
+          <a href="plano-rpa-atestados.html#exemplos" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">Testar Telas Reais ↗</a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
         <div><div class="text-slate-400 uppercase font-semibold">Elaborado por</div><div class="text-white font-bold mt-0.5">Antonio · Analista de Dados</div></div>
         <div><div class="text-slate-400 uppercase font-semibold">Patrocínio / Diretoria</div><div class="text-white font-bold mt-0.5">Guilherme Máximo</div></div>
         <div><div class="text-slate-400 uppercase font-semibold">Frentes Apresentadas</div><div class="text-white font-bold mt-0.5">Simoni, Gabi, Letícia &amp; Tiago (Tratativas)</div></div>
@@ -368,10 +383,10 @@ function s2() {
       badge: '✓ 22/12 · P1', bcls: 'bg-blue-50 text-blue-700 border-blue-200', border: 'border-t-blue-600', go: 6, btn: 'Abrir 22/12 (Base i9) →'
     },
     {
-      num: '📅 22/12 · MANHÃ · 🤖 RPA', area: 'Atestados Médicos (Gabi)', title: 'M3 · Atestados com IA, Alertas & RPA Transnet Web',
-      hoje: 'Foto chega no WhatsApp e Gabi digita 3× (Transnet + i9 + Excel), sem aviso de retorno.',
-      melhoria: 'IA lê a foto → tabela no i9 com alertas (>15d e D-7) → Gabi aprova na Trava → Robô RPA lança sozinho no Transnet Web.',
-      ganho: 'Fim do Excel + zero digitação + zero custo de API do ERP',
+      num: '📅 22/12 · MANHÃ · 🤖 RPA', area: 'Atestados Médicos (Gabi)', title: 'M3 · RPA de Atestados: WhatsApp → IA → Aprovação i9 → Transnet',
+      hoje: 'Foto chega no grupo de WhatsApp → analista lê 6 campos, lança no Excel e pesquisa pelo nome no Transnet (sem matrícula) para incluir no prontuário.',
+      melhoria: 'IA lê a foto (6 campos) → match por nome → sobe direto no i9 (Zero Excel) → analista aprova no i9 → Robô RPA lança no Prontuário do Transnet Web.',
+      ganho: 'Fim do Excel + zero digitação + busca segura por nome + zero custo API',
       badge: '🤖 22/12 · RPA', bcls: 'bg-indigo-600 text-white border-indigo-600', border: 'border-t-indigo-600 ring-2 ring-indigo-500/25', go: 9, btn: 'Abrir 22/12 (RPA) →'
     },
     {
@@ -703,20 +718,20 @@ function s6() {
 /* ==================== SLIDE 7: ATESTADOS FLUXO 6 ETAPAS ==================== */
 function s7() {
   const steps = [
-    ['1', 'WhatsApp Oficial', 'Gestor envia a foto do atestado; captura instantânea sem download manual.', 'bg-blue-600'],
-    ['2', 'Leitura por IA', 'Extrai automaticamente Nome, CID, Data Início e Qtd. de Dias.', 'bg-cyan-600'],
-    ['3', 'Match Matrícula', 'Cruza o nome com a base ativa (Motoristas + Interno) e encontra a matrícula.', 'bg-indigo-600'],
-    ['4', 'Tabela & Alertas', 'Substitui 100% o Excel e dispara alertas automáticos >15d e D-7.', 'bg-emerald-600'],
-    ['5', 'Trava da Gabi', 'Conferência obrigatória Foto × Dados em 1 clique antes do ERP.', 'bg-amber-500'],
-    ['6', 'RPA Transnet Web', 'Sugestão: robô lança no Transnet Web e salva print + protocolo.', 'bg-slate-900'],
+    ['1', 'Grupo WhatsApp', 'Foto do atestado chega no grupo da empresa; captura automática na hora.', 'bg-blue-600'],
+    ['2', 'IA lê 6 Campos', 'Extrai Nome, CID, Data Atestado, Início, Fim e Dias + confere a conta.', 'bg-cyan-600'],
+    ['3', 'Match por Nome', 'Acha o colaborador sem matrícula no atestado e trava se houver homônimo.', 'bg-indigo-600'],
+    ['4', 'Sobe no i9 (Zero Excel)', 'Fim da planilha Excel — tudo entra no i9 com alertas >15d (INSS) e D-7.', 'bg-emerald-600'],
+    ['5', 'Aprovação no i9', 'Trava obrigatória: analista confere foto × dados e clica em Aprovar.', 'bg-amber-500'],
+    ['6', 'RPA no Transnet Web', 'Só após aprovação no i9, robô busca pelo nome no Prontuário e salva print.', 'bg-slate-900'],
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('FRENTE 2A · ATESTADOS MÉDICOS', 'Atestados: Do Triplo Trabalho à Automação com IA, Trava e RPA', 'Zero Excel · Zero Redigitação')}
+      ${slideHeader('FRENTE 2A · ATESTADOS MÉDICOS (ZERO EXCEL)', 'RPA de Atestados: Grupo WhatsApp → IA → Aprovação no i9 → Prontuário Transnet', 'Zero Excel · Busca por Nome')}
 
       <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 flex flex-wrap justify-between items-center gap-2 mb-5">
-        <span><strong>Hoje (3 Digitações):</strong> Gestor manda no WhatsApp → Gabi baixa, lê manualmente e lança no <strong>Transnet</strong>, no <strong>i9</strong> e na <strong>planilha Excel</strong>.</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold">✕ Retrabalho 3×</span>
+        <span><strong>✕ Hoje (Manual):</strong> Foto chega no grupo de WhatsApp → analista lê os 6 campos, digita no <strong>Excel</strong> e pesquisa pelo <strong>nome</strong> no <strong>Transnet</strong> (sem matrícula no atestado) para lançar no prontuário.</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold">✕ Retrabalho Manual</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-5">
@@ -828,30 +843,30 @@ function s8() {
   `;
 }
 
-/* ==================== SLIDE 9 (NOVO): MODELO EXECUTIVO DO RPA TRANSNET WEB ==================== */
+/* ==================== SLIDE 9: PROJETO RPA DE ATESTADOS MÉDICOS ==================== */
 function s9() {
   const isNormal = S.rpaMode === 'NORMAL';
   const flow = [
-    { n: '1', icon: '📱', who: 'Gestor', title: 'Foto no WhatsApp', desc: 'Envia o atestado pelo canal oficial.', cls: 'border-blue-200 bg-blue-50/50', badge: 'bg-blue-600 text-white' },
-    { n: '2', icon: '✨', who: 'i9 + IA', title: 'Leitura & Matrícula', desc: 'Extrai CID/datas e encontra a matrícula.', cls: 'border-cyan-200 bg-cyan-50/50', badge: 'bg-cyan-600 text-white' },
-    { n: '3', icon: '🔒', who: 'Gabi (DP)', title: 'Trava Humana', desc: 'Confere foto × dados e aprova em 1 clique.', cls: 'border-amber-300 bg-amber-50/70', badge: 'bg-amber-500 text-white' },
-    { n: '4', icon: '🤖', who: 'Robô RPA', title: 'Lança no Transnet Web', desc: 'Acessa o ERP Web e digita tudo em < 15s.', cls: 'border-indigo-300 bg-indigo-50/70 ring-2 ring-indigo-500/30', badge: 'bg-indigo-600 text-white' },
-    { n: '5', icon: '✅', who: 'Auditoria', title: 'Print, Protocolo & BI', desc: 'Salva comprovante e atualiza alertas >15d / D-7.', cls: 'border-emerald-200 bg-emerald-50/60', badge: 'bg-emerald-600 text-white' },
+    { n: '1', icon: '📱', who: 'Grupo WhatsApp', title: 'Foto Capturada', desc: 'Foto chega no grupo e o conector baixa automaticamente.', cls: 'border-blue-200 bg-blue-50/50', badge: 'bg-blue-600 text-white' },
+    { n: '2', icon: '✨', who: 'IA Vision', title: 'Lê os 6 Campos', desc: 'Nome, CID, Data Atestado, Início, Fim e Dias + confere soma.', cls: 'border-cyan-200 bg-cyan-50/50', badge: 'bg-cyan-600 text-white' },
+    { n: '3', icon: '🔎', who: 'Match por Nome', title: 'Acha sem Matrícula', desc: 'Cruza o nome na base ativa e trava se houver homônimo.', cls: 'border-indigo-200 bg-indigo-50/50', badge: 'bg-indigo-600 text-white' },
+    { n: '4', icon: '🔒', who: 'Plataforma i9', title: 'Aprovação (Zero Excel)', desc: 'Sobe direto no i9 com alertas >15d/D-7. Analista aprova em 1 clique.', cls: 'border-amber-300 bg-amber-50/70', badge: 'bg-amber-500 text-white' },
+    { n: '5', icon: '🤖', who: 'Robô RPA Web', title: 'Prontuário Transnet', desc: 'Só após aprovação no i9, busca pelo nome, salva e anexa print + protocolo.', cls: 'border-emerald-300 bg-emerald-50/70 ring-2 ring-emerald-500/25', badge: 'bg-emerald-600 text-white' },
   ];
 
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('FRENTE 2A · SUGESTÃO ESTRATÉGICA PARA A DIRETORIA', 'Modelo de Fluxo Executivo: RPA de Lançamento Automático no Transnet Web', 'Sugestão · Zero Custo de API')}
+      ${slideHeader('PROJETO DE AUTOMAÇÃO · VISÃO EXECUTIVA DIRETA', 'RPA de Atestados Médicos: Grupo WhatsApp → IA → Aprovação no i9 → Prontuário Transnet', 'Zero Excel · Sem Custo de API')}
 
-      <!-- Clear Executive Pitch -->
-      <div class="p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          <strong class="text-cyan-300">Por que RPA?</strong> Em vez de aguardar ou pagar por uma API do fornecedor do ERP, um <strong class="text-white">Robô RPA</strong> acessa a própria tela Web do Transnet após a aprovação da Gabi — com implantação rápida, controle humano e comprovante visual de cada lançamento.
-        </p>
-        <div class="flex flex-wrap gap-1.5 shrink-0">
-          <button onclick="S.rpaMode='NORMAL'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isNormal ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Fluxo Normal</button>
-          <button onclick="S.rpaMode='CONTINGENCIA'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isNormal ? 'bg-amber-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Se o Transnet cair?</button>
-          <a href="plano-rpa-atestados.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">Abrir Projeto &amp; Exemplos RPA ↗</a>
+      <!-- Ultra-Clear HOJE vs COMO FICARÁ -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 text-xs">
+        <div class="p-3.5 rounded-2xl bg-red-50/80 border border-red-200 text-slate-800 leading-relaxed">
+          <div class="font-extrabold text-red-700 uppercase mb-1">✕ Como é Hoje (100% Manual)</div>
+          Foto chega no <strong>grupo de WhatsApp</strong> → analista abre, lê 6 campos, digita no <strong>Excel</strong> e pesquisa o colaborador pelo <strong>nome no Transnet</strong> (sem matrícula no atestado) para lançar no prontuário.
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-slate-800 leading-relaxed">
+          <div class="font-extrabold text-emerald-700 uppercase mb-1">✓ Como Ficará (Com o Projeto RPA)</div>
+          IA lê a foto do grupo e sobe os <strong>6 campos direto no i9 (fim do Excel)</strong> → analista confere e <strong>aprova no i9</strong> → <strong>Robô RPA</strong> pesquisa o nome no Prontuário do Transnet, salva em &lt; 20s e devolve print + protocolo.
         </div>
       </div>
 
@@ -873,33 +888,36 @@ function s9() {
         `).join('')}
       </div>
 
-      <!-- Dynamic Scenario Strip (Normal vs Contingência) -->
-      ${isNormal ? `
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 mb-5 flex flex-wrap items-center justify-between gap-2">
-          <div><strong>✓ Fluxo Normal:</strong> Gabi aprova na Trava → Fila segura entrega 1 único item ao Robô (zero duplicidade) → Robô lança no Transnet Web em <strong>&lt; 15 segundos</strong> → Salva <strong>Protocolo (#TR-1001) + Print da tela</strong> no i9.</div>
+      <!-- Interactive Toggle + Direct Link to Visual Prototype -->
+      <div class="p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <div class="text-xs leading-relaxed text-slate-200">
+          ${isNormal
+            ? '<strong class="text-emerald-300">✓ Fluxo Normal:</strong> Foto no grupo → IA extrai os 6 campos e sobe no i9 → Analista aprova em 1 clique → Robô Playwright pesquisa o nome no Transnet Web, grava no Prontuário em <strong>&lt; 20s</strong> e anexa <strong>Print + Protocolo</strong> no i9.'
+            : '<strong class="text-amber-300">⚠ Segurança (Homônimo ou Transnet fora do ar):</strong> Se houver 2 nomes parecidos (sem matrícula), o i9 <strong>trava para escolha manual</strong>. Se o Transnet Web oscilar, o robô tira print do erro e <strong>tenta novamente em 2, 4 e 8 min</strong> sem nunca duplicar.'}
         </div>
-      ` : `
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 mb-5">
-          <strong>⚠ Plano de Contingência Automático:</strong> Se o Transnet Web oscilar, der lentidão ou erro na tela, o Robô <strong>tira um print do erro</strong>, registra no log e <strong>tenta novamente sozinho em 2, 4 e 8 minutos</strong>. Se persistir após 3 tentativas, alerta a Gabi no i9 — <strong>nenhum atestado é perdido nem lançado em duplicidade</strong>.
-        </div>
-      `}
-
-      <!-- 3 Executive Guarantees -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-blue-700 mb-1">1. Zero Custo / Espera de API</div>
-          <p class="text-slate-600">Opera direto na interface Web oficial do Transnet, permitindo entrar em produção imediatamente.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-amber-700 mb-1">2. Governança &amp; Zero Duplicidade</div>
-          <p class="text-slate-600">Nada entra sem aprovação da Gabi e a fila com trava impede qualquer lançamento duplicado.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="font-extrabold text-emerald-700 mb-1">3. 100% Auditável (LGPD)</div>
-          <p class="text-slate-600">Cada lançamento guarda a foto original, quem aprovou, o protocolo do ERP e o print de comprovação.</p>
+        <div class="flex flex-wrap gap-1.5 shrink-0">
+          <button onclick="S.rpaMode='NORMAL'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isNormal ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Fluxo Normal</button>
+          <button onclick="S.rpaMode='CONTINGENCIA'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isNormal ? 'bg-amber-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Homônimo / Contingência</button>
+          <a href="plano-rpa-atestados.html#exemplos" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">▶ Testar Telas Reais &amp; Plano ↗</a>
         </div>
       </div>
-      ${slideFooter('Frente 2A — Modelo de Fluxo Executivo do RPA Transnet Web')}
+
+      <!-- 3 Executive Guarantees -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-blue-700 mb-1">1. Ferramentas Modernas · Baixo Custo</div>
+          <p class="text-slate-600">Evolution API / HelenaCRM + Gemini Vision + Python/Playwright + i9 — <strong>sem licença cara nem API paga do ERP</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-amber-700 mb-1">2. Controle Humano &amp; Busca Segura</div>
+          <p class="text-slate-600">Nada vai ao Transnet sem aprovação no i9; trava automática impede erro de prontuário por homônimos.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-emerald-700 mb-1">3. Zero Excel &amp; 100% Auditável</div>
+          <p class="text-slate-600">Foto original (LGPD), quem aprovou, protocolo do ERP e print de comprovação salvos no i9.</p>
+        </div>
+      </div>
+      ${slideFooter('Projeto RPA Atestados — Grupo WhatsApp → IA → Aprovação i9 → Prontuário Transnet')}
     </section>
   `;
 }
@@ -907,11 +925,11 @@ function s9() {
 /* ==================== SLIDE 10: ROADMAP ATESTADOS ==================== */
 function s10() {
   const phases = [
-    ['FASE 1', 'Base Unificada', 'Motoristas + Administrativos sincronizados do Transnet no i9.'],
-    ['FASE 2', 'Captura + IA', 'WhatsApp oficial lendo foto/PDF e extraindo CID e datas.'],
-    ['FASE 3', 'Match & Alertas', 'Busca automática de matrícula + alertas >15d e D-7.'],
-    ['FASE 4', 'Trava + RPA Web', 'Aprovação da Gabi acionando o robô RPA no Transnet Web.'],
-    ['FASE 5', 'Piloto & Fim Excel', '15 dias em paralelo com o DP e desligamento do Excel.'],
+    ['FASE 1', 'Tela & Amostras', 'Mapear tela de Prontuário no Transnet Web + base de nomes ativos.'],
+    ['FASE 2', 'WhatsApp + IA → i9', 'Capturar fotos do grupo, ler 6 campos e subir direto no i9 (Zero Excel).'],
+    ['FASE 3', 'Match & Aprovação', 'Busca por nome (trava homônimos) + tela de aprovação no i9 + alertas >15d/D-7.'],
+    ['FASE 4', 'Robô RPA Web', 'Playwright lança no Prontuário só após aprovação no i9 + print/protocolo.'],
+    ['FASE 5', 'Piloto & Produção', '1 semana assistida em paralelo e virada definitiva sem digitação manual.'],
   ];
   const comp = [
     ['Digitação', '3 lançamentos manuais (Transnet + i9 + Excel)', '1 clique na Trava → Robô RPA lança no Transnet'],
