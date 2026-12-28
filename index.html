@@ -81,7 +81,7 @@
             <div class="h-full bg-[#0b2244] rounded-full" style="width: 45%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
-            <span>8 sugestões · 1 ponto em análise</span>
+            <span>8 melhorias · 1 em análise</span>
             <span>Entrega: 08/01</span>
           </div>
         </div>
@@ -91,9 +91,12 @@
       <nav id="areaNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></nav>
 
       <!-- Sidebar Footer -->
-      <div class="px-5 py-3.5 border-t border-slate-100 text-[11px] text-slate-500 space-y-1 bg-slate-50/60">
-        <div class="flex justify-between"><span>Analista:</span><strong class="text-slate-700">Antonio</strong></div>
-        <div class="flex justify-between"><span>Diretoria:</span><strong class="text-slate-700">Guilherme Máximo</strong></div>
+      <div class="px-5 py-3.5 border-t border-slate-100 text-[11px] text-slate-500 space-y-2 bg-slate-50/60">
+        <a href="slides.html" class="block w-full text-center py-2 px-3 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 font-bold text-slate-700 transition">Abrir em Modo Slides (16) ↗</a>
+        <div class="space-y-1 pt-1">
+          <div class="flex justify-between"><span>Analista:</span><strong class="text-slate-700">Antonio</strong></div>
+          <div class="flex justify-between"><span>Diretoria:</span><strong class="text-slate-700">Guilherme Máximo</strong></div>
+        </div>
       </div>
     </aside>
 
@@ -224,7 +227,7 @@ const AREAS = [
     ],
     suggestions: [
       {
-        code: 'A1',
+        code: 'F1',
         type: 'Ponto de Atenção · Imersão 1 Dia',
         isAttention: true,
         priority: 'Próxima Etapa (Aprofundamento)',
@@ -252,11 +255,12 @@ const AREAS = [
       {
         code: 'OK',
         type: 'Status · Processo Estável',
-        priority: 'Monitoramento Contínuo',
-        title: 'Processo Operacional e Ativo (Sem Gargalo Crítico Imediato)',
+        isStable: true,
+        priority: 'Sem Gargalo Crítico',
+        title: 'Processo Operacional e Ativo (Monitoramento Contínuo)',
         hoje: 'Rotinas de DRE e RGI Financeiro operando normalmente com a equipe financeira.',
-        proposta: 'Manter a operação atual estável e priorizar o tempo de engenharia/automação no ponto crítico identificado na conciliação diária.',
-        ganho: 'Foco de execução onde há maior retorno operacional imediato na frente Adm-Fin.',
+        proposta: 'Manter a operação atual estável e concentrar o esforço de automação no ponto de atenção identificado na conciliação diária (F1).',
+        ganho: 'Foco de engenharia onde há maior retorno operacional imediato na frente Adm-Fin.',
       },
     ],
   },
@@ -267,8 +271,8 @@ const AREAS = [
     macro: 'Operação / Tráfego',
     title: 'Escala Operacional',
     gestor: 'Josué',
-    status: 'planned',
-    scope: 'Fluxo de montagem e ajustes de escala, impacto de afastamentos/atestados (integração com alerta D-7) e gargalos operacionais.',
+    status: 'pending',
+    scope: 'Fluxo de montagem e ajustes de escala, impacto de afastamentos/atestados (integração com alerta D-7) e gargalos operacionais. Reunião a ser consolidada no ciclo.',
   },
   {
     id: '24-12-tratativas',
@@ -425,9 +429,18 @@ function selectArea(id) {
 
 function statusDot(status) {
   if (status === 'done') return '<span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold flex items-center justify-center shrink-0">✓</span>';
+  if (status === 'pending') return '<span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold flex items-center justify-center shrink-0">!</span>';
   if (status === 'next') return '<span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0">•</span>';
   if (status === 'final') return '<span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center shrink-0">★</span>';
   return '<span class="w-5 h-5 rounded-full border border-slate-300 text-slate-400 text-[10px] flex items-center justify-center shrink-0"></span>';
+}
+
+function areaSidebarBadge(a) {
+  if (!a.suggestions || !a.suggestions.length) return '';
+  if (a.suggestions.every(s => s.isStable)) return '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">Estável</span>';
+  if (a.suggestions.every(s => s.isAttention)) return '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">1 análise</span>';
+  const c = a.suggestions.filter(s => !s.isStable).length;
+  return `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">${c} ${c===1?'melhoria':'melhorias'}</span>`;
 }
 
 function renderSidebar() {
@@ -446,14 +459,13 @@ function renderSidebar() {
         <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Cronograma por Dia &amp; Gestor</div>
       `;
     }
-    const sugCount = a.suggestions ? a.suggestions.length : 0;
     return `
       <button onclick="selectArea('${a.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 ${active ? 'bg-slate-100 ring-1 ring-slate-300' : 'hover:bg-slate-50'}">
         <div class="mt-0.5">${statusDot(a.status)}</div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-mono font-bold ${a.status==='done' ? 'text-emerald-700' : a.status==='next' ? 'text-blue-700' : 'text-slate-400'}">${a.date}</span>
-            ${sugCount ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">${sugCount} ${sugCount===1?'sugestão':'sugestões'}</span>` : ''}
+            <span class="text-[11px] font-mono font-bold ${a.status==='done' ? 'text-emerald-700' : a.status==='pending' ? 'text-amber-700' : a.status==='next' ? 'text-blue-700' : 'text-slate-400'}">${a.date}</span>
+            ${areaSidebarBadge(a)}
           </div>
           <div class="text-xs font-semibold text-slate-900 truncate mt-0.5">${a.title}</div>
           <div class="text-[11px] text-slate-500 truncate">${a.gestor}</div>
@@ -466,23 +478,29 @@ function renderSidebar() {
 function renderOverview() {
   const realAreas = AREAS.filter(a => !a.isOverview);
   const doneAreas = realAreas.filter(a => a.status === 'done');
+  const actionableItems = doneAreas.flatMap(area => area.suggestions.filter(s => !s.isStable).map(sug => ({ area, sug })));
 
   return `
     <div class="fade-in space-y-8">
       <!-- Clean Header -->
       <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-200">
         <div class="space-y-2 max-w-2xl">
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acompanhamento Executivo · Diretoria</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acompanhamento Executivo · Diretoria (Parcial 28/12)</div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             Caderno de Imersão, Melhorias &amp; Automação
           </h1>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Registro organizado por área e gestor de todas as reuniões do ciclo <strong>21/12 a 08/01</strong> — mostrando claramente o que foi observado em cada setor e quais automações ou melhorias estamos sugerindo.
+            Visão direta de todas as áreas percorridas no ciclo <strong>21/12 a 08/01</strong> — mostrando lado a lado <strong class="text-red-700">como está hoje</strong> e <strong class="text-emerald-700">como ficará com a melhoria</strong>.
           </p>
         </div>
-        <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 no-print">
-          Exportar PDF
-        </button>
+        <div class="flex items-center gap-2 no-print">
+          <a href="slides.html" class="px-3.5 py-2 rounded-xl bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold transition">
+            Modo Slides (16) ↗
+          </a>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+            Exportar PDF
+          </button>
+        </div>
       </div>
 
       <!-- 3 Quiet Executive Metrics -->
@@ -490,12 +508,12 @@ function renderOverview() {
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Áreas no Cronograma</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">5 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
-          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni, Gabi, Letícia e Tiago</div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni, Gabi, Letícia (2) e Tiago</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Melhorias &amp; Pontos de Atenção</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">8 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
-          <div class="text-xs text-amber-700 font-medium mt-1">4 (Adm/DP) + 4 (Tratativas) + 1 (Caixa)</div>
+          <div class="text-xs text-amber-700 font-medium mt-1">M1–M4 (Adm/DP) · T1–T4 (Tratativas) · F1 (Caixa)</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Destaques Estratégicos</div>
@@ -504,35 +522,48 @@ function renderOverview() {
         </div>
       </div>
 
-      <!-- Summary Table of Mapped Suggestions -->
+      <!-- Summary List: Visual HOJE -> COMO FICARÁ -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Sugestões já Registradas (Clique para abrir o dossiê)</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">8 Melhorias + 1 Ponto em Análise (Como Está Hoje → Como Ficará)</h2>
+          <span class="text-xs text-slate-500">DRE/RGI (23/12 · Letícia) está <strong class="text-emerald-700">operacional e estável</strong></span>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
-          ${doneAreas.flatMap(area => area.suggestions.map(sug => `
-            <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                  <span class="font-mono font-bold text-slate-500">${area.date} · ${area.gestor}</span>
-                  <span class="text-slate-300">•</span>
-                  <span class="px-2 py-0.5 rounded-md font-semibold ${sug.isRpa ? 'bg-blue-50 text-blue-800 border border-blue-200' : sug.isAttention ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'}">${sug.type}</span>
+        <div class="space-y-3">
+          ${actionableItems.map(({ area, sug }) => `
+            <div class="bg-white rounded-2xl border ${sug.isRpa ? 'border-blue-300' : sug.isAttention ? 'border-amber-300' : 'border-slate-200'} p-4 sm:p-5 space-y-3 hover:shadow-sm transition">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="px-2 py-0.5 rounded-md font-mono font-extrabold ${sug.isAttention ? 'bg-amber-100 text-amber-900' : sug.isRpa ? 'bg-[#0b2244] text-white' : 'bg-slate-900 text-white'}">${sug.code}</span>
+                    <span class="font-mono font-bold text-slate-500">${area.date} · ${area.gestor}</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="px-2 py-0.5 rounded-md font-semibold ${sug.isRpa ? 'bg-blue-50 text-blue-800 border border-blue-200' : sug.isAttention ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'}">${sug.type}</span>
+                  </div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900">${sug.title}</div>
                 </div>
-                <div class="text-sm font-bold text-slate-900">${sug.title}</div>
-                <p class="text-xs text-slate-600 leading-relaxed">${sug.ganho}</p>
+                <div class="flex items-center gap-2 shrink-0 no-print">
+                  ${sug.demo ? `<button onclick="openDemo('${sug.demo}')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap">Ver exemplo</button>` : ''}
+                  <button onclick="selectArea('${area.id}')" class="px-3 py-1.5 rounded-lg bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap">Abrir área →</button>
+                </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0 no-print">
-                ${sug.demo ? `<button onclick="openDemo('${sug.demo}')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap">Ver exemplo</button>` : ''}
-                <button onclick="selectArea('${area.id}')" class="px-3 py-1.5 rounded-lg bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap">Abrir área →</button>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+                <div class="p-3 rounded-xl bg-red-50/60 border border-red-100 text-slate-700">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wide text-red-700 mb-1">✕ Como está hoje</div>
+                  <p>${sug.hoje}</p>
+                </div>
+                <div class="p-3 rounded-xl ${sug.isAttention ? 'bg-amber-50/70 border-amber-200' : 'bg-emerald-50/60 border-emerald-200'} border text-slate-800">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wide ${sug.isAttention ? 'text-amber-800' : 'text-emerald-700'} mb-1">${sug.isAttention ? '→ Próximo passo proposto' : '✓ Como ficará (Sugestão)'}</div>
+                  <p class="font-medium">${sug.proposta}</p>
+                </div>
               </div>
             </div>
-          `)).join('')}
+          `).join('')}
         </div>
       </div>
 
       <!-- Full Company Coverage Table -->
       <div class="space-y-3">
-        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Mapa Completo das Áreas (21/12 a 08/01)</h2>
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Mapa Completo das 11 Áreas (21/12 a 08/01)</h2>
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs min-w-[580px]">
@@ -545,19 +576,27 @@ function renderOverview() {
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                ${realAreas.map(a => `
+                ${realAreas.map(a => {
+                  let badgeHtml = '<span class="text-slate-400 font-medium">Agendado</span>';
+                  if (a.status === 'done') {
+                    if (a.suggestions.every(s => s.isStable)) badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">✓ Operacional e Estável</span>';
+                    else if (a.suggestions.every(s => s.isAttention)) badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">⚠ 1 Ponto em Análise</span>';
+                    else badgeHtml = `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">✓ Concluído (${a.suggestions.length} ${a.suggestions.length===1?'melhoria':'melhorias'})</span>`;
+                  } else if (a.status === 'pending') {
+                    badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-bold">Pendente de alinhamento</span>';
+                  } else if (a.status === 'next') {
+                    badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold">Em andamento (Hoje)</span>';
+                  } else if (a.status === 'final') {
+                    badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold">Marco Final (08/01)</span>';
+                  }
+                  return `
                   <tr onclick="selectArea('${a.id}')" class="cursor-pointer hover:bg-slate-50 transition">
                     <td class="py-3 px-4 font-mono font-semibold text-slate-600 whitespace-nowrap">${a.date}</td>
                     <td class="py-3 px-4 font-semibold text-slate-900">${a.title}</td>
                     <td class="py-3 px-4 text-slate-600">${a.gestor}</td>
-                    <td class="py-3 px-4 text-right whitespace-nowrap">
-                      ${a.status==='done' ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">✓ Mapeado (${a.suggestions.length})</span>`
-                      : a.status==='next' ? `<span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold">Próxima agenda</span>`
-                      : a.status==='final' ? `<span class="px-2.5 py-1 rounded-full bg-slate-900 text-white font-bold">Marco Final</span>`
-                      : `<span class="text-slate-400 font-medium">Agendado</span>`}
-                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">${badgeHtml}</td>
                   </tr>
-                `).join('')}
+                `;}).join('')}
               </tbody>
             </table>
           </div>
@@ -586,11 +625,13 @@ function renderAreaDetail(area) {
           </div>
           ${area.status==='done'
             ? '<span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">✓ Reunião Concluída</span>'
-            : area.status==='next'
-              ? '<span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">Próxima Agenda</span>'
-              : area.status==='final'
-                ? '<span class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">Entrega Master Plan</span>'
-                : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">Agendado</span>'}
+            : area.status==='pending'
+              ? '<span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">Pendente de Alinhamento</span>'
+              : area.status==='next'
+                ? '<span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">Em Andamento (Hoje)</span>'
+                : area.status==='final'
+                  ? '<span class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">Entrega Master Plan</span>'
+                  : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold">Agendado</span>'}
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">${area.title}</h1>
@@ -630,17 +671,17 @@ function renderAreaDetail(area) {
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100 text-xs leading-relaxed">
-                  <div>
-                    <div class="font-bold text-slate-500 uppercase mb-1">Hoje</div>
-                    <p class="text-slate-600">${s.hoje}</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-xs leading-relaxed">
+                  <div class="p-3.5 rounded-xl bg-red-50/60 border border-red-100">
+                    <div class="font-extrabold text-red-700 uppercase mb-1">✕ Como está hoje</div>
+                    <p class="text-slate-700">${s.hoje}</p>
                   </div>
-                  <div>
-                    <div class="font-bold text-blue-700 uppercase mb-1">Sugestão</div>
-                    <p class="text-slate-800 font-medium">${s.proposta}</p>
+                  <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <div class="font-extrabold text-blue-800 uppercase mb-1">→ Como ficará (Sugestão)</div>
+                    <p class="text-slate-900 font-medium">${s.proposta}</p>
                   </div>
-                  <div>
-                    <div class="font-bold text-emerald-700 uppercase mb-1">Ganho Esperado</div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                    <div class="font-extrabold text-emerald-700 uppercase mb-1">✓ Ganho Esperado</div>
                     <p class="text-slate-800">${s.ganho}</p>
                   </div>
                 </div>
