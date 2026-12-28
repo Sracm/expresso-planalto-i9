@@ -82,7 +82,7 @@
             Consolidação das 4 dores levantadas hoje com o Tiago em <strong>3 frentes práticas de melhoria e automação</strong>, incluindo o comparativo das 2 alternativas para rotas e pontos de parada dos motoristas.
           </p>
         </div>
-        <span class="px-3 py-1 rounded-full border tint-primary text-xs font-bold shrink-0">3 Sugestões · Pronto p/ Revisão</span>
+        <span class="px-3 py-1 rounded-full border tint-primary text-xs font-bold shrink-0">4 Sugestões · Pronto p/ Revisão</span>
       </div>
 
       <!-- CLEAN TABS -->
@@ -91,6 +91,7 @@
         <button id="tab-reports" onclick="setTab('reports')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
         <button id="tab-fluxo" onclick="setTab('fluxo')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
         <button id="tab-rotas" onclick="setTab('rotas')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-processos" onclick="setTab('processos')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
       </div>
     </header>
 
@@ -111,6 +112,11 @@ const S = {
   rotaOption: 'APP_PROPRIO', // APP_PROPRIO | MERCADO
   selectedLinha: '07TR',
   selectedStop: 11,
+  // T4: Base de Processos + IA (RAG)
+  selectedPop: 'POP-TRAT-01',
+  aiMessages: [
+    { role: 'ai', text: 'Olá! Sou o Assistente de Processos do i9 (Expresso Planalto). Pergunte qualquer dúvida sobre os fluxos mapeados de Tratativas — respondo sempre citando o POP oficial.', source: 'Base Oficial · Tratativas' },
+  ],
 };
 
 const LINHAS = {
@@ -142,11 +148,109 @@ const LINHAS = {
   },
 };
 
+const POPS = {
+  'POP-TRAT-01': {
+    code: 'POP-TRAT-01',
+    title: 'Carro Quebrado em Operação',
+    owner: 'Tratativas ↔ Manutenção',
+    updated: '24/12/2026',
+    steps: [
+      '1. Motorista reporta a pane (prefixo, linha, local e sintoma) — entra direto na fila de Tratativas no i9.',
+      '2. Tratativas classifica a severidade e aciona automaticamente a Manutenção dentro do mesmo chamado no i9.',
+      '3. Manutenção registra o apontamento técnico (reparo em via ou recolhimento à garagem) com SLA visível.',
+      '4. Após parecer da Manutenção, Tratativas define a decisão (carro reserva / remanejamento de viagem).',
+      '5. Tratativas clica em "Enviar ao Transnet" (registro oficial único) e o incidente entra automaticamente no Report Hora a Hora e Top 20.',
+    ],
+  },
+  'POP-TRAT-02': {
+    code: 'POP-TRAT-02',
+    title: 'Desvio de Rota / Interdição de Via',
+    owner: 'Tratativas ↔ CCO',
+    updated: '24/12/2026',
+    steps: [
+      '1. Motorista ou CCO informa bloqueio, obra ou acidente no trajeto oficial da linha.',
+      '2. Tratativas valida a rota alternativa oficial junto ao CCO e registra o motivo e horário de início no i9.',
+      '3. Aviso é disparado aos demais motoristas da mesma linha (no App do Motorista / canal oficial) indicando o desvio temporário.',
+      '4. Ao liberar a via, Tratativas encerra o desvio no i9 e clica em "Enviar ao Transnet" para justificativa de itinerário.',
+    ],
+  },
+  'POP-TRAT-03': {
+    code: 'POP-TRAT-03',
+    title: 'Report Hora a Hora & Top 20 Diário',
+    owner: 'Tratativas → Manutenção / Diretoria',
+    updated: '24/12/2026',
+    steps: [
+      '1. Todos os incidentes são registrados em tempo real no i9 (não utilizar mais planilha Excel paralela).',
+      '2. De hora em hora, o sistema consolida automaticamente os eventos da última janela e envia o resumo no grupo da Manutenção.',
+      '3. No fechamento do dia, o i9 gera e dispara automaticamente o ranking Top 20 Tratativas por categoria, linha e prefixo.',
+    ],
+  },
+  'POP-TRAT-04': {
+    code: 'POP-TRAT-04',
+    title: 'Orientação de Motorista em Linha Nova',
+    owner: 'Tratativas / Escala / Instrutores',
+    updated: '24/12/2026',
+    steps: [
+      '1. Quando um motorista for cobrir uma linha diferente, não utilizar Google Maps (limite de 10 paradas e sem pontos de ônibus).',
+      '2. Abrir o Guia de Rotas Oficial (App do Motorista no i9 ou aplicativo dedicado de ônibus com GPX/GTFS).',
+      '3. Conferir a lista completa de pontos de parada oficiais, pontos de controle de horário e alertas de conversão da linha.',
+    ],
+  },
+};
+
+function askProcessAI(questionText) {
+  const q = (questionText || '').trim();
+  if (!q) return;
+  S.aiMessages.push({ role: 'user', text: q });
+  const low = q.toLowerCase();
+  let ans = '';
+  let src = '';
+
+  if (low.includes('quebr') || low.includes('pane') || low.includes('manuten') || low.includes('socorro')) {
+    ans = 'Quando um carro quebra em rota:\n1) Registre o incidente uma única vez no i9 (prefixo, linha, local e sintoma);\n2) A Manutenção recebe no mesmo chamado e registra o apontamento técnico (reparo em via ou recolhimento);\n3) Com o parecer registrado, Tratativas decide pelo carro reserva/remanejamento;\n4) Clique em "Enviar ao Transnet" — o caso entra automaticamente no Report Hora a Hora e no Top 20.';
+    src = 'POP-TRAT-01 · Carro Quebrado em Operação';
+    S.selectedPop = 'POP-TRAT-01';
+  } else if (low.includes('desvio') || low.includes('obra') || low.includes('interdi') || low.includes('bloqueio')) {
+    ans = 'Em caso de desvio de rota ou interdição:\n1) Valide o trajeto alternativo com o CCO e abra o registro de desvio no i9;\n2) Notifique os demais motoristas da linha sobre o desvio temporário;\n3) Quando a via liberar, encerre o evento no i9 e clique em "Enviar ao Transnet" para registrar a justificativa oficial.';
+    src = 'POP-TRAT-02 · Desvio de Rota / Interdição de Via';
+    S.selectedPop = 'POP-TRAT-02';
+  } else if (low.includes('top 20') || low.includes('report') || low.includes('hora') || low.includes('excel')) {
+    ans = 'O Report Hora a Hora e o Top 20 Diário não são mais feitos em Excel: basta registrar cada ocorrência no i9 que o sistema dispara automaticamente o resumo a cada 60 minutos no grupo da Manutenção e o ranking Top 20 no fechamento do dia.';
+    src = 'POP-TRAT-03 · Report Hora a Hora & Top 20 Diário';
+    S.selectedPop = 'POP-TRAT-03';
+  } else if (low.includes('rota') || low.includes('ponto') || low.includes('parada') || low.includes('maps') || low.includes('linha nova') || low.includes('motorista')) {
+    ans = 'Para motorista em linha nova, não use Google Maps (limita a 10 paradas e não exibe pontos de ônibus). Utilize o Guia de Rotas Oficial (App do Motorista no i9 ou app de ônibus com GPX/GTFS), que mostra 100% dos pontos de parada oficiais e referências de conversão.';
+    src = 'POP-TRAT-04 · Orientação de Motorista em Linha Nova';
+    S.selectedPop = 'POP-TRAT-04';
+  } else if (low.includes('transnet')) {
+    ans = 'Não é necessário digitar 3 vezes (Excel → i9 → Transnet). Preencha a tratativa uma única vez no i9, aguarde o apontamento da Manutenção e clique no botão "Enviar ao Transnet" — o robô/integração grava automaticamente e devolve o protocolo.';
+    src = 'POP-TRAT-01 & Fluxo Integrado i9 → Transnet';
+  } else {
+    ans = 'Encontrei 4 fluxos oficiais documentados na Base de Tratativas: Carro Quebrado (POP-TRAT-01), Desvio de Rota (POP-TRAT-02), Report Hora a Hora & Top 20 (POP-TRAT-03) e Orientação de Linha Nova (POP-TRAT-04). Pergunte sobre qualquer um deles ou clique em um POP ao lado para ver o passo a passo completo.';
+    src = 'Índice Geral · Base de Processos i9';
+  }
+
+  S.aiMessages.push({ role: 'ai', text: ans, source: src });
+  render();
+  const box = document.getElementById('aiChatScroll');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function submitAiInput(e) {
+  e.preventDefault();
+  const inp = document.getElementById('aiQuestionInput');
+  if (!inp || !inp.value.trim()) return;
+  const val = inp.value;
+  inp.value = '';
+  askProcessAI(val);
+}
+
 const TABS = [
-  { id: 'dossie', label: '1. Como Ficará no Caderno (Resumo)' },
-  { id: 'reports', label: '2. Protótipo T1: Report Hora a Hora & Top 20' },
-  { id: 'fluxo', label: '3. Protótipo T2: i9 + Manutenção + Botão Transnet' },
-  { id: 'rotas', label: '4. Sugestão T3: Rotas & Pontos (2 Opções)' },
+  { id: 'dossie', label: '1. Como Ficará no Caderno' },
+  { id: 'reports', label: '2. T1: Report & Top 20' },
+  { id: 'fluxo', label: '3. T2: i9 → Transnet' },
+  { id: 'rotas', label: '4. T3: Rotas & Paradas' },
+  { id: 'processos', label: '5. T4: Base de Processos + IA' },
 ];
 
 function setTab(id) {
@@ -181,13 +285,17 @@ function renderDossie() {
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] mt-2 shrink-0"></span>
             <span><strong>Triplo lançamento manual:</strong> a mesma ocorrência é controlada <strong>3 vezes</strong> — primeiro no <strong>Excel</strong>, depois preenchida no <strong>sistema i9</strong> e, por fim, redigitada no <strong>Transnet</strong>.</span>
           </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--error)] mt-2 shrink-0"></span>
+            <span><strong>Conhecimento concentrado na cabeça das pessoas:</strong> os processos e fluxos operacionais da área não estão mapeados nem documentados em um local único acessível a todos — gerando dependência de pessoas-chave e dificuldade no treinamento de novos colaboradores.</span>
+          </li>
         </ul>
       </section>
 
-      <!-- 2. As 3 Sugestões Estruturadas -->
+      <!-- 2. As 4 Sugestões Estruturadas -->
       <section class="space-y-4">
         <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">
-          2. Sugestões de Melhoria &amp; Automação (3 Frentes)
+          2. Sugestões de Melhoria &amp; Automação (4 Frentes)
         </div>
 
         <!-- T1 -->
@@ -247,6 +355,26 @@ function renderDossie() {
             <div><div class="font-bold text-[var(--muted-foreground)] uppercase mb-1">Hoje</div><p class="text-[var(--muted-foreground)]">Google Maps limita a 10 paradas e não exibe os pontos oficiais de ônibus — motoristas em linha nova acabam perguntando ao passageiro.</p></div>
             <div><div class="font-bold text-[var(--primary)] uppercase mb-1">Sugestão (2 caminhos)</div><p class="font-medium"><strong>Opção A:</strong> App do Motorista (PWA no i9) com todas as linhas e paradas sem limite.<br/><strong>Opção B:</strong> Ferramenta pronta (Cittati ICS Motorista / OsmAnd + GPX / My Bus Driver GTFS).</p></div>
             <div><div class="font-bold text-[var(--success)] uppercase mb-1">Ganho Esperado</div><p>Autonomia imediata para motoristas cobrindo rotas novas, fim de desvios por desconhecimento e melhor imagem ao passageiro.</p></div>
+          </div>
+        </article>
+
+        <!-- T4 -->
+        <article class="rounded-2xl border border-[var(--success)]/50 bg-[var(--card)] p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-mono font-bold text-[var(--muted-foreground)]">T4</span>
+                <span class="px-2 py-0.5 rounded-md border tint-success font-semibold">Gestão do Conhecimento · IA (RAG)</span>
+                <span class="text-[var(--muted-foreground)]">Estrutural · Escalável p/ Toda a Empresa</span>
+              </div>
+              <h2 class="text-base font-extrabold">Mapeamento de Processos (Biblioteca Viva) + Assistente de IA para Tirar Dúvidas</h2>
+            </div>
+            <button onclick="setTab('processos')" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">Testar IA de Processos →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)] text-xs leading-relaxed">
+            <div><div class="font-bold text-[var(--muted-foreground)] uppercase mb-1">Hoje</div><p class="text-[var(--muted-foreground)]">Regras, procedimentos e fluxos operacionais ficam apenas na cabeça das pessoas — sem documentação oficial acessível à equipe.</p></div>
+            <div><div class="font-bold text-[var(--primary)] uppercase mb-1">Sugestão</div><p class="font-medium">Mapear e publicar todos os fluxos e POPs da área dentro do i9 (base viva versionada) + criar um <strong>Assistente de IA (RAG no Supabase)</strong> onde qualquer colaborador faz perguntas e recebe o passo a passo oficial citando o POP.</p></div>
+            <div><div class="font-bold text-[var(--success)] uppercase mb-1">Ganho Esperado</div><p>Padronização operacional, fim da dependência de conhecimento tácito, onboarding acelerado de novos colaboradores e modelo replicável para todas as áreas.</p></div>
           </div>
         </article>
       </section>
@@ -552,6 +680,106 @@ function renderRotas() {
   `;
 }
 
+/* ==================== TAB 5: PROTÓTIPO T4 (BASE DE PROCESSOS + IA) ==================== */
+function renderProcessos() {
+  const pop = POPS[S.selectedPop] || POPS['POP-TRAT-01'];
+  const quickQuestions = [
+    'O que faço quando um carro quebra na rota?',
+    'Qual o fluxo para desvio de rota por obra?',
+    'Como funciona o Report Hora a Hora e Top 20?',
+    'Motorista não conhece a linha nova, o que usar?',
+  ];
+
+  return `
+    <div class="fade-in space-y-5">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">Protótipo T4 · Tirar o Conhecimento da Cabeça das Pessoas</div>
+            <h2 class="text-base sm:text-lg font-extrabold">Biblioteca Viva de Processos (POPs &amp; Fluxos) + Assistente de IA no i9</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Todos os fluxos documentados em um só lugar + IA treinada exclusivamente nos procedimentos oficiais da Expresso Planalto (Supabase <code>pgvector</code> + Gemini).</p>
+          </div>
+          <span class="px-3 py-1 rounded-full border tint-success text-xs font-bold shrink-0">Replicável p/ Todas as Áreas</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <!-- LEFT: DOCUMENTED PROCESS LIBRARY -->
+          <div class="lg:col-span-6 space-y-3">
+            <div class="font-bold text-[var(--muted-foreground)] uppercase">1. Biblioteca Oficial de Fluxos &amp; POPs (Clique p/ abrir)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${Object.values(POPS).map(p => `
+                <button onclick="S.selectedPop='${p.code}'; render()" class="text-left p-3 rounded-xl border transition ${S.selectedPop===p.code ? 'border-[var(--primary)] tint-primary' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]'}">
+                  <div class="font-mono font-bold">${p.code}</div>
+                  <div class="font-extrabold text-[var(--foreground)] mt-0.5 leading-snug">${p.title}</div>
+                  <div class="text-[var(--muted-foreground)] mt-1">${p.owner}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Selected POP Document -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+                <div>
+                  <span class="font-mono font-bold text-[var(--primary)]">${pop.code}</span>
+                  <h3 class="text-sm font-extrabold">${pop.title}</h3>
+                </div>
+                <span class="text-[var(--muted-foreground)]">Atualizado: ${pop.updated}</span>
+              </div>
+              <ol class="space-y-2 leading-relaxed">
+                ${pop.steps.map(st => `<li class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">${st}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE PROCESS AI CHAT -->
+          <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--background)] flex flex-col justify-between overflow-hidden min-h-[430px]">
+            <div class="px-4 py-3 bg-[var(--card)] border-b border-[var(--border)] flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-sm">🤖 Assistente de IA dos Processos (i9)</div>
+                <div class="text-[var(--muted-foreground)]">Responde apenas com base nos POPs e fluxos oficiais</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border tint-success font-bold">RAG ATIVO</span>
+            </div>
+
+            <!-- Messages -->
+            <div id="aiChatScroll" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[280px]">
+              ${S.aiMessages.map(m => m.role === 'user' ? `
+                <div class="flex justify-end">
+                  <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium leading-relaxed">${m.text}</div>
+                </div>
+              ` : `
+                <div class="flex justify-start">
+                  <div class="max-w-[92%] p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                    <div class="whitespace-pre-line leading-relaxed">${m.text}</div>
+                    ${m.source ? `<div class="pt-1.5 border-t border-[var(--border)] text-[var(--primary)] font-bold">📄 Fonte oficial: ${m.source}</div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Quick Question Chips + Input -->
+            <div class="p-3 bg-[var(--card)] border-t border-[var(--border)] space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${quickQuestions.map(q => `
+                  <button onclick="askProcessAI('${q.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs transition">${q}</button>
+                `).join('')}
+              </div>
+              <form onsubmit="submitAiInput(event)" class="flex gap-2">
+                <input id="aiQuestionInput" type="text" placeholder="Faça uma pergunta sobre qualquer processo..." class="flex-1 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">Perguntar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border tint-primary text-xs leading-relaxed">
+          <strong>Visão Escalável para a Diretoria:</strong> Começamos mapeando os processos de <strong>Tratativas</strong> e, à medida que concluirmos cada área até 08/01 (Folha, DP, Caixa, Escala, CCO, Telemetria, SESMT e Manutenção), todos os fluxos entram na mesma <strong>Base Viva + IA Corporativa no i9</strong>.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function render() {
   TABS.forEach(t => {
     const btn = document.getElementById('tab-' + t.id);
@@ -566,7 +794,8 @@ function render() {
   if (S.tab === 'dossie') stage.innerHTML = renderDossie();
   else if (S.tab === 'reports') stage.innerHTML = renderReports();
   else if (S.tab === 'fluxo') stage.innerHTML = renderFluxo();
-  else stage.innerHTML = renderRotas();
+  else if (S.tab === 'rotas') stage.innerHTML = renderRotas();
+  else stage.innerHTML = renderProcessos();
 }
 
 render();
