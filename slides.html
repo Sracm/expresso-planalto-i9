@@ -342,8 +342,8 @@ function s1() {
       <div class="mt-9 pt-5 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
         <div><div class="text-slate-400 uppercase font-semibold">Elaborado por</div><div class="text-white font-bold mt-0.5">Antonio · Analista de Dados</div></div>
         <div><div class="text-slate-400 uppercase font-semibold">Patrocínio / Diretoria</div><div class="text-white font-bold mt-0.5">Guilherme Máximo</div></div>
-        <div><div class="text-slate-400 uppercase font-semibold">Frentes Apresentadas</div><div class="text-white font-bold mt-0.5">Simoni (Folha), Gabi (DP/i9) &amp; Letícia (Caixa/DRE)</div></div>
-        <div><div class="text-slate-400 uppercase font-semibold">Ciclo de Imersão</div><div class="text-white font-bold mt-0.5">21/12/2026 a 08/01/2027 · Parcial 23/12</div></div>
+        <div><div class="text-slate-400 uppercase font-semibold">Frentes Apresentadas</div><div class="text-white font-bold mt-0.5">Simoni, Gabi, Letícia &amp; Tiago (Tratativas)</div></div>
+        <div><div class="text-slate-400 uppercase font-semibold">Ciclo de Imersão</div><div class="text-white font-bold mt-0.5">21/12/2026 a 08/01/2027 · Parcial 28/12</div></div>
       </div>
     </section>
   `;
@@ -383,7 +383,7 @@ function s2() {
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni), 22/12 (Gabi) e 22–23/12 (Letícia) — Mapeados', '4/11 Áreas Concluídas')}
+      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni), 22/12 (Gabi), 22–23/12 (Letícia) e 24/12 (Tiago)', '5/11 Áreas Concluídas')}
 
       <!-- 4 Big Scannable Improvement Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
@@ -420,6 +420,20 @@ function s2() {
         </div>
       </div>
 
+      <!-- Agenda Tiago: 24/12 Tratativas Operacionais -->
+      <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-300 mb-4 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-blue-950">📅 24/12 MANHÃ · Tratativas Operacionais (Tiago) — 4 Sugestões Mapeadas</span>
+          <a href="previa-tratativas.html" target="_blank" class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700">Ver Protótipos Tratativas ↗</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-blue-800">T1 · Reports Auto:</strong> Fim do Excel — disparo automático Hora a Hora e Top 20 no grupo Manutenção.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-indigo-800">T2 · i9 → Transnet:</strong> Elimina triplo lançamento (Excel→i9→ERP) com retorno Manutenção + botão Enviar ao Transnet.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-emerald-800">T3 · Rotas/Paradas:</strong> Fim do limite de 10 paradas do Maps (App Motorista i9 ou Cittati ICS / OsmAnd GPX).</div>
+          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-slate-900">T4 · Processos + IA:</strong> Mapear fluxos fora da cabeça das pessoas + IA consultiva sobre POPs no i9.</div>
+        </div>
+      </div>
+
       <!-- Highlighted RPA Recommendation Banner -->
       <div class="p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm leading-relaxed text-slate-200">
@@ -438,10 +452,10 @@ function s3() {
   const days = [
     { d: '21/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Folha — hora extra e adicionais (Simoni)', foot: '✓ Conciliador mapeado' },
     { d: '22/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Ponto/i9 (Simoni/Gabi) ✓ · Tarde: Caixa e conciliações (Letícia) ✓', foot: '⚠ Conciliação diária: 1 dia p/ análise' },
-    { d: '23/12', cat: 'OP', badge: 'HOJE', bcls: 'bg-blue-600 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué)', foot: 'DRE/RGI operacional e ativo' },
-    { d: '24/12', cat: 'OP', txt: 'Manhã: Tratativas (Tiago / Josué) · Tarde: Véspera' },
+    { d: '23/12', cat: 'OP', badge: 'PARCIAL', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué)', foot: 'DRE/RGI operacional e ativo' },
+    { d: '24/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Tratativas (Tiago / Josué) ✓ · Tarde: Véspera', foot: '✓ 4 sugestões (T1–T4 + IA POPs)' },
     { d: '25/12', cat: 'FER', txt: 'NATAL · Feriado' },
-    { d: '28/12', cat: 'OP', txt: 'Integral: CCO — Cittati e operação (Daniel)' },
+    { d: '28/12', cat: 'OP', badge: 'HOJE', bcls: 'bg-blue-600 text-white', txt: 'Integral: CCO — Cittati e operação (Daniel)' },
     { d: '29/12', cat: 'OP', txt: 'Manhã: CCO indicadores · Tarde: Rituais (Larissa / Guilherme)' },
     { d: '30/12', cat: 'TEL', txt: 'Telemetria — equipamento (G. Siqueira) e instrutores (Fabiano/Helio)' },
     { d: '31/12', cat: 'SESMT', txt: 'Manhã: SESMT (Adriana) · Tarde: Véspera' },
@@ -1090,7 +1104,7 @@ function s14() {
           <div class="py-2 px-3 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-center">1. USUÁRIOS</div>
           <div class="p-3.5 rounded-xl border border-slate-200"><strong>Simoni (Folha)</strong><p class="text-slate-600 mt-1">Conferência PDF × CSV e correção cirúrgica.</p></div>
           <div class="p-3.5 rounded-xl border border-slate-200"><strong>Gabi (DP / Ponto)</strong><p class="text-slate-600 mt-1">Valida Atestados e aprova Advertências.</p></div>
-          <div class="p-3.5 rounded-xl border border-slate-200"><strong>Gestores de Operação</strong><p class="text-slate-600 mt-1">Lançam ocorrências com foto no i9.</p></div>
+          <div class="p-3.5 rounded-xl border border-slate-200"><strong>Tratativas &amp; Operação (Tiago)</strong><p class="text-slate-600 mt-1">Reports auto, chamado único c/ Manutenção, guia de rotas e IA de processos.</p></div>
           <div class="p-3.5 rounded-xl border border-amber-300 bg-amber-50/70"><strong class="text-amber-950">Letícia (Caixa / DRE / RGI)</strong><p class="text-slate-700 mt-1">Processo operacional e ativo; atenção na <strong>conciliação diária manual</strong> (motorista, dia e valor).</p></div>
         </div>
 
@@ -1137,6 +1151,7 @@ function s15() {
     ['A3', 'Atestados + Alertas + RPA Transnet', 'Gabi', 'IA + Trava + Robô RPA no Transnet Web (sem custo de API).', 'P2 · ALTO VALOR', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
     ['A4', 'Módulo Disciplinar + BI Gestores', 'Gabi / Op.', 'Foto obrigatória + aprovação + painel de reincidências.', 'P2 · GOVERNANÇA', 'bg-amber-50 text-amber-800 border-amber-200'],
     ['A5', 'Fechamento Conciliação Diária (Caixa)', 'Letícia', 'Reservar 1 dia prático p/ analisar digitação manual (motorista, dia e valor) e propor automação.', 'EM ANÁLISE · 1 DIA', 'bg-amber-100 text-amber-900 border-amber-300'],
+    ['A6', 'Tratativas: Reports Auto + i9→Transnet + Rotas + IA Processos', 'Tiago', 'Fim do Excel (Hora a Hora/Top 20), botão Enviar ao Transnet, guia de paradas ilimitadas e Base Viva + IA de POPs.', 'P1/P2 · OPERAÇÃO', 'bg-blue-50 text-blue-800 border-blue-300'],
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
