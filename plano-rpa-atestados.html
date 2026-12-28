@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano de Implementação — RPA de Atestados (WhatsApp → IA → Transnet) | Expresso Planalto</title>
+  <meta name="description" content="Projeto Técnico e Plano Visual de Implementação: RPA de Atestados Médicos (Grupo WhatsApp -> IA Vision 6 Campos -> Busca por Nome -> Prontuário Transnet Web)." />
+  <meta property="og:title" content="Expresso Planalto — Plano de Implementação RPA Atestados (WhatsApp → Transnet)" />
+  <meta property="og:description" content="Fluxo interativo passo a passo, ferramentas e plataformas, regra de busca por nome sem matrícula e cronograma em 5 fases." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0b2244;
+      --primary-foreground: #ffffff;
+      --accent: #eff6ff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+    .tint-primary {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 32%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background: color-mix(in srgb, var(--success) 11%, transparent);
+      border-color: color-mix(in srgb, var(--success) 35%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background: color-mix(in srgb, var(--warning) 13%, transparent);
+      border-color: color-mix(in srgb, var(--warning) 38%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background: color-mix(in srgb, var(--error) 10%, transparent);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+      color: var(--error);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5 pb-14">
+
+    <!-- TOP NAVIGATION BAR -->
+    <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="font-bold text-[var(--primary)]">EXPRESSO PLANALTO · Projeto RPA de Atestados (WhatsApp → Transnet)</div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 transition">← Caderno Executivo</a>
+        <a href="slides.html#slide-9" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-bold hover:bg-slate-100 transition">Slide RPA</a>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Expresso Planalto · Projeto Técnico &amp; Plano de Implementação
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+            RPA de Atestados Médicos: Grupo WhatsApp → IA → Excel/Banco → Prontuário Transnet
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Arquitetura visual completa de ponta a ponta — lendo fotos de atestados no grupo do WhatsApp, extraindo os <strong>6 campos obrigatórios</strong>, fazendo <strong>busca inteligente pelo Nome (sem matrícula)</strong> e lançando automaticamente no prontuário do colaborador no <strong>Transnet Web</strong>.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full border tint-warning text-xs font-bold shrink-0">
+          Plano p/ Validação
+        </span>
+      </div>
+
+      <!-- 4 QUICK METRICS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Campos Extraídos</div>
+          <div class="text-base font-extrabold mt-0.5">6 campos (IA)</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Busca no Transnet</div>
+          <div class="text-base font-extrabold mt-0.5">Por Nome → Prontuário</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Tempo por Atestado</div>
+          <div class="text-base font-extrabold text-[var(--success)] mt-0.5">&lt; 20 segundos</div>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Implantação Estimada</div>
+          <div class="text-base font-extrabold mt-0.5">5 Fases (~3 sem.)</div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap pt-3 border-t border-[var(--border)]">
+        <button id="tab-fluxo" onclick="setTab('fluxo')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-stack" onclick="setTab('stack')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-nome" onclick="setTab('nome')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button id="tab-plano" onclick="setTab('plano')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
+      </div>
+    </header>
+
+    <!-- DYNAMIC STAGE -->
+    <main id="stage" class="min-w-0"></main>
+
+  </div>
+
+<script>
+const S = {
+  tab: 'fluxo',
+  simStep: 1,
+  simCase: 'NORMAL',
+};
+
+const TABS = [
+  { id: 'fluxo', label: '1. Fluxo Visual & Simulador' },
+  { id: 'stack', label: '2. Ferramentas & Plataformas' },
+  { id: 'nome', label: '3. Regra de Busca por Nome' },
+  { id: 'plano', label: '4. Fases & Pré-Requisitos' },
+];
+
+function setTab(id) {
+  S.tab = id;
+  render();
+}
+
+function renderFluxo() {
+  const isNormal = S.simCase === 'NORMAL';
+  const steps = [
+    {
+      n: 1, title: 'Foto no Grupo WhatsApp', tool: 'Evolution API / Z-API',
+      desc: 'Gestor envia a foto do atestado no grupo. O conector detecta a imagem na hora e baixa o arquivo automaticamente.'
+    },
+    {
+      n: 2, title: 'Leitura por IA (6 Campos)', tool: 'Gemini 2.5 Flash (Vision)',
+      desc: 'A IA lê a imagem (mesmo foto de celular/torta) e extrai Nome, CID, Data Atestado, Início, Fim e Dias + confere o cálculo.'
+    },
+    {
+      n: 3, title: 'Match por Nome (Sem Matrícula)', tool: 'Python + Base Ativa',
+      desc: 'Normaliza o nome extraído e localiza o colaborador exato (e sua matrícula). Se houver homônimo ou baixa confiança, trava.'
+    },
+    {
+      n: 4, title: 'Planilha / Banco + Trava', tool: 'Supabase + Excel Auto',
+      desc: 'Grava na base oficial (e alimenta o Excel de transição automaticamente) + dispara alertas >15d (INSS) e D-7.'
+    },
+    {
+      n: 5, title: 'Robô RPA no Transnet Web', tool: 'Python + Playwright',
+      desc: 'Abre o Transnet Web, pesquisa pelo Nome completo no Prontuário, confirma o colaborador e preenche o atestado.'
+    },
+    {
+      n: 6, title: 'Comprovante & Auditoria', tool: 'Print + Protocolo + Log',
+      desc: 'Salva o print da tela de confirmação + número de protocolo e marca o atestado como LANÇADO (zero duplicidade).'
+    },
+  ];
+
+  const extracted = isNormal ? {
+    nome: 'CARLOS EDUARDO MENDES',
+    cid: 'M54.5',
+    dataAtestado: '28/12/2026',
+    inicio: '28/12/2026',
+    fim: '30/12/2026',
+    dias: '03 dias (cálculo validado ✓)',
+    confianca: '98% · Match único na base → Mat. 4108 (Motorista)',
+  } : {
+    nome: 'JOSE CARLOS SILVA',
+    cid: 'J06.9',
+    dataAtestado: '28/12/2026',
+    inicio: '28/12/2026',
+    fim: '29/12/2026',
+    dias: '02 dias (cálculo validado ✓)',
+    confianca: '⚠ ALERTA: 2 colaboradores encontrados (Mat. 3102 e Mat. 4891)',
+  };
+
+  return `
+    <div class="fade-in space-y-5">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border tint-error p-5 space-y-2.5 bg-red-50/40">
+          <div class="text-xs font-extrabold uppercase tracking-wider">✕ Como é Hoje (100% Manual)</div>
+          <ol class="space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed list-decimal pl-4">
+            <li>Foto do atestado chega no grupo de WhatsApp.</li>
+            <li>Analista abre foto por foto e lê manualmente <strong>6 informações</strong> (Nome, CID, Data do atestado, Início, Fim e Dias).</li>
+            <li>Digita todos os campos manualmente na <strong>planilha Excel</strong>.</li>
+            <li>Abre o <strong>Transnet</strong>, pesquisa o colaborador pelo <strong>nome</strong> (pois o atestado não traz matrícula) e redigita tudo no prontuário.</li>
+          </ol>
+        </div>
+        <div class="rounded-2xl border tint-success p-5 space-y-2.5 bg-emerald-50/40">
+          <div class="text-xs font-extrabold uppercase tracking-wider">✓ Como Ficará (Com o Projeto RPA)</div>
+          <ol class="space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed list-decimal pl-4">
+            <li>Conector monitora o grupo do WhatsApp e captura toda foto automaticamente.</li>
+            <li>IA de Visão extrai os <strong>6 campos</strong>, valida a conta dos dias e grava na base/Excel sem digitação manual.</li>
+            <li>Motor de busca cruza o <strong>nome completo</strong> (bloqueando homônimos/erros na Trava Humana).</li>
+            <li><strong>Robô RPA (Playwright)</strong> entra no Transnet Web, pesquisa o nome no prontuário, lança o atestado e salva <strong>print + protocolo</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Simulador Interativo do Robô</div>
+            <h2 class="text-base sm:text-lg font-extrabold">Veja na prática como o RPA executa cada etapa</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="S.simCase='NORMAL'; S.simStep=1; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isNormal ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]'}">
+              Cenário Normal
+            </button>
+            <button onclick="S.simCase='HOMONIMO'; S.simStep=3; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${!isNormal ? 'tint-warning border font-extrabold' : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]'}">
+              Simular Homônimo / Trava
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${steps.map(st => {
+            const active = S.simStep === st.n;
+            const done = S.simStep > st.n;
+            const blocked = !isNormal && st.n > 3;
+            return `
+              <button onclick="S.simStep=${st.n}; render()" class="text-left p-4 rounded-xl border transition space-y-1.5 ${
+                active ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-500'
+                : blocked ? 'border-[var(--border)] bg-[var(--content)] opacity-50'
+                : done ? 'tint-success'
+                : 'border-[var(--border)] bg-[var(--content)] hover:border-blue-400'
+              }">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-extrabold">${done && !blocked ? '✓ ' : ''}ETAPA ${st.n}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-semibold">${st.tool}</span>
+                </div>
+                <div class="text-sm font-extrabold text-[var(--foreground)]">${st.title}</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${st.desc}</p>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-800">
+              Saída da Etapa ${S.simStep}: ${steps[S.simStep - 1].title}
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="S.simStep=Math.max(1, S.simStep-1); render()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-bold disabled:opacity-40" ${S.simStep===1?'disabled':''}>← Anterior</button>
+              <button onclick="S.simStep=S.simStep<6 ? S.simStep+1 : 1; render()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                ${S.simStep < 6 ? 'Avançar Etapa →' : '↺ Reiniciar Simulação'}
+              </button>
+            </div>
+          </div>
+
+          ${S.simStep === 1 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1">
+                <div class="font-bold">Mensagem capturada no Grupo "DP - Atestados"</div>
+                <div class="text-[var(--muted-foreground)]">Remetente: Supervisor Operacional · 08:42</div>
+                <div class="font-mono mt-1">Anexo: IMG_20261228_084211.jpg (1.2 MB)</div>
+              </div>
+              <div class="p-3.5 rounded-xl border tint-success space-y-1">
+                <div class="font-bold">Webhook disparado instantaneamente</div>
+                <div class="text-[var(--foreground)]">Imagem salva no Storage privado (LGPD) com ID único <span class="font-mono font-bold">#AT-2026-0412</span> para impedir leitura duplicada.</div>
+              </div>
+            </div>
+          ` : S.simStep === 2 ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><div class="text-[var(--muted-foreground)]">1. Nome Completo</div><div class="font-bold mt-0.5">${extracted.nome}</div></div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><div class="text-[var(--muted-foreground)]">2. CID</div><div class="font-mono font-bold mt-0.5">${extracted.cid}</div></div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><div class="text-[var(--muted-foreground)]">3. Data do Atestado</div><div class="font-mono font-bold mt-0.5">${extracted.dataAtestado}</div></div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><div class="text-[var(--muted-foreground)]">4. Data Início</div><div class="font-mono font-bold mt-0.5">${extracted.inicio}</div></div>
+              <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><div class="text-[var(--muted-foreground)]">5. Data Fim</div><div class="font-mono font-bold mt-0.5">${extracted.fim}</div></div>
+              <div class="p-3 rounded-xl border tint-success"><div class="text-[var(--muted-foreground)]">6. Qtd. Dias</div><div class="font-bold mt-0.5">${extracted.dias}</div></div>
+            </div>
+          ` : S.simStep === 3 ? `
+            <div class="p-4 rounded-xl border ${isNormal ? 'tint-success' : 'tint-warning'} text-xs space-y-2">
+              <div class="font-extrabold">${isNormal ? '✓ Match Único Validado Sem Erro' : '⚠ Trava de Segurança Acionada (Homônimo Detectado)'}</div>
+              <div class="text-[var(--foreground)]">${extracted.confianca}</div>
+              <div class="text-[var(--muted-foreground)]">
+                ${isNormal
+                  ? 'Como o atestado não traz matrícula, o algoritmo normalizou o nome e encontrou 1 único motorista ativo no cadastro sincronizado do Transnet.'
+                  : 'O robô NUNCA chuta quando existem dois colaboradores com nomes parecidos: ele pausa o envio e pede confirmação em 1 clique para o DP selecionar a matrícula correta.'}
+              </div>
+            </div>
+          ` : S.simStep === 4 ? `
+            <div class="space-y-2 text-xs">
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2">
+                <div><strong>Registro salvo no Banco (Supabase) + Linha adicionada no Excel de controle</strong></div>
+                <span class="px-2.5 py-0.5 rounded-full border ${isNormal ? 'tint-success' : 'tint-warning'} font-bold">${isNormal ? 'Pronto p/ RPA' : 'Aguardando seleção manual'}</span>
+              </div>
+              <div class="text-[var(--muted-foreground)]">Alertas automáticos verificados neste momento: soma de atestados &gt; 15 dias (mesmo ou outro CID) e lembrete D-7 de retorno.</div>
+            </div>
+          ` : S.simStep === 5 ? `
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] font-mono text-xs space-y-1.5">
+              <div class="text-blue-700 font-bold">[Playwright RPA · Transnet Web]</div>
+              ${isNormal ? `
+                <div>1. Login seguro na sessão Transnet Web ................ OK (2.1s)</div>
+                <div>2. Abrir menu: Prontuário de Colaboradores ............ OK (1.4s)</div>
+                <div>3. Pesquisar nome: "${extracted.nome}" ........ 1 resultado (Mat. 4108)</div>
+                <div>4. Abrir aba Atestados → Preencher CID ${extracted.cid}, Emissão ${extracted.dataAtestado}, ${extracted.inicio} a ${extracted.fim} (03d)</div>
+                <div class="text-[var(--success)] font-bold">5. Clicar em SALVAR → Confirmado no Prontuário! (Total: 14.3s)</div>
+              ` : `
+                <div class="text-[var(--warning)] font-bold">⏸ Execução bloqueada na Etapa 3: aguardando analista escolher entre Mat. 3102 e Mat. 4891. Nenhum prontuário foi alterado indevidamente.</div>
+              `}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl border ${isNormal ? 'tint-success' : 'tint-warning'} text-xs space-y-1.5">
+              ${isNormal ? `
+                <div class="font-extrabold">✓ Atestado Lançado e Auditado com Sucesso!</div>
+                <div class="text-[var(--foreground)]">Protocolo Transnet: <strong class="font-mono">#TR-2026-8841</strong> · Print da tela salvo no Storage · Status atualizado no painel e na planilha Excel.</div>
+                <div class="text-[var(--muted-foreground)]">Se o Transnet Web oscilar durante o lançamento, o robô tira print do erro e tenta novamente sozinho em 2, 4 e 8 minutos (sem duplicar).</div>
+              ` : `
+                <div class="font-extrabold">⚠ Aguardando resolução da Trava Humana</div>
+                <div class="text-[var(--foreground)]">Assim que o analista clicar no colaborador correto, o item entra automaticamente na fila do RPA e gera print + protocolo normalmente.</div>
+              `}
+            </div>
+          `}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderStack() {
+  const layers = [
+    {
+      step: '1. Captura no Grupo WhatsApp',
+      rec: 'Evolution API (Open-Source)',
+      alt: 'Z-API / W-API (~R$ 99/mês) ou HelenaCRM / Taas (canal 1:1 oficial)',
+      cost: 'R$ 0 (self-hosted)',
+      why: 'A API oficial da Meta NÃO lê grupos de WhatsApp. A Evolution API conecta via QR Code ao número que está no grupo e dispara um webhook imediato toda vez que chega uma foto. (A médio prazo, migrar para envio 1:1 no HelenaCRM/Taas zera qualquer risco de bloqueio de chip.)'
+    },
+    {
+      step: '2. Leitura da Foto (OCR + IA)',
+      rec: 'Google Gemini 2.5 Flash (API)',
+      alt: 'OpenAI GPT-4o-mini Vision',
+      cost: '~R$ 5 a R$ 20/mês',
+      why: 'Diferente de OCR tradicional (que falha com foto torta ou letra médica), a IA multimodal entende o contexto do atestado e devolve os 6 campos estruturados (Nome, CID, Data Atestado, Início, Fim, Dias) + índice de confiança.'
+    },
+    {
+      step: '3. Orquestração & Regras',
+      rec: 'Python 3.13 (FastAPI + Worker)',
+      alt: 'n8n (fluxo visual) + Python p/ RPA',
+      cost: 'R$ 0 (open-source)',
+      why: 'Recebe o webhook da foto, chama a IA, valida a conta de dias, executa o algoritmo de busca por Nome (fuzzy match) e alimenta a fila do robô. Já temos uma base inicial estruturada pronta para evoluir.'
+    },
+    {
+      step: '4. Banco, LGPD, Trava & Excel',
+      rec: 'Supabase (PostgreSQL + Storage) + Export Excel',
+      alt: 'Planilha Excel/SharePoint (Microsoft Graph) em paralelo',
+      cost: 'R$ 0 (Plano Free inicial)',
+      why: 'Guarda a imagem original em bucket privado (LGPD), controla a fila atômica (zero duplicidade), alimenta a Trava Humana no i9 e ainda pode gravar/exportar a planilha Excel automaticamente durante a transição.'
+    },
+    {
+      step: '5. Robô RPA no Transnet Web',
+      rec: 'Python + Playwright (Chromium)',
+      alt: 'UiPath / Power Automate Desktop (licença paga)',
+      cost: 'R$ 0 (open-source)',
+      why: 'Controla o navegador de forma rápida e confiável: faz login no Transnet Web, pesquisa pelo Nome no Prontuário, preenche os campos do atestado, salva e tira print automático de auditoria — sem pagar licença cara nem esperar API do ERP.'
+    },
+    {
+      step: '6. Onde o Robô Roda (Infra)',
+      rec: 'PC/VM Windows dedicada na empresa ou VPS Docker',
+      alt: 'Servidor interno existente da TI',
+      cost: 'R$ 0 (máquina interna) ou ~R$ 50/mês (VPS)',
+      why: 'Se o Transnet Web só abrir na rede interna/VPN, o robô roda como serviço silencioso em uma máquina/VM da empresa. Se abrir pela internet pública, pode rodar 24/7 em um servidor VPS com Docker.'
+    },
+  ];
+
+  return `
+    <div class="fade-in space-y-5">
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Arquitetura &amp; Stack Tecnológica</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Ferramentas e Plataformas que Iremos Usar</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Stack 100% moderna, auditável, sem licenças caras de RPA tradicional (como UiPath) e sem custo de API do fornecedor do Transnet.</p>
+        </div>
+
+        <div class="space-y-3">
+          ${layers.map(l => `
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-blue-800 uppercase tracking-wide">${l.step}</span>
+                <span class="px-2.5 py-0.5 rounded-full border tint-success text-xs font-bold">${l.cost}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Recomendado:</span>
+                  <div class="font-extrabold text-[var(--foreground)] mt-0.5">${l.rec}</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Alternativa:</span>
+                  <div class="font-semibold text-[var(--foreground)] mt-0.5">${l.alt}</div>
+                </div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${l.why}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-4 rounded-xl border tint-warning text-xs leading-relaxed">
+          <strong>Nota importante sobre Grupo de WhatsApp:</strong> Como a API oficial da Meta não permite bots lerem grupos, usar <strong>Evolution API</strong> (ou Z-API) resolve imediatamente o grupo atual — recomenda-se usar um <strong>chip corporativo dedicado</strong> dentro do grupo apenas para leitura. Quando a operação quiser padrão 100% oficial Meta, basta direcionar os gestores para enviar a foto no privado do <strong>HelenaCRM / Taas</strong> (que a empresa já utiliza).
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderNome() {
+  return `
+    <div class="fade-in space-y-5">
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5 shadow-sm">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Ponto Mais Sensível do Processo</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Como o Robô Encontra o Colaborador Sem Matrícula (Sem Errar o Prontuário)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">
+            Atestados médicos trazem apenas o nome escrito (às vezes abreviado ou com erro de grafia). Para garantir <strong>0% de risco de lançar no prontuário da pessoa errada</strong>, o robô usa <strong>3 camadas de validação</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold">CAMADA 1</span>
+            <h3 class="text-sm font-extrabold">Limpeza &amp; Normalização</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Remove acentos, maiúsculas/minúsculas, espaços duplos e prefixos (<em>"Sr."</em>, <em>"Paciente:"</em>). Exemplo: <code class="font-mono bg-slate-200/70 px-1 rounded">"João  C. da Silva"</code> vira <code class="font-mono bg-slate-200/70 px-1 rounded">"JOAO C DA SILVA"</code>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold">CAMADA 2</span>
+            <h3 class="text-sm font-extrabold">Fuzzy Match na Base Ativa</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Compara o nome com a lista de colaboradores ativos do Transnet (calculando similaridade de 0 a 100%).
+            </p>
+            <ul class="space-y-1 text-[var(--foreground)] pt-1">
+              <li>• <strong>1 único match ≥ 92%:</strong> identifica a matrícula automaticamente.</li>
+              <li>• <strong>2+ parecidos (homônimos) ou &lt; 92%:</strong> <strong>trava na tela</strong> para confirmação humana em 1 clique.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold">CAMADA 3</span>
+            <h3 class="text-sm font-extrabold">Conferência na Tela do Transnet</h3>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              No Transnet Web, o Playwright pesquisa o nome completo no prontuário, <strong>lê o resultado exibido na tela</strong> e só clica em Salvar se o nome/matrícula na tela bater 100% com o cadastro validado.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--foreground)]">Regras Automáticas de Conferência dos 6 Campos Extraídos</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[540px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] uppercase">
+                  <th class="py-2 pr-3">Campo</th>
+                  <th class="py-2 pr-3">Regra de Validação Automática</th>
+                  <th class="py-2">Se falhar / dúvida</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="py-2 pr-3 font-bold">1. Nome Completo</td><td class="py-2 pr-3">Match único ≥ 92% na base ativa do Transnet</td><td class="py-2 text-[var(--warning)] font-semibold">Trava p/ seleção manual</td></tr>
+                <tr><td class="py-2 pr-3 font-bold">2. CID</td><td class="py-2 pr-3">Formato padrão CID-10 (ex.: <code class="font-mono">M54.5</code>, <code class="font-mono">J06.9</code>) ou vazio se não informado</td><td class="py-2 text-[var(--warning)] font-semibold">Sinaliza p/ revisão rápida</td></tr>
+                <tr><td class="py-2 pr-3 font-bold">3. Data do Atestado</td><td class="py-2 pr-3">Data válida (não futura e dentro de janela coerente)</td><td class="py-2 text-[var(--warning)] font-semibold">Destaca em amarelo</td></tr>
+                <tr><td class="py-2 pr-3 font-bold">4. Data Início</td><td class="py-2 pr-3">Data válida + checagem de duplicidade (mesmo colaborador + mesma data)</td><td class="py-2 text-[var(--error)] font-semibold">Bloqueia duplicidade</td></tr>
+                <tr><td class="py-2 pr-3 font-bold">5. Data Fim</td><td class="py-2 pr-3">Calculada ou lida: <code class="font-mono">Início + (Dias - 1)</code></td><td class="py-2 text-[var(--warning)] font-semibold">Pede confirmação humana</td></tr>
+                <tr><td class="py-2 pr-3 font-bold">6. Dias Afastados</td><td class="py-2 pr-3">Confere se <code class="font-mono">(Fim - Início) + 1 == Dias</code> + alerta <strong>&gt; 15d (INSS)</strong> e <strong>D-7</strong></td><td class="py-2 text-[var(--error)] font-semibold">Alerta crítico piscante</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderPlano() {
+  const fases = [
+    {
+      f: 'FASE 1', prazo: 'Dias 1 a 3', title: 'Mapeamento da Tela Transnet + Amostras Reais',
+      items: [
+        'Gravar o caminho exato no Transnet Web (login → prontuário → busca por nome → inclusão do atestado) usando Playwright Codegen.',
+        'Coletar 10 fotos reais de atestados (diversos formatos/qualidades) para calibrar o prompt da IA Vision.',
+        'Exportar a lista atual de colaboradores ativos (Nome + Matrícula) do Transnet para a base de match.',
+      ]
+    },
+    {
+      f: 'FASE 2', prazo: 'Dias 4 a 7', title: 'Conexão Grupo WhatsApp + Leitura IA + Excel Automático',
+      items: [
+        'Conectar o número corporativo na Evolution API (ou Z-API) escutando exclusivamente o grupo de atestados.',
+        'Ativar o serviço Python que baixa a imagem, extrai os 6 campos via Gemini Vision e valida o cálculo de dias.',
+        'Gravar automaticamente no banco (Supabase) e gerar/atualizar a planilha Excel de controle em tempo real.',
+      ]
+    },
+    {
+      f: 'FASE 3', prazo: 'Dias 8 a 12', title: 'Match Inteligente por Nome + Painel de Trava Humana',
+      items: [
+        'Implementar busca aproximada por Nome (sem matrícula) com bloqueio automático de homônimos e duplicidades.',
+        'Subir tela limpa de conferência (Foto original lado a lado com os 6 campos extraídos + botão Aprovar em 1 clique).',
+        'Ativar os alertas automáticos de afastamento > 15 dias (mesmo ou outro CID) e retorno D-7.',
+      ]
+    },
+    {
+      f: 'FASE 4', prazo: 'Dias 13 a 17', title: 'Robô RPA Playwright no Prontuário do Transnet Web',
+      items: [
+        'Programar o robô com os seletores reais da tela de Prontuário (pesquisa por nome → validação → lançamento).',
+        'Implementar captura automática de Print + Protocolo após cada salvamento.',
+        'Ativar plano de contingência: retry automático (2m / 4m / 8m) se o Transnet Web cair ou oscilar.',
+      ]
+    },
+    {
+      f: 'FASE 5', prazo: 'Dias 18 a 21', title: 'Piloto Assistido em Paralelo & Entrada em Produção',
+      items: [
+        'Rodar 100% dos atestados reais por 1 semana com o robô em modo assistido (conferindo os prints gerados).',
+        'Ajustar exceções de layout ou atestados atípicos (ex.: afastamento por horas / comparecimento).',
+        'Virada oficial para produção contínua e eliminação da digitação manual.',
+      ]
+    },
+  ];
+
+  const prereqs = [
+    ['1. Canal WhatsApp', 'Vamos conectar ao grupo atual (via Evolution API / Z-API com chip dedicado) ou criar envio 1:1 oficial no HelenaCRM / Taas?'],
+    ['2. Acesso ao Transnet Web', 'O Transnet Web abre de qualquer internet ou precisa estar dentro da rede/VPN da Expresso Planalto?'],
+    ['3. Trava Humana', 'Preferem que o robô aguarde 1 clique de aprovação antes de gravar no Transnet (recomendado) ou lance automático quando a confiança for ≥ 95%?'],
+    ['4. Mapeamento da Tela', 'Você consegue gravar um vídeo curto / prints (ou rodarmos juntos o gravador Playwright) da tela de inclusão de atestado no Prontuário do Transnet?'],
+  ];
+
+  return `
+    <div class="fade-in space-y-5">
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4 shadow-sm">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Roteiro Prático de Construção</div>
+          <h2 class="text-base sm:text-lg font-extrabold">Plano de Implementação em 5 Fases (3 Semanas)</h2>
+        </div>
+
+        <div class="space-y-3">
+          ${fases.map(x => `
+            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">${x.f}</span>
+                  <h3 class="text-sm font-extrabold">${x.title}</h3>
+                </div>
+                <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">${x.prazo}</span>
+              </div>
+              <ul class="space-y-1 text-xs text-[var(--muted-foreground)] list-disc pl-5 leading-relaxed">
+                ${x.items.map(i => `<li>${i}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="rounded-2xl border tint-primary p-5 sm:p-6 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider">4 Definições Rápidas para Começarmos a Construir</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          ${prereqs.map(([t, d]) => `
+            <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1">
+              <div class="font-extrabold text-[var(--foreground)]">${t}</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${d}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function render() {
+  TABS.forEach(t => {
+    const el = document.getElementById('tab-' + t.id);
+    if (!el) return;
+    el.textContent = t.label;
+    el.className = S.tab === t.id
+      ? 'px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition shrink-0'
+      : 'px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition shrink-0';
+  });
+
+  const stage = document.getElementById('stage');
+  if (S.tab === 'fluxo') stage.innerHTML = renderFluxo();
+  else if (S.tab === 'stack') stage.innerHTML = renderStack();
+  else if (S.tab === 'nome') stage.innerHTML = renderNome();
+  else stage.innerHTML = renderPlano();
+}
+
+render();
+</script>
+</body>
+</html>
