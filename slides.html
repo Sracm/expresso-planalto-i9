@@ -83,7 +83,7 @@
         <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22/12 Gabi</button>
         <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">🤖 RPA</button>
         <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Disciplinar</button>
-        <button data-nav="leticia" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">23/12 Letícia</button>
+        <button data-nav="arq" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Arquitetura</button>
         <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Plano</button>
       </nav>
 
@@ -330,10 +330,10 @@ function s1() {
               <text x="200" y="146" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">i9</text>
               <text x="200" y="164" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">CRM EVOLUÍDO</text>
             </svg>
-            <button onclick="goTo(14)" class="absolute top-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/50 text-sky-100 text-xs font-bold hover:scale-105 transition">Transnet (ERP)</button>
-            <button onclick="goTo(11)" class="absolute top-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-teal-400/50 text-teal-100 text-xs font-bold hover:scale-105 transition">Advertências</button>
-            <button onclick="goTo(5)" class="absolute bottom-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/50 text-cyan-100 text-xs font-bold hover:scale-105 transition">Folha PDF×CSV</button>
-            <button onclick="goTo(9)" class="absolute bottom-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/60 text-amber-100 text-xs font-bold hover:scale-105 transition">Atestados · RPA</button>
+            <button onclick="goTo(5)" class="absolute top-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/50 text-sky-100 text-xs font-bold hover:scale-105 transition">Folha PDF×CSV</button>
+            <button onclick="goTo(9)" class="absolute top-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/60 text-amber-100 text-xs font-bold hover:scale-105 transition">Atestados · RPA</button>
+            <button onclick="goTo(11)" class="absolute bottom-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-teal-400/50 text-teal-100 text-xs font-bold hover:scale-105 transition">Advertências · BI</button>
+            <button onclick="goTo(2)" class="absolute bottom-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/60 text-cyan-100 text-xs font-bold hover:scale-105 transition">Tratativas · IA</button>
           </div>
           <p class="text-center text-xs text-slate-400 mt-1">Clique em qualquer módulo ou avance para iniciar</p>
         </div>
@@ -353,39 +353,61 @@ function s1() {
 function s2() {
   const cards = [
     {
-      num: '📅 21/12 · TARDE', area: 'Folha — Horas Extras e Adicionais (Simoni)', title: '1. Conciliador Automático PDF × CSV',
+      num: '📅 21/12 · TARDE', area: 'Folha — Horas Extras e Adicionais (Simoni)', title: 'M1 · Conciliador Automático PDF × CSV',
       hoje: 'Conferência manual evento por evento quando o total da folha diverge.',
       melhoria: 'Tela no i9 cruza PDF e CSV linha a linha e aponta exatamente onde está a diferença em < 5s.',
       ganho: 'Fechamento ágil e 100% das divergências detectadas',
       badge: '✓ 21/12 · P1', bcls: 'bg-emerald-50 text-emerald-700 border-emerald-200', border: 'border-t-emerald-600', go: 5, btn: 'Abrir 21/12 (Simoni) →'
     },
     {
-      num: '📅 22/12 · MANHÃ', area: 'Ponto, Hora Ociosa & i9 (Simoni / Gabi)', title: '2. Base Unificada no i9 (100% do Quadro)',
+      num: '📅 22/12 · MANHÃ', area: 'Ponto, Hora Ociosa & i9 (Simoni / Gabi)', title: 'M2 · Base Unificada no i9 (100% do Quadro)',
       hoje: 'O i9 só mostra motoristas; equipe interna (Adm/Manutenção) fica fora do sistema.',
       melhoria: 'Sincronizar 100% dos colaboradores ativos do Transnet dentro da mesma base do i9.',
       ganho: 'Visão 360° da empresa em um único ambiente',
       badge: '✓ 22/12 · P1', bcls: 'bg-blue-50 text-blue-700 border-blue-200', border: 'border-t-blue-600', go: 6, btn: 'Abrir 22/12 (Base i9) →'
     },
     {
-      num: '📅 22/12 · MANHÃ · 🤖 RPA', area: 'Atestados Médicos (Gabi)', title: '3. Atestados com IA, Alertas & RPA Transnet Web',
+      num: '📅 22/12 · MANHÃ · 🤖 RPA', area: 'Atestados Médicos (Gabi)', title: 'M3 · Atestados com IA, Alertas & RPA Transnet Web',
       hoje: 'Foto chega no WhatsApp e Gabi digita 3× (Transnet + i9 + Excel), sem aviso de retorno.',
       melhoria: 'IA lê a foto → tabela no i9 com alertas (>15d e D-7) → Gabi aprova na Trava → Robô RPA lança sozinho no Transnet Web.',
       ganho: 'Fim do Excel + zero digitação + zero custo de API do ERP',
       badge: '🤖 22/12 · RPA', bcls: 'bg-indigo-600 text-white border-indigo-600', border: 'border-t-indigo-600 ring-2 ring-indigo-500/25', go: 9, btn: 'Abrir 22/12 (RPA) →'
     },
     {
-      num: '📅 22/12 · MANHÃ', area: 'Advertências & Suspensões (Gabi)', title: '4. Novo Módulo Disciplinar no i9 + BI',
+      num: '📅 22/12 · MANHÃ', area: 'Advertências & Suspensões (Gabi)', title: 'M4 · Novo Módulo Disciplinar no i9 + BI',
       hoje: 'Módulo inativo no i9; pedidos chegam por WhatsApp e vão manual para o Transnet.',
       melhoria: 'Gestor lança no i9 com foto obrigatória → Gabi aprova → grava automático no Transnet + painel BI.',
       ganho: '100% documentado com foto e controle de reincidências',
       badge: '✓ 22/12 · P2', bcls: 'bg-amber-50 text-amber-800 border-amber-200', border: 'border-t-amber-500', go: 12, btn: 'Abrir 22/12 (Disciplinar) →'
     },
   ];
+  const tratCards = [
+    {
+      code: 'T1', title: 'Report Automático Hora a Hora & Top 20', badge: 'P1 · Zero Excel',
+      hoje: 'Montagem manual em Excel e envio manual hora a hora + Top 20 no grupo da Manutenção.',
+      como: 'i9 consolida e dispara sozinho o report hora a hora e o Top 20 diário no grupo da Manutenção.'
+    },
+    {
+      code: 'T2', title: 'Fluxo Único i9 + Manutenção + Botão Transnet', badge: '🤖 RPA · 3× → 1×',
+      hoje: 'Incidente circula no WhatsApp e é digitado 3 vezes (Excel → i9 → Transnet).',
+      como: 'Registro único no i9 com parecer da Manutenção no mesmo chamado + botão "Enviar ao Transnet".'
+    },
+    {
+      code: 'T3', title: 'Rotas & Pontos de Parada Ilimitados', badge: 'P2 · 2 Opções',
+      hoje: 'Google Maps limita a 10 paradas e não exibe pontos de ônibus (motorista pergunta ao passageiro).',
+      como: 'App do Motorista no i9 (PWA) OU ferramenta pronta p/ ônibus (Cittati ICS / OsmAnd GPX / GTFS).'
+    },
+    {
+      code: 'T4', title: 'Mapeamento de Processos + IA Consultiva', badge: 'Estrutural · IA',
+      hoje: 'Processos e fluxos da área ficam apenas na cabeça das pessoas, dificultando treinamentos.',
+      como: 'Biblioteca Viva de POPs no i9 + Assistente de IA onde a equipe tira dúvidas citando o POP oficial.'
+    },
+  ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('SUGESTÕES SEPARADAS POR DIA E GESTOR DE INTEGRAÇÃO', '21/12 (Simoni), 22/12 (Gabi), 22–23/12 (Letícia) e 24/12 (Tiago)', '5/11 Áreas Concluídas')}
+      ${slideHeader('COMO ESTÁ HOJE → COMO FICARÁ (POR DIA E GESTOR)', '21/12 (Simoni), 22/12 (Gabi), 22–23/12 (Letícia) e 24/12 (Tiago)', '5/11 Áreas · 8 Melhorias + 1 Análise')}
 
-      <!-- 4 Big Scannable Improvement Cards -->
+      <!-- 4 Big Scannable Improvement Cards (M1-M4) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
         ${cards.map(c => `
           <div class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 border-t-4 ${c.border} flex flex-col justify-between gap-3">
@@ -396,8 +418,8 @@ function s2() {
               </div>
               <h2 class="text-base font-extrabold text-slate-900">${c.title}</h2>
               <div class="space-y-1.5 text-xs leading-relaxed">
-                <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700"><strong class="text-red-700">Hoje:</strong> ${c.hoje}</div>
-                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 text-slate-800"><strong class="text-emerald-700">Melhoria:</strong> ${c.melhoria}</div>
+                <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700"><strong class="text-red-700">✕ Hoje:</strong> ${c.hoje}</div>
+                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 text-slate-800"><strong class="text-emerald-700">✓ Como ficará:</strong> ${c.melhoria}</div>
               </div>
             </div>
             <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
@@ -409,28 +431,34 @@ function s2() {
       </div>
 
       <!-- Agenda Letícia: Caixa/Conciliações & DRE/RGI -->
-      <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 mb-4 space-y-2 text-xs">
+      <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 mb-5 space-y-2 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-extrabold text-amber-950">📅 22/12 TARDE &amp; 23/12 MANHÃ · Caixa, Conciliações, DRE e RGI Financeiro (Letícia)</span>
+          <span class="font-extrabold text-amber-950">📅 22/12 TARDE &amp; 23/12 MANHÃ · Caixa, Conciliações, DRE e RGI Financeiro (Letícia) · F1</span>
           <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold">⚠ 1 DIA P/ APROFUNDAR</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-700"><strong class="text-emerald-700">Status Atual:</strong> Processos de Caixa, DRE e RGI estão <strong>operacionais e ativos</strong>.</div>
-          <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-800"><strong class="text-amber-800">Ponto de Atenção:</strong> Fechamento da <strong>conciliação diária</strong> ainda digita manualmente <strong>nome do motorista, dia e valor do dia</strong> → reservar <strong>1 dia dedicado</strong> para acompanhar a rotina manual e propor melhoria/automação.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-700"><strong class="text-red-700">✕ Hoje (Ponto de Atenção F1):</strong> Caixa, DRE e RGI estão <strong>operacionais e ativos</strong>, porém no fechamento da <strong>conciliação diária</strong> ainda se digita manualmente <strong>nome do motorista, dia e valor do dia</strong>.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-emerald-200 text-slate-800"><strong class="text-emerald-700">→ Próximo passo proposto:</strong> Reservar <strong>1 dia dedicado</strong> acompanhando a rotina manual com a Letícia para mapear a origem dos dados e propor automação eliminando essa digitação.</div>
         </div>
       </div>
 
-      <!-- Agenda Tiago: 24/12 Tratativas Operacionais -->
-      <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-300 mb-4 space-y-2.5 text-xs">
+      <!-- Agenda Tiago: 24/12 Tratativas Operacionais (T1-T4 com Hoje -> Como Ficará) -->
+      <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-300 mb-5 space-y-3 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-extrabold text-blue-950">📅 24/12 MANHÃ · Tratativas Operacionais (Tiago) — 4 Sugestões Mapeadas</span>
-          <a href="previa-tratativas.html" target="_blank" class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700">Ver Protótipos Tratativas ↗</a>
+          <span class="font-extrabold text-blue-950">📅 24/12 MANHÃ · Tratativas Operacionais (Tiago) — 4 Sugestões (T1 a T4)</span>
+          <a href="previa-tratativas.html" target="_blank" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 transition">Abrir Protótipos Interativos de Tratativas ↗</a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
-          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-blue-800">T1 · Reports Auto:</strong> Fim do Excel — disparo automático Hora a Hora e Top 20 no grupo Manutenção.</div>
-          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-indigo-800">T2 · i9 → Transnet:</strong> Elimina triplo lançamento (Excel→i9→ERP) com retorno Manutenção + botão Enviar ao Transnet.</div>
-          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-emerald-800">T3 · Rotas/Paradas:</strong> Fim do limite de 10 paradas do Maps (App Motorista i9 ou Cittati ICS / OsmAnd GPX).</div>
-          <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-700"><strong class="text-slate-900">T4 · Processos + IA:</strong> Mapear fluxos fora da cabeça das pessoas + IA consultiva sobre POPs no i9.</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${tratCards.map(t => `
+            <div class="p-3.5 rounded-xl bg-white border border-blue-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900">${t.code} · ${t.title}</span>
+                <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[10px] font-bold shrink-0">${t.badge}</span>
+              </div>
+              <div class="p-2 rounded-lg bg-red-50/70 border border-red-100 text-slate-700"><strong class="text-red-700">✕ Hoje:</strong> ${t.hoje}</div>
+              <div class="p-2 rounded-lg bg-emerald-50/70 border border-emerald-100 text-slate-800"><strong class="text-emerald-700">✓ Como ficará:</strong> ${t.como}</div>
+            </div>
+          `).join('')}
         </div>
       </div>
 
@@ -438,11 +466,11 @@ function s2() {
       <div class="p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm leading-relaxed text-slate-200">
           <span class="px-2 py-0.5 rounded bg-cyan-400/20 text-cyan-300 font-extrabold mr-1.5">🤖 SUGESTÃO PRINCIPAL</span>
-          Para automatizar o lançamento de atestados no Transnet <strong>sem esperar nem pagar por API do ERP</strong>, sugerimos implantar um <strong class="text-white">Robô RPA no Transnet Web</strong> acionado somente após a Trava da Gabi.
+          Para automatizar o lançamento de <strong>Atestados (M3)</strong> e <strong>Tratativas (T2)</strong> no Transnet <strong>sem esperar nem pagar por API do ERP</strong>, sugerimos implantar um <strong class="text-white">Robô RPA no Transnet Web</strong> com aprovação humana antes do envio.
         </div>
         <button onclick="goTo(9)" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold whitespace-nowrap transition shrink-0">Ver Fluxo do RPA →</button>
       </div>
-      ${slideFooter('Resumo Executivo — 4 Melhorias & Sugestão RPA')}
+      ${slideFooter('Resumo Executivo — 8 Melhorias (M1–M4 e T1–T4) + 1 Ponto em Análise (F1)')}
     </section>
   `;
 }
@@ -452,7 +480,7 @@ function s3() {
   const days = [
     { d: '21/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Folha — hora extra e adicionais (Simoni)', foot: '✓ Conciliador mapeado' },
     { d: '22/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Ponto/i9 (Simoni/Gabi) ✓ · Tarde: Caixa e conciliações (Letícia) ✓', foot: '⚠ Conciliação diária: 1 dia p/ análise' },
-    { d: '23/12', cat: 'OP', badge: 'PARCIAL', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué)', foot: 'DRE/RGI operacional e ativo' },
+    { d: '23/12', cat: 'OP', badge: 'PARCIAL', bcls: 'bg-amber-500 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué · a consolidar)', foot: 'DRE/RGI operacional e ativo' },
     { d: '24/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Tratativas (Tiago / Josué) ✓ · Tarde: Véspera', foot: '✓ 4 sugestões (T1–T4 + IA POPs)' },
     { d: '25/12', cat: 'FER', txt: 'NATAL · Feriado' },
     { d: '28/12', cat: 'OP', badge: 'HOJE', bcls: 'bg-blue-600 text-white', txt: 'Integral: CCO — Cittati e operação (Daniel)' },
@@ -1110,31 +1138,31 @@ function s14() {
 
         <div class="space-y-2.5">
           <div class="py-2 px-3 rounded-xl bg-blue-600 text-white font-extrabold text-center">2. PLATAFORMA i9</div>
-          <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong class="text-blue-800">Conciliador de Folha</strong><p class="text-slate-600 mt-1">Diferenças linha a linha em segundos.</p></div>
-          <div class="p-3.5 rounded-xl bg-[#0b2244] text-white"><strong>Base Unificada (100%)</strong><p class="text-slate-300 mt-1">Motoristas + Equipe Interna (LGPD).</p></div>
-          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">Atestados + Sugestão RPA</strong><p class="text-slate-600 mt-1">IA + Trava Gabi → Robô no Transnet Web.</p></div>
-          <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40"><strong class="text-indigo-800">Advertências &amp; BI</strong><p class="text-slate-600 mt-1">Foto obrigatória + painel de reincidências.</p></div>
-          <div class="p-3.5 rounded-xl border border-dashed border-amber-400 bg-amber-50/60"><strong class="text-amber-900">Conciliação Diária (Em Análise · 1 Dia)</strong><p class="text-slate-700 mt-1">Imersão prática de 1 dia com a Letícia para propor melhoria ou automação.</p></div>
+          <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong class="text-blue-800">M1 · Conciliador de Folha</strong><p class="text-slate-600 mt-1">Diferenças PDF × CSV em segundos.</p></div>
+          <div class="p-3.5 rounded-xl bg-[#0b2244] text-white"><strong>M2 · Base Unificada (100%)</strong><p class="text-slate-300 mt-1">Motoristas + Equipe Interna (LGPD).</p></div>
+          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">M3 &amp; M4 · Atestados RPA + Disciplinar</strong><p class="text-slate-600 mt-1">IA + Trava Gabi → RPA Transnet Web + BI.</p></div>
+          <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40"><strong class="text-indigo-800">T1–T4 · Tratativas, Rotas &amp; IA POPs</strong><p class="text-slate-600 mt-1">Reports auto, chamado único c/ Manutenção, guia de paradas e IA consultiva de processos.</p></div>
+          <div class="p-3.5 rounded-xl border border-dashed border-amber-400 bg-amber-50/60"><strong class="text-amber-900">F1 · Conciliação Diária (Em Análise · 1 Dia)</strong><p class="text-slate-700 mt-1">Imersão prática com a Letícia para propor automação.</p></div>
         </div>
 
         <div class="flex flex-col space-y-2.5">
           <div class="py-2 px-3 rounded-xl bg-[#0b2244] text-white font-extrabold text-center">3. TRANSNET (ERP)</div>
           <div class="flex-1 p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col justify-between gap-3 text-center">
-            <div><div class="text-lg font-black tracking-wide">TRANSNET</div><div class="text-cyan-300 font-bold">ERP CENTRAL · FOLHA, PONTO &amp; FIN.</div></div>
+            <div><div class="text-lg font-black tracking-wide">TRANSNET</div><div class="text-cyan-300 font-bold">ERP CENTRAL · FOLHA, PONTO, OP. &amp; FIN.</div></div>
             <div class="space-y-2">
-              <div class="p-2.5 rounded-xl bg-white/10">← Envia PDF + CSV e Cadastro</div>
-              <div class="p-2.5 rounded-xl bg-white/10">→ Recebe Atestados (RPA) e Advertências</div>
-              <div class="p-2.5 rounded-xl bg-amber-400/15 border border-amber-300/40 text-amber-200">⇄ Caixa, DRE/RGI &amp; Conciliação Diária (1 dia p/ diagnóstico)</div>
+              <div class="p-2.5 rounded-xl bg-white/10">← Envia PDF + CSV e Cadastro Ativo</div>
+              <div class="p-2.5 rounded-xl bg-white/10">→ Recebe Atestados (RPA), Advertências e Tratativas (Botão Enviar)</div>
+              <div class="p-2.5 rounded-xl bg-amber-400/15 border border-amber-300/40 text-amber-200">⇄ Caixa, DRE/RGI &amp; Conciliação Diária (F1 · 1 dia p/ diagnóstico)</div>
             </div>
-            <div class="text-slate-300">Folha, Ponto e Financeiro continuam no Transnet; o i9 automatiza a rotina.</div>
+            <div class="text-slate-300">Folha, Ponto, Operação e Financeiro continuam no Transnet; o i9 automatiza a rotina e elimina planilhas.</div>
           </div>
         </div>
 
         <div class="space-y-2.5">
           <div class="py-2 px-3 rounded-xl bg-emerald-600 text-white font-extrabold text-center">4. VALOR DIRETORIA</div>
-          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">Fechamento Ágil</strong><p class="text-slate-600 mt-1">Divergências apontadas na hora.</p></div>
-          <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40"><strong class="text-amber-800">Gestão Preventiva</strong><p class="text-slate-600 mt-1">Alertas &gt;15d (INSS) e D-7 de retorno.</p></div>
-          <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong class="text-blue-800">Governança &amp; Compliance</strong><p class="text-slate-600 mt-1">Trilha auditável (foto + print + protocolo).</p></div>
+          <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40"><strong class="text-emerald-800">Fechamento Ágil &amp; Zero Excel</strong><p class="text-slate-600 mt-1">Divergências da folha na hora + fim das planilhas de Atestados e Reports de Tratativas.</p></div>
+          <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40"><strong class="text-amber-800">Gestão Preventiva &amp; Qualidade</strong><p class="text-slate-600 mt-1">Alertas &gt;15d (INSS), D-7 de retorno e motoristas guiados em 100% das paradas.</p></div>
+          <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong class="text-blue-800">Governança &amp; Conhecimento Vivo</strong><p class="text-slate-600 mt-1">Trilha auditável (foto + print + protocolo) e POPs acessíveis via IA fora da cabeça das pessoas.</p></div>
           <div class="p-3.5 rounded-xl border border-amber-300 bg-amber-50/70"><strong class="text-amber-950">Conciliação Diária sem Redigitação</strong><p class="text-slate-700 mt-1">Mapeamento dedicado (1 dia) para eliminar digitação de motorista, dia e valor.</p></div>
         </div>
       </div>
@@ -1146,32 +1174,35 @@ function s14() {
 /* ==================== SLIDE 15: PRIORIZAÇÃO ==================== */
 function s15() {
   const items = [
-    ['A1', 'Conciliador de Folha (PDF × CSV)', 'Simoni', 'Quick Win com ganho já no próximo fechamento.', 'P1 · QUICK WIN', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
-    ['A2', 'Base Unificada no i9', 'Gabi / TI', 'Incluir Equipe Interna junto aos Motoristas.', 'P1 · FUNDAÇÃO', 'bg-blue-50 text-blue-700 border-blue-200'],
-    ['A3', 'Atestados + Alertas + RPA Transnet', 'Gabi', 'IA + Trava + Robô RPA no Transnet Web (sem custo de API).', 'P2 · ALTO VALOR', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
-    ['A4', 'Módulo Disciplinar + BI Gestores', 'Gabi / Op.', 'Foto obrigatória + aprovação + painel de reincidências.', 'P2 · GOVERNANÇA', 'bg-amber-50 text-amber-800 border-amber-200'],
-    ['A5', 'Fechamento Conciliação Diária (Caixa)', 'Letícia', 'Reservar 1 dia prático p/ analisar digitação manual (motorista, dia e valor) e propor automação.', 'EM ANÁLISE · 1 DIA', 'bg-amber-100 text-amber-900 border-amber-300'],
-    ['A6', 'Tratativas: Reports Auto + i9→Transnet + Rotas + IA Processos', 'Tiago', 'Fim do Excel (Hora a Hora/Top 20), botão Enviar ao Transnet, guia de paradas ilimitadas e Base Viva + IA de POPs.', 'P1/P2 · OPERAÇÃO', 'bg-blue-50 text-blue-800 border-blue-300'],
+    ['M1', 'Conciliador de Folha (PDF × CSV)', '21/12 · Simoni', 'Cruza PDF e CSV em < 5s e aponta exatamente os eventos divergentes.', 'P1 · QUICK WIN', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
+    ['M2', 'Base Unificada no i9 (100% do Quadro)', '22/12 · Gabi / TI', 'Incluir Equipe Interna (Adm/Manutenção) junto aos Motoristas no i9.', 'P1 · FUNDAÇÃO', 'bg-blue-50 text-blue-700 border-blue-200'],
+    ['M3', 'Atestados + Alertas + RPA Transnet Web', '22/12 · Gabi', 'IA + Trava da Gabi + Robô RPA no Transnet Web (zero Excel, zero custo API).', 'P2 · ALTO VALOR', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
+    ['M4', 'Módulo Disciplinar + Painel BI Gestores', '22/12 · Gabi / Op.', 'Foto obrigatória do termo assinado + aprovação DP + controle de reincidências.', 'P2 · GOVERNANÇA', 'bg-amber-50 text-amber-800 border-amber-200'],
+    ['F1', 'Fechamento da Conciliação Diária (Caixa)', '22–23/12 · Letícia', 'Reservar 1 dia prático p/ analisar digitação manual (motorista, dia e valor). DRE/RGI estável.', 'EM ANÁLISE · 1 DIA', 'bg-amber-100 text-amber-900 border-amber-300'],
+    ['T1', 'Report Automático Hora a Hora & Top 20', '24/12 · Tiago', 'Fim do Excel — disparo automático dos reports no grupo da Manutenção via i9.', 'P1 · QUICK WIN', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
+    ['T2', 'Fluxo Único i9 + Manutenção + Botão Transnet', '24/12 · Tiago', 'De 3 digitações (Excel→i9→ERP) para 1 registro único com botão "Enviar ao Transnet".', 'P1 · RPA OP.', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
+    ['T3', 'Guia de Rotas & Paradas Ilimitadas', '24/12 · Tiago', 'Fim do limite de 10 paradas do Maps: App Motorista i9 (PWA) ou Cittati ICS / OsmAnd GPX.', 'P2 · OPERAÇÃO', 'bg-blue-50 text-blue-800 border-blue-200'],
+    ['T4', 'Biblioteca Viva de Processos (POPs) + IA', '24/12 · Tiago', 'Mapear fluxos fora da cabeça das pessoas + Assistente de IA no i9 replicável a toda empresa.', 'ESTRUTURAL · IA', 'bg-slate-100 text-slate-800 border-slate-300'],
   ];
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
-      ${slideHeader('PLANO DE AÇÃO · ONDA 1', 'Priorização Executiva das Iniciativas Mapeadas', 'Sequenciamento Recomendado')}
+      ${slideHeader('PLANO DE AÇÃO CONSOLIDADO · PARCIAL 28/12', 'Priorização Executiva das 8 Melhorias + 1 Ponto em Análise', 'Mesmos Códigos do Caderno')}
       <div class="space-y-4">
         <div class="overflow-x-auto rounded-2xl border border-slate-200">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
-              <tr><th class="py-3 px-4">#</th><th class="py-3 px-4">Iniciativa</th><th class="py-3 px-4">Focal</th><th class="py-3 px-4">Entregável</th><th class="py-3 px-4 text-right">Prioridade</th></tr>
+              <tr><th class="py-2.5 px-3.5">Cód.</th><th class="py-2.5 px-3.5">Iniciativa</th><th class="py-2.5 px-3.5">Data · Focal</th><th class="py-2.5 px-3.5">O que entrega (Como ficará)</th><th class="py-2.5 px-3.5 text-right">Prioridade</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${items.map(([id,n,f,d,p,c]) => `<tr><td class="py-3.5 px-4 font-black text-blue-700">${id}</td><td class="py-3.5 px-4 font-bold text-slate-900">${n}</td><td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${f}</td><td class="py-3.5 px-4 text-slate-600">${d}</td><td class="py-3.5 px-4 text-right whitespace-nowrap"><span class="px-2.5 py-1 rounded-full border font-bold ${c}">${p}</span></td></tr>`).join('')}
+              ${items.map(([id,n,f,d,p,c]) => `<tr><td class="py-2.5 px-3.5 font-mono font-black text-blue-700">${id}</td><td class="py-2.5 px-3.5 font-bold text-slate-900">${n}</td><td class="py-2.5 px-3.5 text-slate-600 whitespace-nowrap">${f}</td><td class="py-2.5 px-3.5 text-slate-600">${d}</td><td class="py-2.5 px-3.5 text-right whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full border font-bold ${c}">${p}</span></td></tr>`).join('')}
             </tbody>
           </table>
         </div>
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-          <strong>Critério:</strong> Começar por <strong>A1 (Folha)</strong> entrega retorno imediato, <strong>A2 (Base i9)</strong> libera 100% da empresa e <strong>A3 (Atestados + RPA)</strong> elimina a tripla digitação sem depender de API do fornecedor. Em paralelo, reservar <strong>1 dia com a Letícia</strong> para analisar a digitação manual no fechamento da <strong>conciliação diária</strong> (motorista, dia e valor).
+          <strong>Sequenciamento Recomendado:</strong> Atacar primeiro os <em>Quick Wins</em> (<strong>M1 Folha</strong> e <strong>T1 Reports Auto</strong>) e a fundação (<strong>M2 Base i9</strong>); na sequência, ativar o motor de <strong>RPA no Transnet Web</strong> para eliminar as triplas digitações em <strong>M3 (Atestados)</strong> e <strong>T2 (Tratativas)</strong> sem depender de API do ERP. Em paralelo, validar o <strong>ICS Motorista</strong> no CCO (28/12) para <strong>T3</strong>, estruturar a <strong>IA de Processos (T4)</strong> e reservar <strong>1 dia com a Letícia (F1)</strong> para a conciliação diária.
         </div>
       </div>
-      ${slideFooter('Plano de Ação — Priorização')}
+      ${slideFooter('Plano de Ação — 8 Melhorias (M1–M4, T1–T4) + 1 Análise (F1)')}
     </section>
   `;
 }
@@ -1195,12 +1226,12 @@ function s16() {
         <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2">
           <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">01</span>
           <h2 class="text-base font-extrabold text-white">Aprovação da Diretoria</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">Validar as prioridades da Onda 1 — incluindo a sugestão de <strong>RPA no Transnet Web</strong> para Atestados — antes da execução técnica.</p>
+          <p class="text-xs text-slate-300 leading-relaxed">Validar as <strong>8 melhorias mapeadas (M1–M4 e T1–T4)</strong> — com destaque ao <strong>RPA no Transnet Web</strong> (Atestados e Tratativas) e à <strong>IA de Processos (POPs)</strong>.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2">
           <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">02</span>
           <h2 class="text-base font-extrabold text-white">Imersão nas Demais Áreas</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">Reservar 1 dia prático na <strong>conciliação diária (Letícia)</strong> e avançar no diagnóstico em Escala (Josué), Tratativas, CCO/Cittati, Telemetria, SESMT, PCM, Almoxarifado e Compras.</p>
+          <p class="text-xs text-slate-300 leading-relaxed">Reservar 1 dia prático na <strong>conciliação diária (Letícia · F1)</strong>, consolidar <strong>Escala (Josué)</strong> e avançar em <strong>CCO/Cittati (hoje 28/12)</strong>, Telemetria, SESMT, PCM, Almoxarifado e Compras.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white/5 border border-white/15 space-y-2">
           <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">03</span>
@@ -1240,7 +1271,7 @@ function render() {
     : (S.slide === 6 || S.slide === 7 || S.slide === 8 || S.slide === 10) ? 'atestados'
     : S.slide === 9 ? 'rpa'
     : (S.slide >= 11 && S.slide <= 13) ? 'disc'
-    : S.slide === 14 ? 'leticia'
+    : S.slide === 14 ? 'arq'
     : 'plano';
 
   document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -1250,10 +1281,6 @@ function render() {
       btn.className = isAct
         ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition'
         : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition';
-    } else if (key === 'leticia') {
-      btn.className = isAct
-        ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-amber-500 bg-amber-500 text-white shadow-sm transition'
-        : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
     } else {
       btn.className = isAct
         ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
