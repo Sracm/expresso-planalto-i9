@@ -77,11 +77,12 @@
       <!-- Direct Presentation Shortcuts organized by Day & Integration Manager -->
       <nav class="flex flex-wrap items-center justify-center gap-1 py-0.5">
         <a href="index.html" class="px-2 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Caderno</a>
+        <a href="plano-rpa-atestados.html" class="px-2 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold transition">🤖 Projeto RPA</a>
         <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Capa</button>
         <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Por Dia</button>
         <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">21/12 Simoni</button>
         <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22/12 Gabi</button>
-        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">🤖 RPA</button>
+        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">Slide RPA</button>
         <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Disciplinar</button>
         <button data-nav="arq" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Arquitetura</button>
         <button data-nav="plano" onclick="goTo(15)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Plano</button>
@@ -847,9 +848,10 @@ function s9() {
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
           <strong class="text-cyan-300">Por que RPA?</strong> Em vez de aguardar ou pagar por uma API do fornecedor do ERP, um <strong class="text-white">Robô RPA</strong> acessa a própria tela Web do Transnet após a aprovação da Gabi — com implantação rápida, controle humano e comprovante visual de cada lançamento.
         </p>
-        <div class="flex gap-1.5 shrink-0">
+        <div class="flex flex-wrap gap-1.5 shrink-0">
           <button onclick="S.rpaMode='NORMAL'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isNormal ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Fluxo Normal</button>
           <button onclick="S.rpaMode='CONTINGENCIA'; render()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isNormal ? 'bg-amber-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">Se o Transnet cair?</button>
+          <a href="plano-rpa-atestados.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition">Abrir Projeto &amp; Exemplos RPA ↗</a>
         </div>
       </div>
 
