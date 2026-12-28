@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plano de Implementação — RPA de Atestados (WhatsApp → IA → Transnet) | Expresso Planalto</title>
-  <meta name="description" content="Projeto Técnico e Plano Visual de Implementação: RPA de Atestados Médicos (Grupo WhatsApp -> IA Vision 6 Campos -> Busca por Nome -> Prontuário Transnet Web)." />
-  <meta property="og:title" content="Expresso Planalto — Plano de Implementação RPA Atestados (WhatsApp → Transnet)" />
+  <title>Plano de Implementação — RPA de Atestados (WhatsApp → i9 → Transnet) | Expresso Planalto</title>
+  <meta name="description" content="Projeto Técnico e Plano Visual de Implementação: RPA de Atestados Médicos (Grupo WhatsApp -> IA Vision 6 Campos -> Aprovação no i9 -> Prontuário Transnet Web · Zero Excel)." />
+  <meta property="og:title" content="Expresso Planalto — Plano de Implementação RPA Atestados (WhatsApp → i9 → Transnet)" />
   <meta property="og:description" content="Fluxo interativo passo a passo, ferramentas e plataformas, regra de busca por nome sem matrícula e cronograma em 5 fases." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,10 +81,10 @@
             Expresso Planalto · Projeto Técnico &amp; Plano de Implementação
           </div>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
-            RPA de Atestados Médicos: Grupo WhatsApp → IA → Excel/Banco → Prontuário Transnet
+            RPA de Atestados Médicos: Grupo WhatsApp → IA → Aprovação no i9 → Prontuário Transnet
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Arquitetura visual completa de ponta a ponta — lendo fotos de atestados no grupo do WhatsApp, extraindo os <strong>6 campos obrigatórios</strong>, fazendo <strong>busca inteligente pelo Nome (sem matrícula)</strong> e lançando automaticamente no prontuário do colaborador no <strong>Transnet Web</strong>.
+            Arquitetura visual completa de ponta a ponta — lendo fotos de atestados no grupo do WhatsApp, extraindo os <strong>6 campos obrigatórios</strong>, subindo direto para a <strong>Plataforma i9 (fim definitivo do Excel)</strong> e, <strong>somente após a aprovação do analista no i9</strong>, o robô RPA pesquisa pelo <strong>Nome (sem matrícula)</strong> e inclui no prontuário do colaborador no <strong>Transnet Web</strong>.
           </p>
         </div>
         <span class="px-3 py-1 rounded-full border tint-warning text-xs font-bold shrink-0">
@@ -161,16 +161,16 @@ function renderFluxo() {
       desc: 'Normaliza o nome extraído e localiza o colaborador exato (e sua matrícula). Se houver homônimo ou baixa confiança, trava.'
     },
     {
-      n: 4, title: 'Planilha / Banco + Trava', tool: 'Supabase + Excel Auto',
-      desc: 'Grava na base oficial (e alimenta o Excel de transição automaticamente) + dispara alertas >15d (INSS) e D-7.'
+      n: 4, title: 'Sobe no i9 + Aprovação (Zero Excel)', tool: 'Plataforma i9 (Trava)',
+      desc: 'Dados e foto sobem direto para o i9 (fim da planilha Excel) com alertas >15d e D-7. Nada vai ao Transnet antes da aprovação do analista.'
     },
     {
       n: 5, title: 'Robô RPA no Transnet Web', tool: 'Python + Playwright',
-      desc: 'Abre o Transnet Web, pesquisa pelo Nome completo no Prontuário, confirma o colaborador e preenche o atestado.'
+      desc: 'Somente após o analista aprovar no i9, o robô abre o Transnet Web, pesquisa pelo Nome no Prontuário e inclui o atestado.'
     },
     {
-      n: 6, title: 'Comprovante & Auditoria', tool: 'Print + Protocolo + Log',
-      desc: 'Salva o print da tela de confirmação + número de protocolo e marca o atestado como LANÇADO (zero duplicidade).'
+      n: 6, title: 'Comprovante & Auditoria no i9', tool: 'Print + Protocolo + Log',
+      desc: 'Salva o print da tela de confirmação + número de protocolo no i9 e marca o atestado como LANÇADO (zero duplicidade).'
     },
   ];
 
@@ -208,9 +208,9 @@ function renderFluxo() {
           <div class="text-xs font-extrabold uppercase tracking-wider">✓ Como Ficará (Com o Projeto RPA)</div>
           <ol class="space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed list-decimal pl-4">
             <li>Conector monitora o grupo do WhatsApp e captura toda foto automaticamente.</li>
-            <li>IA de Visão extrai os <strong>6 campos</strong>, valida a conta dos dias e grava na base/Excel sem digitação manual.</li>
-            <li>Motor de busca cruza o <strong>nome completo</strong> (bloqueando homônimos/erros na Trava Humana).</li>
-            <li><strong>Robô RPA (Playwright)</strong> entra no Transnet Web, pesquisa o nome no prontuário, lança o atestado e salva <strong>print + protocolo</strong>.</li>
+            <li>IA de Visão extrai os <strong>6 campos</strong>, valida a conta dos dias e sobe direto para a <strong>Plataforma i9</strong> (<strong>fim da planilha Excel</strong>).</li>
+            <li>Motor de busca cruza o <strong>nome completo</strong> e o analista confere e <strong>aprova dentro do i9</strong> (Trava obrigatória).</li>
+            <li><strong>Somente após a aprovação no i9</strong>, o <strong>Robô RPA (Playwright)</strong> entra no Transnet Web, pesquisa o nome no prontuário, lança o atestado e salva <strong>print + protocolo no i9</strong>.</li>
           </ol>
         </div>
       </section>
@@ -301,33 +301,33 @@ function renderFluxo() {
           ` : S.simStep === 4 ? `
             <div class="space-y-2 text-xs">
               <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2">
-                <div><strong>Registro salvo no Banco (Supabase) + Linha adicionada no Excel de controle</strong></div>
-                <span class="px-2.5 py-0.5 rounded-full border ${isNormal ? 'tint-success' : 'tint-warning'} font-bold">${isNormal ? 'Pronto p/ RPA' : 'Aguardando seleção manual'}</span>
+                <div><strong>Subiu direto na Plataforma i9 (Zero Excel) — Aguardando Aprovação do Analista</strong></div>
+                <span class="px-2.5 py-0.5 rounded-full border ${isNormal ? 'tint-success' : 'tint-warning'} font-bold">${isNormal ? '✓ Aprovado no i9 → Liberado p/ RPA' : '🔒 Travado no i9 (selecionar matrícula)'}</span>
               </div>
-              <div class="text-[var(--muted-foreground)]">Alertas automáticos verificados neste momento: soma de atestados &gt; 15 dias (mesmo ou outro CID) e lembrete D-7 de retorno.</div>
+              <div class="text-[var(--muted-foreground)]">Regra obrigatória: o Robô RPA <strong>só é acionado depois que o analista aprova o registro no i9</strong>. Alertas automáticos de &gt;15 dias (INSS) e D-7 aparecem direto na tela do i9, eliminando a planilha Excel.</div>
             </div>
           ` : S.simStep === 5 ? `
             <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] font-mono text-xs space-y-1.5">
-              <div class="text-blue-700 font-bold">[Playwright RPA · Transnet Web]</div>
+              <div class="text-blue-700 font-bold">[Playwright RPA · Acionado Após Aprovação no i9 → Transnet Web]</div>
               ${isNormal ? `
-                <div>1. Login seguro na sessão Transnet Web ................ OK (2.1s)</div>
-                <div>2. Abrir menu: Prontuário de Colaboradores ............ OK (1.4s)</div>
-                <div>3. Pesquisar nome: "${extracted.nome}" ........ 1 resultado (Mat. 4108)</div>
-                <div>4. Abrir aba Atestados → Preencher CID ${extracted.cid}, Emissão ${extracted.dataAtestado}, ${extracted.inicio} a ${extracted.fim} (03d)</div>
+                <div>1. Gatilho recebido: Atestado APROVADO pelo analista no i9 ... OK</div>
+                <div>2. Login seguro na sessão Transnet Web ....................... OK (2.1s)</div>
+                <div>3. Abrir menu Prontuário → Pesquisar: "${extracted.nome}" (Mat. 4108)</div>
+                <div>4. Preencher CID ${extracted.cid}, Emissão ${extracted.dataAtestado}, ${extracted.inicio} a ${extracted.fim} (03d)</div>
                 <div class="text-[var(--success)] font-bold">5. Clicar em SALVAR → Confirmado no Prontuário! (Total: 14.3s)</div>
               ` : `
-                <div class="text-[var(--warning)] font-bold">⏸ Execução bloqueada na Etapa 3: aguardando analista escolher entre Mat. 3102 e Mat. 4891. Nenhum prontuário foi alterado indevidamente.</div>
+                <div class="text-[var(--warning)] font-bold">⏸ Execução bloqueada: o analista ainda não aprovou/selecionou entre Mat. 3102 e Mat. 4891 no i9. Nenhum prontuário foi tocado.</div>
               `}
             </div>
           ` : `
             <div class="p-4 rounded-xl border ${isNormal ? 'tint-success' : 'tint-warning'} text-xs space-y-1.5">
               ${isNormal ? `
-                <div class="font-extrabold">✓ Atestado Lançado e Auditado com Sucesso!</div>
-                <div class="text-[var(--foreground)]">Protocolo Transnet: <strong class="font-mono">#TR-2026-8841</strong> · Print da tela salvo no Storage · Status atualizado no painel e na planilha Excel.</div>
+                <div class="font-extrabold">✓ Atestado Lançado no Transnet e Auditado no i9!</div>
+                <div class="text-[var(--foreground)]">Protocolo Transnet: <strong class="font-mono">#TR-2026-8841</strong> · Print da tela salvo no Storage · Status atualizado para <strong>LANÇADO</strong> na Plataforma i9 (zero planilha Excel).</div>
                 <div class="text-[var(--muted-foreground)]">Se o Transnet Web oscilar durante o lançamento, o robô tira print do erro e tenta novamente sozinho em 2, 4 e 8 minutos (sem duplicar).</div>
               ` : `
-                <div class="font-extrabold">⚠ Aguardando resolução da Trava Humana</div>
-                <div class="text-[var(--foreground)]">Assim que o analista clicar no colaborador correto, o item entra automaticamente na fila do RPA e gera print + protocolo normalmente.</div>
+                <div class="font-extrabold">⚠ Aguardando aprovação no i9</div>
+                <div class="text-[var(--foreground)]">Assim que o analista escolher o colaborador correto e clicar em Aprovar no i9, o item entra automaticamente na fila do RPA e gera print + protocolo normalmente.</div>
               `}
             </div>
           `}
@@ -361,11 +361,11 @@ function renderStack() {
       why: 'Recebe o webhook da foto, chama a IA, valida a conta de dias, executa o algoritmo de busca por Nome (fuzzy match) e alimenta a fila do robô. Já temos uma base inicial estruturada pronta para evoluir.'
     },
     {
-      step: '4. Banco, LGPD, Trava & Excel',
-      rec: 'Supabase (PostgreSQL + Storage) + Export Excel',
-      alt: 'Planilha Excel/SharePoint (Microsoft Graph) em paralelo',
-      cost: 'R$ 0 (Plano Free inicial)',
-      why: 'Guarda a imagem original em bucket privado (LGPD), controla a fila atômica (zero duplicidade), alimenta a Trava Humana no i9 e ainda pode gravar/exportar a planilha Excel automaticamente durante a transição.'
+      step: '4. Plataforma i9 + Banco (LGPD) — Fim do Excel',
+      rec: 'Plataforma i9 + Supabase (PostgreSQL + Storage)',
+      alt: 'API/Banco nativo do i9 com fila de aprovação',
+      cost: 'R$ 0 (infra atual / free tier)',
+      why: 'O Excel era apenas um controle paralelo e deixa de existir no processo. Os dados e a foto original (LGPD) sobem direto para a Plataforma i9, onde o analista confere e aprova — só após essa aprovação o registro entra na fila segura do RPA.'
     },
     {
       step: '5. Robô RPA no Transnet Web',
@@ -500,26 +500,26 @@ function renderPlano() {
       ]
     },
     {
-      f: 'FASE 2', prazo: 'Dias 4 a 7', title: 'Conexão Grupo WhatsApp + Leitura IA + Excel Automático',
+      f: 'FASE 2', prazo: 'Dias 4 a 7', title: 'Conexão Grupo WhatsApp + Leitura IA + Envio Direto ao i9',
       items: [
         'Conectar o número corporativo na Evolution API (ou Z-API) escutando exclusivamente o grupo de atestados.',
         'Ativar o serviço Python que baixa a imagem, extrai os 6 campos via Gemini Vision e valida o cálculo de dias.',
-        'Gravar automaticamente no banco (Supabase) e gerar/atualizar a planilha Excel de controle em tempo real.',
+        'Subir os dados e a foto original direto para a Plataforma i9 (eliminando completamente a etapa de planilha Excel).',
       ]
     },
     {
-      f: 'FASE 3', prazo: 'Dias 8 a 12', title: 'Match Inteligente por Nome + Painel de Trava Humana',
+      f: 'FASE 3', prazo: 'Dias 8 a 12', title: 'Match Inteligente por Nome + Tela de Aprovação no i9',
       items: [
         'Implementar busca aproximada por Nome (sem matrícula) com bloqueio automático de homônimos e duplicidades.',
-        'Subir tela limpa de conferência (Foto original lado a lado com os 6 campos extraídos + botão Aprovar em 1 clique).',
-        'Ativar os alertas automáticos de afastamento > 15 dias (mesmo ou outro CID) e retorno D-7.',
+        'Disponibilizar a tela de aprovação no i9 (Foto original lado a lado com os 6 campos extraídos + botão Aprovar → Enviar ao Transnet).',
+        'Ativar os alertas automáticos de afastamento > 15 dias (mesmo ou outro CID) e retorno D-7 dentro do i9.',
       ]
     },
     {
-      f: 'FASE 4', prazo: 'Dias 13 a 17', title: 'Robô RPA Playwright no Prontuário do Transnet Web',
+      f: 'FASE 4', prazo: 'Dias 13 a 17', title: 'Robô RPA Playwright no Prontuário do Transnet Web (Pós-Aprovação i9)',
       items: [
-        'Programar o robô com os seletores reais da tela de Prontuário (pesquisa por nome → validação → lançamento).',
-        'Implementar captura automática de Print + Protocolo após cada salvamento.',
+        'Programar o robô para consumir apenas itens com status APROVADO no i9 (pesquisa por nome no prontuário → validação → lançamento).',
+        'Implementar captura automática de Print + Protocolo devolvidos direto para o registro no i9.',
         'Ativar plano de contingência: retry automático (2m / 4m / 8m) se o Transnet Web cair ou oscilar.',
       ]
     },
@@ -536,8 +536,8 @@ function renderPlano() {
   const prereqs = [
     ['1. Canal WhatsApp', 'Vamos conectar ao grupo atual (via Evolution API / Z-API com chip dedicado) ou criar envio 1:1 oficial no HelenaCRM / Taas?'],
     ['2. Acesso ao Transnet Web', 'O Transnet Web abre de qualquer internet ou precisa estar dentro da rede/VPN da Expresso Planalto?'],
-    ['3. Trava Humana', 'Preferem que o robô aguarde 1 clique de aprovação antes de gravar no Transnet (recomendado) ou lance automático quando a confiança for ≥ 95%?'],
-    ['4. Mapeamento da Tela', 'Você consegue gravar um vídeo curto / prints (ou rodarmos juntos o gravador Playwright) da tela de inclusão de atestado no Prontuário do Transnet?'],
+    ['3. Integração com a Plataforma i9', 'Qual banco/API o i9 utiliza hoje para receber os 6 campos + foto e liberar o botão "Aprovar" do analista?'],
+    ['4. Mapeamento da Tela do Transnet', 'Você consegue gravar um vídeo curto / prints (ou rodarmos juntos o gravador Playwright) da tela de inclusão de atestado no Prontuário?'],
   ];
 
   return `
