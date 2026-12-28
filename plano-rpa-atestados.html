@@ -59,6 +59,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes blinkCrit {
+      0%, 100% { background: #dc2626; color: #ffffff; }
+      50% { background: #991b1b; color: #ffffff; }
+    }
+    .blink-crit { animation: blinkCrit 1.2s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -114,6 +119,7 @@
 
       <!-- NAVIGATION TABS -->
       <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap pt-3 border-t border-[var(--border)]">
+        <button id="tab-exemplos" onclick="setTab('exemplos')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
         <button id="tab-fluxo" onclick="setTab('fluxo')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
         <button id="tab-stack" onclick="setTab('stack')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
         <button id="tab-nome" onclick="setTab('nome')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition"></button>
@@ -128,21 +134,402 @@
 
 <script>
 const S = {
-  tab: 'fluxo',
+  tab: 'exemplos',
   simStep: 1,
   simCase: 'NORMAL',
+  // Interactive Visual Examples State
+  exCase: 'NORMAL', // NORMAL | INSS | HOMONIMO
+  exPhase: 'WPP', // WPP | I9 | RPA_RUN | DONE
+  exHomonimoChoice: '',
+  exRpaStep: 0, // 1..5
 };
 
+const EX_CASES = {
+  NORMAL: {
+    id: 'NORMAL',
+    label: 'Caso 1 · Atestado Normal (3 dias)',
+    wppSender: 'Supervisor Marcos · Garagem Itaquá',
+    wppTime: '08:42',
+    wppMsg: 'Bom dia! Segue foto do atestado do motorista Carlos Eduardo.',
+    clinica: 'UPA 24h Itaquaquecetuba · SUS',
+    medico: 'Dra. Patrícia Nogueira · CRM-SP 184.221',
+    nome: 'CARLOS EDUARDO MENDES',
+    cid: 'M54.5',
+    dataAtestado: '28/12/2026',
+    inicio: '28/12/2026',
+    fim: '30/12/2026',
+    dias: 3,
+    matchType: 'UNICO',
+    mat: '4108',
+    cargo: 'Motorista · Operação',
+    confianca: '98%',
+    alerta: '',
+    proto: '#TR-2026-8841',
+  },
+  INSS: {
+    id: 'INSS',
+    label: 'Caso 2 · Atestado > 15 Dias (Alerta INSS)',
+    wppSender: 'Líder Renata · Tráfego',
+    wppTime: '09:15',
+    wppMsg: 'Pessoal, atestado de 20 dias do Roberto Costa (cirurgia no joelho).',
+    clinica: 'Hospital Santa Marcelina · Ortopedia',
+    medico: 'Dr. Henrique Bastos · CRM-SP 142.090',
+    nome: 'ROBERTO COSTA OLIVEIRA',
+    cid: 'S93.4',
+    dataAtestado: '28/12/2026',
+    inicio: '28/12/2026',
+    fim: '16/01/2027',
+    dias: 20,
+    matchType: 'UNICO',
+    mat: '3812',
+    cargo: 'Motorista · Operação',
+    confianca: '97%',
+    alerta: '⚠ ULTRAPASSA 15 DIAS PERMITIDOS (AFASTAMENTO INSS) + ALERTA D-7 EM 09/01',
+    proto: '#TR-2026-8842',
+  },
+  HOMONIMO: {
+    id: 'HOMONIMO',
+    label: 'Caso 3 · Homônimo (Trava de Segurança)',
+    wppSender: 'Encarregado Paulo · Manutenção',
+    wppTime: '10:04',
+    wppMsg: 'Atestado do José Carlos entregue agora cedo.',
+    clinica: 'Clínica Médica Popular Centro',
+    medico: 'Dr. Rafael Azevedo · CRM-SP 209.411',
+    nome: 'JOSE CARLOS DA SILVA',
+    cid: 'J06.9',
+    dataAtestado: '28/12/2026',
+    inicio: '28/12/2026',
+    fim: '29/12/2026',
+    dias: 2,
+    matchType: 'HOMONIMO',
+    opcoes: [
+      { mat: '3102', nome: 'JOSE CARLOS DA SILVA', cargo: 'Motorista · Linha 07TR' },
+      { mat: '4891', nome: 'JOSE CARLOS DA SILVA JUNIOR', cargo: 'Mecânico · Manutenção' },
+    ],
+    confianca: '⚠ 2 nomes parecidos na base',
+    alerta: '🔒 TRAVA DE SEGURANÇA: Escolha o colaborador correto antes de aprovar no i9',
+    proto: '#TR-2026-8843',
+  },
+};
+
+let rpaTimer = null;
+
+function selectExCase(id) {
+  clearInterval(rpaTimer);
+  S.exCase = id;
+  S.exPhase = 'WPP';
+  S.exHomonimoChoice = '';
+  S.exRpaStep = 0;
+  render();
+}
+
+function runAiExtract() {
+  S.exPhase = 'I9';
+  render();
+}
+
+function approveAndRunRpa() {
+  const c = EX_CASES[S.exCase];
+  if (c.matchType === 'HOMONIMO' && !S.exHomonimoChoice) return;
+  clearInterval(rpaTimer);
+  S.exPhase = 'RPA_RUN';
+  S.exRpaStep = 1;
+  render();
+  rpaTimer = setInterval(() => {
+    if (S.exRpaStep < 5) {
+      S.exRpaStep++;
+      if (S.exRpaStep === 5) {
+        S.exPhase = 'DONE';
+        clearInterval(rpaTimer);
+      }
+      render();
+    } else {
+      clearInterval(rpaTimer);
+    }
+  }, 900);
+}
+
 const TABS = [
-  { id: 'fluxo', label: '1. Fluxo Visual & Simulador' },
+  { id: 'exemplos', label: '★ Exemplos Visuais (Telas Reais)' },
+  { id: 'fluxo', label: '1. Fluxo & Simulador' },
   { id: 'stack', label: '2. Ferramentas & Plataformas' },
-  { id: 'nome', label: '3. Regra de Busca por Nome' },
+  { id: 'nome', label: '3. Busca por Nome' },
   { id: 'plano', label: '4. Fases & Pré-Requisitos' },
 ];
 
 function setTab(id) {
   S.tab = id;
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
   render();
+}
+
+function renderExemplos() {
+  const c = EX_CASES[S.exCase];
+  const chosenMat = c.matchType === 'HOMONIMO'
+    ? (c.opcoes.find(o => o.mat === S.exHomonimoChoice)?.mat || '')
+    : c.mat;
+  const chosenNome = c.matchType === 'HOMONIMO'
+    ? (c.opcoes.find(o => o.mat === S.exHomonimoChoice)?.nome || c.nome)
+    : c.nome;
+  const chosenCargo = c.matchType === 'HOMONIMO'
+    ? (c.opcoes.find(o => o.mat === S.exHomonimoChoice)?.cargo || '')
+    : c.cargo;
+  const canApprove = c.matchType !== 'HOMONIMO' || Boolean(S.exHomonimoChoice);
+
+  return `
+    <div class="fade-in space-y-5">
+
+      <!-- CASE SELECTOR -->
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Demonstração Prática das 3 Telas Reais</div>
+            <h2 class="text-base sm:text-lg font-extrabold">Escolha um caso real e teste do WhatsApp → i9 → Robô RPA no Transnet</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">Zero Excel · Aprovação no i9</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${Object.values(EX_CASES).map(item => `
+            <button onclick="selectExCase('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+              S.exCase === item.id
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+                : 'bg-[var(--content)] text-slate-700 border-[var(--border)] hover:border-blue-400'
+            }">${item.label}</button>
+          `).join('')}
+        </div>
+
+        <!-- 3-STAGE PROGRESS INDICATOR -->
+        <div class="grid grid-cols-3 gap-2 pt-2 text-xs">
+          <div class="p-2.5 rounded-xl border text-center font-bold ${S.exPhase==='WPP' ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-emerald-200 bg-emerald-50/40 text-emerald-700'}">
+            ${S.exPhase!=='WPP' ? '✓ ' : '● '}1. Grupo WhatsApp
+          </div>
+          <div class="p-2.5 rounded-xl border text-center font-bold ${S.exPhase==='I9' ? 'border-blue-600 bg-blue-50 text-blue-900' : (S.exPhase==='RPA_RUN'||S.exPhase==='DONE') ? 'border-emerald-200 bg-emerald-50/40 text-emerald-700' : 'border-[var(--border)] bg-[var(--content)] text-slate-400'}">
+            ${(S.exPhase==='RPA_RUN'||S.exPhase==='DONE') ? '✓ ' : S.exPhase==='I9' ? '● ' : ''}2. Conferência &amp; Aprovação i9
+          </div>
+          <div class="p-2.5 rounded-xl border text-center font-bold ${S.exPhase==='RPA_RUN' ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : S.exPhase==='DONE' ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-[var(--border)] bg-[var(--content)] text-slate-400'}">
+            ${S.exPhase==='DONE' ? '✓ ' : S.exPhase==='RPA_RUN' ? '🤖 ' : ''}3. Robô RPA no Transnet Web
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1: WHATSAPP GROUP MOCKUP -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Phone Mockup (Left 5 cols) -->
+        <div class="lg:col-span-5 rounded-3xl border-4 border-slate-800 bg-[#efeae2] overflow-hidden shadow-lg">
+          <!-- WhatsApp Header -->
+          <div class="bg-[#075e54] text-white px-4 py-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold">DP · Atestados Expresso Planalto</div>
+              <div class="text-[11px] text-emerald-200">Supervisores, Gabi (DP), Bot RPA i9</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">Grupo</span>
+          </div>
+          <!-- Chat Body -->
+          <div class="p-3.5 space-y-3 text-xs">
+            <div class="bg-white rounded-2xl rounded-tl-sm p-3 shadow-sm border border-slate-200/80 space-y-2.5 max-w-[95%]">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-extrabold text-teal-800">${c.wppSender}</span>
+                <span class="text-slate-400">${c.wppTime}</span>
+              </div>
+              <!-- Realistic Medical Certificate Thumbnail -->
+              <div class="rounded-xl border border-slate-300 bg-slate-50 p-3 space-y-1.5 font-serif text-[11px] text-slate-800 relative">
+                <div class="flex items-center justify-between border-b border-slate-300 pb-1">
+                  <span class="font-sans font-extrabold text-[10px] text-blue-900 uppercase">${c.clinica}</span>
+                  <span class="font-sans text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">FOTO JPG</span>
+                </div>
+                <div class="text-center font-sans font-extrabold text-xs tracking-wide pt-0.5">ATESTADO MÉDICO</div>
+                <p class="leading-snug">
+                  Atesto para os devidos fins que o(a) Sr(a). <strong>${c.nome}</strong> necessita de afastamento de suas atividades laborais por <strong>${c.dias} dias</strong>, no período de <strong>${c.inicio}</strong> a <strong>${c.fim}</strong>.
+                </p>
+                <div class="flex justify-between pt-1 font-sans text-[10px] text-slate-600">
+                  <span><strong>CID-10:</strong> ${c.cid}</span>
+                  <span><strong>Emissão:</strong> ${c.dataAtestado}</span>
+                </div>
+                <div class="pt-1 border-t border-dashed border-slate-300 text-[10px] text-slate-500 italic">
+                  ${c.medico} · (Sem nº de matrícula no documento)
+                </div>
+              </div>
+              <p class="text-slate-700">${c.wppMsg}</p>
+            </div>
+
+            ${S.exPhase !== 'WPP' ? `
+              <div class="bg-[#d9fdd3] rounded-2xl rounded-tr-sm p-2.5 shadow-sm border border-emerald-200 ml-auto max-w-[88%] text-[11px] text-slate-800">
+                <div class="font-extrabold text-emerald-800">🤖 Bot Captura i9</div>
+                <div>Foto recebida e lida pela IA! Os 6 campos subiram para aprovação do DP na <strong>Plataforma i9</strong>.</div>
+              </div>
+            ` : `
+              <button onclick="runAiExtract()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition">
+                ▶ 1. Simular Leitura da Foto por IA → Subir no i9
+              </button>
+            `}
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Plataforma i9 + Transnet RPA -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- TELA 2: PLATAFORMA i9 (CONFERÊNCIA & APROVAÇÃO) -->
+          <div class="rounded-2xl border ${S.exPhase==='I9' ? 'border-blue-500 ring-2 ring-blue-500/20' : 'border-[var(--border)]'} bg-[var(--card)] overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 bg-[#0b2244] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold">Tela 2 · Plataforma i9 — Conferência &amp; Aprovação (Zero Excel)</span>
+              <span class="text-cyan-300 font-bold">${S.exPhase==='WPP' ? 'Aguardando foto do WhatsApp...' : S.exPhase==='I9' ? '🔒 Aguardando Aprovação do Analista' : '✓ Aprovado no i9'}</span>
+            </div>
+
+            ${S.exPhase === 'WPP' ? `
+              <div class="p-6 text-center text-xs text-slate-500 space-y-2">
+                <div class="font-bold text-slate-700">Clique no botão verde no celular ao lado para capturar a foto do WhatsApp</div>
+                <p>Assim que a IA ler a foto, os 6 campos aparecerão preenchidos aqui na Plataforma i9 prontos para o analista conferir e aprovar.</p>
+              </div>
+            ` : `
+              <div class="p-4 space-y-3.5 text-xs">
+                ${c.alerta ? `
+                  <div class="p-2.5 rounded-xl font-extrabold text-center ${c.matchType==='HOMONIMO' ? 'bg-amber-100 border border-amber-300 text-amber-900' : 'blink-crit'}">
+                    ${c.alerta}
+                  </div>
+                ` : ''}
+
+                <!-- 6 Extracted Fields -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                    <div class="text-[10px] font-bold uppercase text-slate-500">1. Nome Completo (Lido pela IA)</div>
+                    <div class="font-extrabold text-slate-900 mt-0.5">${c.nome}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[10px] font-bold uppercase text-slate-500">2. CID-10</div>
+                    <div class="font-mono font-extrabold text-slate-900 mt-0.5">${c.cid}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[10px] font-bold uppercase text-slate-500">3. Data do Atestado</div>
+                    <div class="font-mono font-bold text-slate-900 mt-0.5">${c.dataAtestado}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[10px] font-bold uppercase text-slate-500">4. Início → 5. Fim</div>
+                    <div class="font-mono font-bold text-slate-900 mt-0.5">${c.inicio} a ${c.fim}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl ${c.dias > 15 ? 'bg-red-50 border-red-200 text-red-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'} border">
+                    <div class="text-[10px] font-bold uppercase">6. Dias Afastados</div>
+                    <div class="font-extrabold mt-0.5">${c.dias} dias (validado ✓)</div>
+                  </div>
+                </div>
+
+                <!-- Match por Nome (sem matrícula) -->
+                ${c.matchType === 'HOMONIMO' ? `
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+                    <div class="font-extrabold text-amber-950">Match por Nome (sem matrícula no atestado) — Selecione o colaborador correto:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${c.opcoes.map(op => `
+                        <button onclick="S.exHomonimoChoice='${op.mat}'; render()" class="text-left p-2.5 rounded-lg border transition ${
+                          S.exHomonimoChoice === op.mat ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-500' : 'border-amber-200 bg-white hover:border-blue-400'
+                        }">
+                          <div class="font-bold text-slate-900">${S.exHomonimoChoice===op.mat ? '● ' : '○ '}Mat. ${op.mat} · ${op.nome}</div>
+                          <div class="text-[11px] text-slate-600">${op.cargo}</div>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-extrabold text-blue-900">Match automático pelo Nome:</span>
+                      <span class="font-bold text-slate-900 ml-1">Mat. ${c.mat} · ${c.nome}</span>
+                      <span class="text-slate-600">(${c.cargo})</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">Confiança ${c.confianca}</span>
+                  </div>
+                `}
+
+                <!-- Approve Action -->
+                ${S.exPhase === 'I9' ? `
+                  <button onclick="approveAndRunRpa()" ${!canApprove ? 'disabled' : ''} class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs transition ${
+                    canApprove ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow' : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                  }">
+                    ${canApprove ? '✓ 2. APROVAR NO i9 → ACIONAR ROBÔ RPA NO TRANSNET WEB' : '🔒 Selecione qual dos homônimos acima para liberar a aprovação'}
+                  </button>
+                ` : `
+                  <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold flex items-center justify-between">
+                    <span>✓ Aprovado pelo Analista no i9 — Robô RPA acionado para Mat. ${chosenMat}</span>
+                    <button onclick="selectExCase('${c.id}')" class="underline text-xs">↺ Testar de novo</button>
+                  </div>
+                `}
+              </div>
+            `}
+          </div>
+
+          <!-- TELA 3: ROBÔ RPA NO TRANSNET WEB -->
+          <div class="rounded-2xl border ${S.exPhase==='RPA_RUN' ? 'border-indigo-500 ring-2 ring-indigo-500/20' : S.exPhase==='DONE' ? 'border-emerald-500' : 'border-[var(--border)]'} bg-[var(--card)] overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 bg-slate-800 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold">Tela 3 · Transnet Web — Prontuário do Colaborador (Robô Playwright)</span>
+              <span class="font-mono text-[11px] ${S.exPhase==='DONE' ? 'text-emerald-300' : S.exPhase==='RPA_RUN' ? 'text-amber-300' : 'text-slate-400'}">
+                ${S.exPhase==='DONE' ? '✓ SALVO + PRINT ANEXADO AO i9' : S.exPhase==='RPA_RUN' ? '🤖 ROBÔ DIGITANDO SOZINHO...' : 'Aguardando aprovação no i9'}
+              </span>
+            </div>
+
+            ${(S.exPhase === 'WPP' || S.exPhase === 'I9') ? `
+              <div class="p-5 text-center text-xs text-slate-500">
+                O Robô RPA permanece em espera — ele <strong>nunca acessa o Transnet</strong> antes do clique de aprovação do analista no i9.
+              </div>
+            ` : `
+              <div class="p-4 space-y-3 text-xs">
+                <!-- Simulated Transnet Search by Name Bar -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-slate-600 uppercase">Prontuário → Pesquisa pelo Nome (Playwright)</span>
+                    <span class="font-mono text-indigo-700 font-bold">Etapa ${S.exRpaStep}/5</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 px-3 py-1.5 rounded-lg bg-white border ${S.exRpaStep>=2 ? 'border-indigo-400' : 'border-slate-300'} font-mono font-bold text-slate-800">
+                      ${S.exRpaStep >= 2 ? chosenNome : 'Conectando sessão segura no Transnet Web...'}
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Buscar</span>
+                  </div>
+                  ${S.exRpaStep >= 2 ? `
+                    <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">
+                      ✓ Encontrado no Prontuário: <strong>Mat. ${chosenMat} · ${chosenNome}</strong> (${chosenCargo})
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Simulated Transnet Form Auto-Fill -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="p-2 rounded-lg border ${S.exRpaStep>=3 ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="text-[10px] text-slate-500 font-bold">DATA ATESTADO</div>
+                    <div class="font-mono font-bold mt-0.5">${S.exRpaStep>=3 ? c.dataAtestado : '—'}</div>
+                  </div>
+                  <div class="p-2 rounded-lg border ${S.exRpaStep>=3 ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="text-[10px] text-slate-500 font-bold">CID-10</div>
+                    <div class="font-mono font-bold mt-0.5">${S.exRpaStep>=3 ? c.cid : '—'}</div>
+                  </div>
+                  <div class="p-2 rounded-lg border ${S.exRpaStep>=3 ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="text-[10px] text-slate-500 font-bold">INÍCIO / FIM</div>
+                    <div class="font-mono font-bold mt-0.5">${S.exRpaStep>=3 ? c.inicio + ' → ' + c.fim : '—'}</div>
+                  </div>
+                  <div class="p-2 rounded-lg border ${S.exRpaStep>=3 ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="text-[10px] text-slate-500 font-bold">DIAS</div>
+                    <div class="font-mono font-bold mt-0.5">${S.exRpaStep>=3 ? c.dias + ' dias' : '—'}</div>
+                  </div>
+                </div>
+
+                <!-- Final Evidence Box -->
+                ${S.exPhase === 'DONE' ? `
+                  <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-1">
+                    <div class="font-extrabold">✓ Atestado Incluído no Prontuário do Transnet com Sucesso!</div>
+                    <div>Protocolo gerado: <strong class="font-mono">${c.proto}</strong> · Print de comprovação gravado no i9 · Tempo total do robô: <strong>14,3 segundos</strong>.</div>
+                  </div>
+                ` : `
+                  <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-semibold">
+                    ${S.exRpaStep===1 ? '1/5 · Abrindo sessão autenticada no Transnet Web...'
+                      : S.exRpaStep===2 ? '2/5 · Pesquisando "' + chosenNome + '" no Prontuário e validando Mat. ' + chosenMat + '...'
+                      : S.exRpaStep===3 ? '3/5 · Preenchendo Data do Atestado, CID, Início, Fim e Dias...'
+                      : '4/5 · Clicando em Salvar no Prontuário e capturando print de comprovação...'}
+                  </div>
+                `}
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
 }
 
 function renderFluxo() {
@@ -592,13 +979,18 @@ function render() {
   });
 
   const stage = document.getElementById('stage');
-  if (S.tab === 'fluxo') stage.innerHTML = renderFluxo();
+  if (S.tab === 'exemplos') stage.innerHTML = renderExemplos();
+  else if (S.tab === 'fluxo') stage.innerHTML = renderFluxo();
   else if (S.tab === 'stack') stage.innerHTML = renderStack();
   else if (S.tab === 'nome') stage.innerHTML = renderNome();
   else stage.innerHTML = renderPlano();
 }
 
-render();
+(function initTab() {
+  const h = window.location.hash.replace('#', '');
+  if (TABS.some(t => t.id === h)) S.tab = h;
+  render();
+})();
 </script>
 </body>
 </html>
