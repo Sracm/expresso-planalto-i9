@@ -75,13 +75,13 @@
         <div class="mt-4 pt-3.5 border-t border-slate-100">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="font-semibold text-slate-600">Progresso da Imersão</span>
-            <span class="font-bold text-slate-900">4 / 11 áreas</span>
+            <span class="font-bold text-slate-900">5 / 11 áreas</span>
           </div>
           <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="h-full bg-[#0b2244] rounded-full" style="width: 36%"></div>
+            <div class="h-full bg-[#0b2244] rounded-full" style="width: 45%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
-            <span>4 sugestões · 1 ponto em análise</span>
+            <span>8 sugestões · 1 ponto em análise</span>
             <span>Entrega: 08/01</span>
           </div>
         </div>
@@ -267,7 +267,7 @@ const AREAS = [
     macro: 'Operação / Tráfego',
     title: 'Escala Operacional',
     gestor: 'Josué',
-    status: 'next',
+    status: 'planned',
     scope: 'Fluxo de montagem e ajustes de escala, impacto de afastamentos/atestados (integração com alerta D-7) e gargalos operacionais.',
   },
   {
@@ -277,8 +277,61 @@ const AREAS = [
     macro: 'Operação / Tráfego',
     title: 'Tratativas Operacionais',
     gestor: 'Tiago / Josué',
-    status: 'planned',
-    scope: 'Fluxo de tratativas com motoristas, conexão com o módulo disciplinar no i9 e eliminação de controles manuais.',
+    status: 'done',
+    notes: [
+      'Report manual em Excel e WhatsApp: todos os dias é gerado o Top 20 Tratativas (carros quebrados, incidentes, desvios de rota, etc.) e enviado manualmente um report hora a hora no grupo da Manutenção.',
+      'Gargalo de itinerário para motoristas em linha nova: a equipe abre o Google Maps para explicar a rota, mas o Maps limita a 10 paradas e não exibe os pontos oficiais de ônibus — levando motoristas a precisarem perguntar aos passageiros.',
+      'Comunicação fragmentada no WhatsApp: o motorista envia o incidente para Tratativas, que repassa à Manutenção e só após os apontamentos técnicos consegue decidir a ação operacional.',
+      'Triplo lançamento manual: a equipe controla a mesma informação 3 vezes — primeiro em Excel, depois no sistema i9 e por fim no Transnet.',
+      'Conhecimento concentrado na cabeça das pessoas: os fluxos e procedimentos da área não estão documentados em base oficial acessível à equipe.',
+    ],
+    suggestions: [
+      {
+        code: 'T1',
+        type: 'Automação · Reports',
+        priority: 'Prioridade 1 (Ganho Rápido)',
+        title: 'Disparo Automático: Report Hora a Hora & Top 20 Tratativas',
+        hoje: 'Montagem manual em Excel e envio manual a cada hora e no fechamento diário no grupo da Manutenção.',
+        proposta: 'Consolidar as ocorrências no i9 e disparar automaticamente (agendamento + WhatsApp API/HelenaCRM) o report hora a hora e o Top 20 diário no grupo da Manutenção.',
+        ganho: 'Fim do Excel de reports, padronização da comunicação com a Manutenção e histórico em tempo real.',
+        demo: 'trat_reports',
+        demoLabel: 'Ver simulação do Report Auto',
+      },
+      {
+        code: 'T2',
+        type: 'Workflow i9 + RPA Transnet',
+        isRpa: true,
+        priority: 'Prioridade 1 (Elimina 3× Digitação)',
+        title: 'Fluxo Único no i9 + Retorno da Manutenção + Botão "Enviar ao Transnet"',
+        hoje: 'Incidente circula via WhatsApp entre motorista, Tratativas e Manutenção, sendo digitado 3× (Excel → i9 → Transnet).',
+        proposta: 'Registro único no i9 (fim do Excel) com apontamento da Manutenção no mesmo chamado e um botão "Enviar ao Transnet" acionando lançamento automático (RPA Transnet Web).',
+        ganho: 'De 3 digitações para 1, tomada de decisão operacional muito mais rápida e trilha auditável com protocolo.',
+        demo: 'trat_fluxo',
+        demoLabel: 'Simular fluxo i9 → Transnet',
+      },
+      {
+        code: 'T3',
+        type: 'Operação · 2 Alternativas',
+        priority: 'Prioridade 2 (Qualidade Operacional)',
+        title: 'Guia de Rotas & Pontos de Parada Ilimitados para Motoristas',
+        hoje: 'Google Maps limita a 10 paradas e não exibe pontos oficiais de ônibus — motoristas em linha nova acabam perguntando aos passageiros.',
+        proposta: 'Opção 1: Criar App do Motorista (PWA no i9) com todas as rotas e paradas sem limite + botão Reportar Incidente. Opção 2: Ferramenta pronta para ônibus (Cittati ICS Motorista — validar no CCO em 28/12 — ou OsmAnd com GPX / My Bus Driver GTFS).',
+        ganho: 'Autonomia imediata para motoristas cobrindo rotas novas, menos desvios e melhor experiência para o passageiro.',
+        demo: 'trat_rotas',
+        demoLabel: 'Comparar as 2 opções de Rotas',
+      },
+      {
+        code: 'T4',
+        type: 'Gestão do Conhecimento · IA (RAG)',
+        priority: 'Estrutural · Escalável p/ Toda a Empresa',
+        title: 'Mapeamento de Processos (Biblioteca Viva) + Assistente de IA dos Processos',
+        hoje: 'Fluxos e regras da área ficam apenas na cabeça das pessoas, gerando dependência e dificultando treinamentos.',
+        proposta: 'Mapear e disponibilizar todos os fluxos e POPs da área no i9 + criar um Assistente de IA (RAG) onde qualquer colaborador faz perguntas e recebe o passo a passo citando o POP oficial.',
+        ganho: 'Patrimônio de conhecimento da empresa, onboarding acelerado e modelo replicável para todas as demais áreas.',
+        demo: 'trat_processos',
+        demoLabel: 'Testar IA de Processos (Chat)',
+      },
+    ],
   },
   {
     id: '28-29-cco',
@@ -287,8 +340,8 @@ const AREAS = [
     macro: 'Operação / CCO',
     title: 'CCO (Cittati & Indicadores) e Rituais',
     gestor: 'Daniel · Larissa / Guilherme Máximo',
-    status: 'planned',
-    scope: 'Imersão no CCO (Cittati, operação e indicadores) e acompanhamento dos rituais de gestão de Pessoal e Combustível.',
+    status: 'next',
+    scope: 'Imersão no CCO (Cittati — incluindo verificação do ICS Motorista para rotas/paradas —, operação e indicadores) e acompanhamento dos rituais de gestão de Pessoal e Combustível.',
   },
   {
     id: '30-12-telemetria',
@@ -341,6 +394,12 @@ let demoRpaStep = 0;
 let demoRpaErr = false;
 let demoDiscPhoto = true;
 let demoDiscApproved = false;
+let demoTratRepType = 'HORA';
+let demoTratRepSent = false;
+let demoTratStep = 1;
+let demoTratRotaTab = 'APP';
+let demoTratAiAns = 'Clique em uma pergunta abaixo ou digite sua dúvida para ver como a IA responde citando o POP oficial da área.';
+let demoTratAiSrc = 'Base Oficial · Tratativas';
 
 function toggleMobileMenu() {
   const sb = document.getElementById('sidebar');
@@ -430,18 +489,18 @@ function renderOverview() {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Áreas no Cronograma</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
-          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni (21/12), Gabi (22/12) e Letícia (22–23/12)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">5 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni, Gabi, Letícia e Tiago</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Melhorias &amp; Pontos de Atenção</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">4 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
-          <div class="text-xs text-amber-700 font-medium mt-1">Conciliação diária (Letícia): 1 dia de imersão</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">8 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
+          <div class="text-xs text-amber-700 font-medium mt-1">4 (Adm/DP) + 4 (Tratativas) + 1 (Caixa)</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
-          <div class="text-xs font-medium text-slate-500">Destaque Técnico</div>
-          <div class="text-2xl font-extrabold text-[#0b2244] mt-1">RPA Transnet</div>
-          <div class="text-xs text-blue-700 font-medium mt-1">Sugerido p/ Atestados (sem custo de API)</div>
+          <div class="text-xs font-medium text-slate-500">Destaques Estratégicos</div>
+          <div class="text-2xl font-extrabold text-[#0b2244] mt-1">RPA + IA POPs</div>
+          <div class="text-xs text-blue-700 font-medium mt-1">RPA Transnet Web + IA de Processos no i9</div>
         </div>
       </div>
 
@@ -782,6 +841,97 @@ function renderModalContent() {
               : `<div class="text-emerald-700 font-bold">✓ Aprovado e gravado no Transnet (#TR-9842) + Painel BI atualizado</div>`}
           </div>
         </div>
+      </div>
+    `;
+  } else if (currentDemo === 'trat_reports') {
+    ey.textContent = '24/12 · Tiago — Sugestão T1';
+    ti.textContent = 'Report Automático: Hora a Hora & Top 20 Tratativas (Zero Excel)';
+    const msg = demoTratRepType === 'HORA'
+      ? '🚌 REPORT HORA A HORA — TRATATIVAS (10:00)\n• Carros quebrados: 2 (Pref. 4120 · 07TR | Pref. 4088 · 14TR)\n• Desvios de rota ativos: 1 (Obra Av. Ítalo Adami)\n• Aguardando parecer Manutenção: 1 (#TRAT-104)\n🤖 Disparado automaticamente pelo i9 no grupo da Manutenção.'
+      : '📊 TOP 20 TRATATIVAS DO DIA — FECHAMENTO\n1) Mecânica / Carro Quebrado: 7 (35%)\n2) Desvio de Rota: 5 (25%)\n3) Atraso / Trânsito: 4 (20%)\n4) Elétrica / Validador: 4 (20%)\n🤖 Enviado automaticamente às 18h via i9 (zero Excel).';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5">
+            <button onclick="demoTratRepType='HORA'; demoTratRepSent=false; renderModalContent()" class="px-3 py-1.5 rounded-lg font-bold ${demoTratRepType==='HORA' ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">Report Hora a Hora</button>
+            <button onclick="demoTratRepType='TOP20'; demoTratRepSent=false; renderModalContent()" class="px-3 py-1.5 rounded-lg font-bold ${demoTratRepType==='TOP20' ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">Top 20 Diário</button>
+          </div>
+          <a href="previa-tratativas.html" target="_blank" class="text-blue-700 font-semibold hover:underline">Abrir protótipo completo ↗</a>
+        </div>
+        <pre class="p-4 rounded-xl bg-slate-50 border border-slate-200 whitespace-pre-wrap font-sans leading-relaxed text-slate-800">${msg}</pre>
+        ${!demoTratRepSent
+          ? `<button onclick="demoTratRepSent=true; renderModalContent()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">▶ Simular Envio Automático no Grupo da Manutenção</button>`
+          : `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">✓ Report enviado automaticamente no grupo da Manutenção sem uso de Excel!</div>`}
+      </div>
+    `;
+  } else if (currentDemo === 'trat_fluxo') {
+    ey.textContent = '24/12 · Tiago — Sugestão T2';
+    ti.textContent = 'Registro Único no i9 + Manutenção + Botão "Enviar ao Transnet"';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          ${[
+            [1, '1. Registro i9', 'Sem Excel: incidente entra 1× no i9'],
+            [2, '2. Manutenção', 'Registra parecer técnico no mesmo chamado'],
+            [3, '3. Decisão', 'Tratativas define carro reserva (Pref. 4188)'],
+            [4, '4. Transnet', 'Botão "Enviar ao Transnet" (RPA + protocolo)'],
+          ].map(([n, t, d]) => `<div class="p-3 rounded-xl border ${demoTratStep===n ? 'border-blue-600 bg-blue-50' : demoTratStep>n ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'}"><div class="font-bold">${demoTratStep>n ? '✓ ' : ''}${t}</div><p class="text-slate-600 mt-1">${d}</p></div>`).join('')}
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div><strong>#TRAT-104 · Pref. 4120 · 07TR (Superaquecimento)</strong> — ${demoTratStep===4 ? '<span class="text-emerald-700 font-bold">Lançado no Transnet (#TR-5510)</span>' : 'Simule o avanço do chamado:'}</div>
+          <div class="flex gap-2">
+            ${demoTratStep < 4 ? `<button onclick="demoTratStep++; renderModalContent()" class="px-3.5 py-2 rounded-lg ${demoTratStep===3 ? 'bg-emerald-600' : 'bg-[#0b2244]'} text-white font-bold">${demoTratStep===1 ? 'Simular Apontamento Manutenção →' : demoTratStep===2 ? 'Simular Decisão Tratativas →' : '🤖 Botão: ENVIAR AO TRANSNET →'}</button>` : `<button onclick="demoTratStep=1; renderModalContent()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">↺ Reiniciar</button>`}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (currentDemo === 'trat_rotas') {
+    ey.textContent = '24/12 · Tiago — Sugestão T3';
+    ti.textContent = 'Rotas & Pontos de Parada Ilimitados (Fim do Limite de 10 do Google Maps)';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5">
+            <button onclick="demoTratRotaTab='APP'; renderModalContent()" class="px-3 py-1.5 rounded-lg font-bold ${demoTratRotaTab==='APP' ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">Opção 1: App Próprio do Motorista (i9)</button>
+            <button onclick="demoTratRotaTab='MERCADO'; renderModalContent()" class="px-3 py-1.5 rounded-lg font-bold ${demoTratRotaTab==='MERCADO' ? 'bg-[#0b2244] text-white' : 'bg-slate-100 text-slate-700'}">Opção 2: Apps Prontos p/ Ônibus</button>
+          </div>
+          <a href="previa-tratativas.html" target="_blank" class="text-blue-700 font-semibold hover:underline">Ver simulador de celular ↗</a>
+        </div>
+        ${demoTratRotaTab === 'APP' ? `
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <div class="font-extrabold text-slate-900">App do Motorista (PWA dentro do i9 — Zero mensalidade por motorista)</div>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>• Exibe <strong>100% dos pontos de parada oficiais</strong> (25, 40 ou 60+ paradas — sem limite de 10).</li>
+              <li>• Mostra dicas operacionais de conversão e pontos de controle de horário (fim de perguntar ao passageiro).</li>
+              <li>• Já inclui o botão <strong>"Reportar Incidente"</strong> caindo direto em Tratativas no i9.</li>
+            </ul>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40"><strong>1. Cittati — ICS Motorista</strong><p class="text-slate-600 mt-1">Já faz parte do ecossistema Cittati usado no CCO (validar contrato na agenda de 28/12 com Daniel).</p></div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>2. OsmAnd + Arquivo GPX/KML</strong><p class="text-slate-600 mt-1">GPS offline que importa paradas ilimitadas e guia curva a curva pelo traçado exato da linha.</p></div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>3. My Bus Driver GPS (GTFS)</strong><p class="text-slate-600 mt-1">Feito para motoristas de ônibus; lê arquivo GTFS com todas as paradas sem limite.</p></div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>4. OnBus (RedGPS)</strong><p class="text-slate-600 mt-1">Plataforma de despacho e controle de itinerários complexos com paradas sequenciadas.</p></div>
+          </div>
+        `}
+      </div>
+    `;
+  } else if (currentDemo === 'trat_processos') {
+    ey.textContent = '24/12 · Tiago — Sugestão T4';
+    ti.textContent = 'Biblioteca Viva de Processos (POPs) + Assistente de IA no i9';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <p class="text-slate-600">Todos os fluxos documentados no i9 (POP-TRAT-01 a 04) + IA treinada exclusivamente nos processos oficiais da empresa. Teste clicando em uma pergunta:</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="demoTratAiAns='1) Registre o incidente 1× no i9 (zero Excel); 2) Manutenção aponta o parecer técnico no mesmo chamado; 3) Tratativas decide carro reserva; 4) Clique em Enviar ao Transnet.'; demoTratAiSrc='POP-TRAT-01 · Carro Quebrado'; renderModalContent()" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:border-blue-500 font-medium">O que faço se um carro quebrar?</button>
+          <button onclick="demoTratAiAns='Valide o trajeto alternativo com o CCO, registre o desvio no i9, avise os demais motoristas da linha e ao liberar clique em Enviar ao Transnet.'; demoTratAiSrc='POP-TRAT-02 · Desvio de Rota'; renderModalContent()" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:border-blue-500 font-medium">Qual o fluxo para desvio de rota?</button>
+          <button onclick="demoTratAiAns='Não use Google Maps (limita a 10 paradas). Abra o Guia de Rotas Oficial (App do Motorista no i9 ou OsmAnd/Cittati) para ver todos os pontos de ônibus.'; demoTratAiSrc='POP-TRAT-04 · Linha Nova'; renderModalContent()" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:border-blue-500 font-medium">Motorista em linha nova?</button>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-semibold text-slate-800 leading-relaxed">🤖 ${demoTratAiAns}</div>
+          <div class="pt-2 border-t border-slate-200 text-blue-700 font-bold">📄 Fonte oficial: ${demoTratAiSrc}</div>
+        </div>
+        <div class="flex justify-end"><a href="previa-tratativas.html" target="_blank" class="text-blue-700 font-semibold hover:underline">Abrir chat livre completo ↗</a></div>
       </div>
     `;
   }
