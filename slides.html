@@ -6,7 +6,7 @@
   <title>Expresso Planalto — Diagnóstico de Automação &amp; Evolução da Plataforma i9 (CRM)</title>
   <meta name="description" content="Apresentação Executiva Interativa — Diagnóstico de Automação, Plataforma i9 (CRM) & Sugestão de RPA Transnet Web · Expresso Planalto." />
   <meta property="og:title" content="Expresso Planalto — Diagnóstico de Automação & Evolução da Plataforma i9 (CRM)" />
-  <meta property="og:description" content="Apresentação executiva interativa (17 slides) com protótipos funcionais, Fluxo RPA Transnet Web e Automação CCO (Daniel)." />
+  <meta property="og:description" content="Apresentação executiva interativa (19 slides) com todos os gestores (Simoni, Gabi, Letícia, Tiago e Daniel), protótipos funcionais, RPA Transnet Web e Automação CCO." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,27 +74,25 @@
         </div>
       </button>
 
-      <!-- Direct Presentation Shortcuts organized by Day & Integration Manager -->
+      <!-- Direct Presentation Shortcuts organized chronologically by Day & Integration Manager -->
       <nav class="flex flex-wrap items-center justify-center gap-1 py-0.5">
         <a href="index.html" class="px-2 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Caderno</a>
-        <a href="previa-tratativas.html" class="px-2 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-bold transition">📋 Tratativas</a>
-        <a href="prototipo-cco-escala.html" class="px-2 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold transition">🚌 Protótipo CCO</a>
-        <a href="plano-rpa-atestados.html" class="px-2 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold transition">🤖 Projeto RPA</a>
         <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Capa</button>
-        <button data-nav="melhorias" onclick="goTo(2)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Por Dia</button>
-        <button data-nav="folha" onclick="goTo(4)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">21/12 Simoni</button>
-        <button data-nav="atestados" onclick="goTo(6)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22/12 Gabi</button>
-        <button data-nav="rpa" onclick="goTo(9)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold border transition">Slide RPA</button>
-        <button data-nav="disc" onclick="goTo(11)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Disciplinar</button>
-        <button data-nav="cco" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold transition">29/12 Daniel</button>
-        <button data-nav="arq" onclick="goTo(15)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Arquitetura</button>
-        <button data-nav="plano" onclick="goTo(16)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Plano</button>
+        <button data-nav="resumo" onclick="goTo(2)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Resumo</button>
+        <button data-nav="agenda" onclick="goTo(3)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Agenda</button>
+        <button data-nav="simoni" onclick="goTo(4)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">21/12 Simoni</button>
+        <button data-nav="gabi" onclick="goTo(6)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22/12 Gabi</button>
+        <button data-nav="leticia" onclick="goTo(14)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">22–23/12 Letícia</button>
+        <button data-nav="tiago" onclick="goTo(15)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">24/12 Tiago</button>
+        <button data-nav="daniel" onclick="goTo(16)" class="nav-pill px-2 py-1 rounded-lg text-xs font-bold transition">28–29/12 Daniel</button>
+        <button data-nav="arq" onclick="goTo(17)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Arquitetura</button>
+        <button data-nav="plano" onclick="goTo(18)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Plano</button>
       </nav>
 
       <!-- Clean Prev/Next + Index -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openIndex()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-mono font-bold text-blue-600 transition" title="Ver todos os 17 slides">
-          <span id="topCounter">01/17</span>
+        <button onclick="openIndex()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-mono font-bold text-blue-600 transition" title="Ver todos os 19 slides">
+          <span id="topCounter">01/19</span>
         </button>
         <button id="btnPrev" onclick="prev()" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-35 flex items-center justify-center transition" title="Anterior (←)">
           <svg class="w-4 h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
@@ -116,7 +114,7 @@
     <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-6">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
         <div>
-          <h2 class="text-base font-extrabold text-slate-900">Índice da Apresentação (17 Slides)</h2>
+          <h2 class="text-base font-extrabold text-slate-900">Índice da Apresentação (19 Slides — Ordem Cronológica por Gestor)</h2>
           <p class="text-xs text-slate-500">Clique em qualquer slide para ir direto · Use ← e → no teclado</p>
         </div>
         <button onclick="closeIndex()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Fechar</button>
@@ -154,10 +152,12 @@ const SLIDES = [
   { id: 11, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Advertências e Suspensões: Fluxo de Aprovação (Gabi)' },
   { id: 12, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Protótipo Lançamento Foto Obrigatória & Aprovação (Gabi)' },
   { id: 13, sec: '22/12 · Disciplinar (Gabi)', title: '22/12 · Painel Gerencial de Advertências & Suspensões (Gabi)' },
-  { id: 14, sec: '28–29/12 · CCO (Daniel)', title: '28–29/12 · CCO (Daniel): Escala & Frota D-1 no i9 → Transnet + GoSystem' },
-  { id: 15, sec: 'Arquitetura Alvo', title: 'Arquitetura Alvo: i9 (CRM Evoluído) + Transnet & GoSystem' },
-  { id: 16, sec: 'Plano de Ação', title: 'Priorização Executiva das 9 Melhorias + 1 Análise' },
-  { id: 17, sec: '08/01 · Encerramento', title: 'Próximos Passos até a Entrega Final em 08/01 (Guilherme Máximo)' },
+  { id: 14, sec: '22–23/12 · Financeiro (Letícia)', title: '22–23/12 · Caixa, Conciliações (F1) & DRE/RGI Estável (Letícia)' },
+  { id: 15, sec: '24/12 · Tratativas (Tiago)', title: '24/12 · Tratativas Operacionais: 5 Dores & 4 Melhorias T1–T4 (Tiago)' },
+  { id: 16, sec: '28–29/12 · CCO (Daniel)', title: '28–29/12 · CCO (Daniel): Escala & Frota D-1 no i9 → Transnet + GoSystem' },
+  { id: 17, sec: 'Arquitetura Alvo', title: 'Arquitetura Alvo: i9 (CRM Evoluído) + Transnet & GoSystem' },
+  { id: 18, sec: 'Plano de Ação', title: 'Priorização Executiva das 9 Melhorias + 1 Análise' },
+  { id: 19, sec: '08/01 · Encerramento', title: 'Próximos Passos até a Entrega Final em 08/01 (Guilherme Máximo)' },
 ];
 
 const S = {
@@ -305,21 +305,21 @@ function s1() {
             <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-teal-300 mt-1">Evolução da Plataforma i9 (CRM)</span>
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-            Plano de ação visual e desenho funcional das melhorias em <strong class="text-white">Adm-Fin, DP &amp; Operação (Tratativas)</strong> — evoluindo a <strong class="text-white">Plataforma i9</strong> integrada ao <strong class="text-white">Transnet (ERP Central)</strong> com sugestão de <strong class="text-cyan-300">RPA e IA de Processos</strong>.
+            Plano de ação visual e desenho funcional das melhorias mapeadas em <strong class="text-white">Adm-Fin, DP, Financeiro, Tratativas &amp; CCO</strong> — evoluindo a <strong class="text-white">Plataforma i9</strong> integrada ao <strong class="text-white">Transnet</strong> e ao <strong class="text-white">GoSystem</strong> com <strong class="text-cyan-300">RPA e IA de Processos</strong>.
           </p>
 
           <div class="grid grid-cols-3 gap-3 pt-2">
             <button onclick="goTo(2)" class="text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 transition">
-              <div class="text-2xl font-black text-sky-400">08</div>
-              <div class="text-xs text-slate-200 font-semibold mt-0.5">Melhorias mapeadas →</div>
+              <div class="text-2xl font-black text-sky-400">09</div>
+              <div class="text-xs text-slate-200 font-semibold mt-0.5">Melhorias + 1 Análise →</div>
             </button>
-            <button onclick="goTo(7)" class="text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 transition">
-              <div class="text-2xl font-black text-teal-300">Zero</div>
-              <div class="text-xs text-slate-200 font-semibold mt-0.5">Planilhas paralelas →</div>
+            <button onclick="goTo(3)" class="text-left p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 transition">
+              <div class="text-2xl font-black text-teal-300">05</div>
+              <div class="text-xs text-slate-200 font-semibold mt-0.5">Gestores mapeados →</div>
             </button>
-            <button onclick="goTo(9)" class="text-left p-3.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/50 transition">
-              <div class="text-2xl font-black text-cyan-300">RPA</div>
-              <div class="text-xs text-white font-semibold mt-0.5">Sugestão Transnet Web →</div>
+            <button onclick="goTo(16)" class="text-left p-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 transition">
+              <div class="text-2xl font-black text-emerald-300">Zero</div>
+              <div class="text-xs text-white font-semibold mt-0.5">Excel &amp; 2× digitação →</div>
             </button>
           </div>
         </div>
@@ -330,63 +330,56 @@ function s1() {
             <svg viewBox="0 0 400 300" class="w-full h-full">
               <circle cx="200" cy="150" r="120" fill="rgba(37,99,235,0.12)" stroke="rgba(148,163,184,0.22)" stroke-dasharray="4 4" />
               <circle cx="200" cy="150" r="78" fill="none" stroke="rgba(56,189,248,0.35)" />
-              <line x1="200" y1="150" x2="88" y2="78" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.7" />
-              <line x1="200" y1="150" x2="312" y2="78" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7" />
-              <line x1="200" y1="150" x2="88" y2="222" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.7" />
-              <line x1="200" y1="150" x2="312" y2="222" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="200" y1="150" x2="84" y2="70" stroke="#60a5fa" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="200" y1="150" x2="316" y2="70" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="200" y1="150" x2="84" y2="230" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="200" y1="150" x2="316" y2="230" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="200" y1="150" x2="200" y2="28" stroke="#34d399" stroke-width="2" stroke-opacity="0.8" />
               <circle cx="200" cy="150" r="46" fill="#071933" stroke="#2dd4bf" stroke-width="2.5" />
               <text x="200" y="146" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">i9</text>
               <text x="200" y="164" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">CRM EVOLUÍDO</text>
             </svg>
-            <button onclick="goTo(5)" class="absolute top-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/50 text-sky-100 text-xs font-bold hover:scale-105 transition">Folha PDF×CSV</button>
-            <button onclick="goTo(9)" class="absolute top-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/60 text-amber-100 text-xs font-bold hover:scale-105 transition">Atestados · RPA</button>
-            <button onclick="goTo(11)" class="absolute bottom-[15%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-teal-400/50 text-teal-100 text-xs font-bold hover:scale-105 transition">Advertências · BI</button>
-            <button onclick="goTo(2)" class="absolute bottom-[15%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/60 text-cyan-100 text-xs font-bold hover:scale-105 transition">Tratativas · IA</button>
+            <button onclick="goTo(16)" class="absolute top-0 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-emerald-950/95 border border-emerald-400/70 text-emerald-200 text-xs font-extrabold hover:scale-105 transition whitespace-nowrap">CCO · Daniel (2 ERPs)</button>
+            <button onclick="goTo(5)" class="absolute top-[20%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/50 text-sky-100 text-xs font-bold hover:scale-105 transition">Folha · Simoni</button>
+            <button onclick="goTo(9)" class="absolute top-[20%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-400/60 text-amber-100 text-xs font-bold hover:scale-105 transition">Atestados · Gabi</button>
+            <button onclick="goTo(14)" class="absolute bottom-[12%] left-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-teal-400/50 text-teal-100 text-xs font-bold hover:scale-105 transition">Caixa · Letícia</button>
+            <button onclick="goTo(15)" class="absolute bottom-[12%] right-0 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-400/60 text-cyan-100 text-xs font-bold hover:scale-105 transition">Tratativas · Tiago</button>
           </div>
-          <p class="text-center text-xs text-slate-400 mt-1">Clique em qualquer módulo ou avance para iniciar</p>
+          <p class="text-center text-xs text-slate-400 mt-1">Clique em qualquer gestor acima ou avance para navegar</p>
         </div>
       </div>
 
-      <!-- Clean 1-Line Executive Spotlight: RPA Atestados -->
-      <div class="mt-6 p-4 rounded-2xl bg-white/5 border border-cyan-400/35 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">🤖 Projeto Destaque · Proposta de Automação (Zero Excel)</div>
-          <div class="text-xs sm:text-sm font-bold text-white leading-snug">
-            RPA de Atestados Médicos:
-            <span class="text-sky-300">Grupo WhatsApp</span> → <span class="text-cyan-200">IA lê 6 campos</span> → <span class="text-amber-300">Aprovação no i9</span> → <span class="text-teal-300">Robô lança no Prontuário Transnet</span>
+      <!-- Compact 3-Column Strip: 3 Interactive Prototypes Ready to Demo -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-indigo-400/40 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-indigo-300">🤖 22/12 · Gabi (M3)</div>
+            <div class="font-bold text-white mt-0.5">RPA Atestados (WhatsApp → i9 → Transnet)</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="goTo(9)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">Slide 9</button>
+            <a href="plano-rpa-atestados.html#exemplos" class="px-2.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold transition">Testar Telas ↗</a>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button onclick="goTo(9)" class="px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition">Ver Fluxo (Slide 9) →</button>
-          <a href="plano-rpa-atestados.html#exemplos" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">Testar Telas Reais ↗</a>
-        </div>
-      </div>
-
-      <!-- Clean 1-Line Executive Spotlight: Automação CCO (Daniel 29/12) -->
-      <div class="mt-3 p-4 rounded-2xl bg-emerald-400/10 border border-emerald-400/35 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">🚌 Novo · Automação CCO / Operações (Daniel · 29/12 · C1)</div>
-          <div class="text-xs sm:text-sm font-bold text-white leading-snug">
-            Escala, Turno &amp; Frota Disponível:
-            <span class="text-emerald-200">Manutenção D-1 no i9</span> → <span class="text-sky-200">Escala Automática (Zero Excel)</span> → <span class="text-amber-300">Aceite Daniel</span> → <span class="text-teal-300">Envio Auto Transnet + GoSystem</span>
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-sky-400/40 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-sky-300">📋 24/12 · Tiago (T1–T4)</div>
+            <div class="font-bold text-white mt-0.5">Tratativas: Reports, Transnet, Rotas &amp; IA POPs</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="goTo(15)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">Slide 15</button>
+            <a href="previa-tratativas.html" class="px-2.5 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-white font-extrabold transition">Abrir Protótipos ↗</a>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button onclick="goTo(14)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">Ver Slide CCO (14) →</button>
-          <a href="prototipo-cco-escala.html" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-emerald-300/40 text-white text-xs font-extrabold transition">Abrir Protótipo CCO ↗</a>
-        </div>
-      </div>
-
-      <!-- Clean 1-Line Executive Spotlight: Tratativas Operacionais (Tiago 24/12) -->
-      <div class="mt-3 p-4 rounded-2xl bg-blue-400/10 border border-blue-400/35 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300">📋 Protótipos Interativos · Tratativas Operacionais (Tiago · 24/12 · T1–T4)</div>
-          <div class="text-xs sm:text-sm font-bold text-white leading-snug">
-            Report Hora a Hora &amp; Top 20 + <span class="text-sky-200">Chamado Único i9 → Transnet</span> + <span class="text-amber-300">Guia de Rotas</span> + <span class="text-teal-300">IA de Processos (POPs)</span>
+        <div class="p-3.5 rounded-2xl bg-emerald-400/10 border border-emerald-400/50 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-300">🚌 28–29/12 · Daniel (C1 · Novo)</div>
+            <div class="font-bold text-white mt-0.5">CCO Escala &amp; Frota D-1 → Transnet + GoSystem</div>
           </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a href="previa-tratativas.html" class="px-3.5 py-2 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold transition">Abrir Protótipos Tratativas ↗</a>
+          <div class="flex gap-1.5">
+            <button onclick="goTo(16)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">Slide 16</button>
+            <a href="prototipo-cco-escala.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold transition">Abrir Protótipo ↗</a>
+          </div>
         </div>
       </div>
 
@@ -485,7 +478,10 @@ function s2() {
       <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-300 mb-5 space-y-2 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-extrabold text-amber-950">📅 22/12 TARDE &amp; 23/12 MANHÃ · Caixa, Conciliações, DRE e RGI Financeiro (Letícia) · F1</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold">⚠ 1 DIA P/ APROFUNDAR</span>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold">⚠ 1 DIA P/ APROFUNDAR</span>
+            <button onclick="goTo(14)" class="px-3 py-1 rounded-lg bg-[#0b2244] text-white text-[11px] font-bold hover:bg-blue-800 transition">Ver Slide Letícia (14) →</button>
+          </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
           <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-700"><strong class="text-red-700">✕ Hoje (Ponto de Atenção F1):</strong> Caixa, DRE e RGI estão <strong>operacionais e ativos</strong>, porém no fechamento da <strong>conciliação diária</strong> ainda se digita manualmente <strong>nome do motorista, dia e valor do dia</strong>.</div>
@@ -497,7 +493,10 @@ function s2() {
       <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-300 mb-5 space-y-3 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-extrabold text-blue-950">📅 24/12 MANHÃ · Tratativas Operacionais (Tiago) — 4 Sugestões (T1 a T4)</span>
-          <a href="previa-tratativas.html" target="_blank" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 transition">Abrir Protótipos Interativos de Tratativas ↗</a>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="goTo(15)" class="px-3 py-1 rounded-lg bg-[#0b2244] text-white text-[11px] font-bold hover:bg-blue-800 transition">Ver Slide Tiago (15) →</button>
+            <a href="previa-tratativas.html" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold hover:bg-blue-700 transition">📋 Abrir Protótipos Tratativas ↗</a>
+          </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${tratCards.map(t => `
@@ -518,7 +517,7 @@ function s2() {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-extrabold text-emerald-950">📅 28–29/12 · CCO — Cittati, Operações &amp; Indicadores (Daniel) · C1</span>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="goTo(14)" class="px-3 py-1 rounded-lg bg-[#0b2244] text-white text-[11px] font-bold hover:bg-blue-800 transition">Ver Slide CCO (14) →</button>
+            <button onclick="goTo(16)" class="px-3 py-1 rounded-lg bg-[#0b2244] text-white text-[11px] font-bold hover:bg-blue-800 transition">Ver Slide Daniel (16) →</button>
             <a href="prototipo-cco-escala.html" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 transition">🚌 Abrir Protótipo CCO ↗</a>
             <a href="plano-cco-escala.html" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[11px] font-bold hover:bg-emerald-50 transition">Plano CCO ↗</a>
           </div>
@@ -535,7 +534,7 @@ function s2() {
           <span class="px-2 py-0.5 rounded bg-cyan-400/20 text-cyan-300 font-extrabold mr-1.5">🤖 SUGESTÃO PRINCIPAL</span>
           Para automatizar os lançamentos de <strong>Atestados (M3)</strong>, <strong>Tratativas (T2)</strong> e <strong>Escala/Frota CCO (C1)</strong> no Transnet e GoSystem, unificamos a conferência no <strong>i9</strong> com aprovação humana e envio automático sem planilhas.
         </div>
-        <button onclick="goTo(14)" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold whitespace-nowrap transition shrink-0">Ver Fluxo CCO (Daniel) →</button>
+        <button onclick="goTo(16)" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold whitespace-nowrap transition shrink-0">Ver Fluxo CCO (Daniel) →</button>
       </div>
       ${slideFooter('Resumo Executivo — 9 Melhorias (M1–M4, T1–T4, C1) + 1 Ponto em Análise (F1)')}
     </section>
@@ -545,13 +544,13 @@ function s2() {
 /* ==================== SLIDE 3: CRONOGRAMA ==================== */
 function s3() {
   const days = [
-    { d: '21/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Folha — hora extra e adicionais (Simoni)', foot: '✓ Conciliador mapeado' },
-    { d: '22/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Ponto/i9 (Simoni/Gabi) ✓ · Tarde: Caixa e conciliações (Letícia) ✓', foot: '⚠ Conciliação diária: 1 dia p/ análise' },
-    { d: '23/12', cat: 'OP', badge: 'PARCIAL', bcls: 'bg-amber-500 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué · a consolidar)', foot: 'DRE/RGI operacional e ativo' },
-    { d: '24/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Tratativas (Tiago / Josué) ✓ · Tarde: Véspera', foot: '✓ 4 sugestões (T1–T4 + IA POPs)' },
+    { d: '21/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Folha — hora extra e adicionais (Simoni)', foot: '✓ M1 Conciliador (Slide 4 →)', go: 4 },
+    { d: '22/12', cat: 'ADM', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Ponto/i9 (Gabi) ✓ · Tarde: Caixa (Letícia) ✓', foot: '✓ M2–M4 + F1 (Slide 6 →)', go: 6 },
+    { d: '23/12', cat: 'OP', badge: 'PARCIAL', bcls: 'bg-amber-500 text-white', txt: 'Manhã: DRE/RGI (Letícia) ✓ · Tarde: Escala (Josué · a consolidar)', foot: '✓ Financeiro estável (Slide 14 →)', go: 14 },
+    { d: '24/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Manhã: Tratativas (Tiago / Josué) ✓ · Tarde: Véspera', foot: '✓ T1–T4 + IA POPs (Slide 15 →)', go: 15 },
     { d: '25/12', cat: 'FER', txt: 'NATAL · Feriado' },
-    { d: '28/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Integral: CCO — Cittati e operação (Daniel) ✓', foot: '✓ Fluxo Frota D-1 × Escala mapeado' },
-    { d: '29/12', cat: 'OP', badge: 'HOJE', bcls: 'bg-blue-600 text-white', txt: 'Manhã: CCO indicadores (Daniel) ✓ · Tarde: Rituais (Larissa / Guilherme)', foot: '✓ C1 (i9 → Transnet + GoSystem)' },
+    { d: '28/12', cat: 'OP', badge: 'CONCLUÍDO', bcls: 'bg-emerald-600 text-white', txt: 'Integral: CCO — Cittati e operação (Daniel) ✓', foot: '✓ Frota D-1 × Escala (Slide 16 →)', go: 16 },
+    { d: '29/12', cat: 'OP', badge: 'HOJE', bcls: 'bg-blue-600 text-white', txt: 'Manhã: CCO indicadores (Daniel) ✓ · Tarde: Rituais (Larissa / Guilherme)', foot: '✓ C1 i9 → 2 ERPs (Slide 16 →)', go: 16 },
     { d: '30/12', cat: 'TEL', txt: 'Telemetria — equipamento (G. Siqueira) e instrutores (Fabiano/Helio)' },
     { d: '31/12', cat: 'SESMT', txt: 'Manhã: SESMT (Adriana) · Tarde: Véspera' },
     { d: '01/01', cat: 'FER', txt: 'ANO NOVO · Feriado' },
@@ -582,7 +581,7 @@ function s3() {
           ${days.map(x => {
             const dim = S.calFilter !== 'TODOS' && x.cat !== S.calFilter;
             return `
-              <div class="p-3 rounded-xl border border-l-4 ${borderMap[x.cat]} ${x.dark ? 'bg-[#0b2244] text-white border-[#0b2244]' : x.cat==='FER' ? 'bg-slate-50 text-slate-400 border-dashed border-slate-200' : 'bg-white border-slate-200'} min-h-[104px] flex flex-col justify-between transition ${dim ? 'opacity-25' : ''}">
+              <div ${x.go ? `onclick="goTo(${x.go})"` : ''} class="p-3 rounded-xl border border-l-4 ${borderMap[x.cat]} ${x.dark ? 'bg-[#0b2244] text-white border-[#0b2244]' : x.cat==='FER' ? 'bg-slate-50 text-slate-400 border-dashed border-slate-200' : 'bg-white border-slate-200'} ${x.go ? 'cursor-pointer hover:shadow-md hover:border-blue-400' : ''} min-h-[104px] flex flex-col justify-between transition ${dim ? 'opacity-25' : ''}">
                 <div>
                   <div class="flex items-center justify-between gap-1 mb-1">
                     <span class="text-sm font-black">${x.d}</span>
@@ -1192,8 +1191,106 @@ function s13() {
   `;
 }
 
-/* ==================== SLIDE 14: 28-29/12 CCO (DANIEL) — C1 ==================== */
+/* ==================== SLIDE 14: 22-23/12 FINANCEIRO (LETÍCIA) — F1 & DRE/RGI ==================== */
 function s14() {
+  return `
+    <section class="deck-card rounded-3xl p-6 sm:p-8 space-y-5">
+      ${slideHeader('22–23/12 · LETÍCIA (FINANCEIRO — CAIXA, CONCILIAÇÕES, DRE & RGI)', 'Diagnóstico Financeiro: DRE/RGI Estável & Aprofundamento na Conciliação Diária (F1)', '1 Dia p/ Aprofundamento')}
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <!-- F1: Ponto de Atenção -->
+        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-300 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-amber-950">⚠ 22/12 Tarde · Caixa e Conciliações (F1)</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10.5px]">PONTO DE ATENÇÃO</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-200 text-slate-700 leading-relaxed">
+            <strong class="text-red-700">✕ Cenário Atual:</strong> No geral a área está operacional e ativa, porém no <strong>fechamento da conciliação diária</strong> a equipe ainda digita manualmente <strong>nome do motorista, dia e valor do dia</strong>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-emerald-200 text-slate-800 leading-relaxed">
+            <strong class="text-emerald-700">→ Próximo Passo Proposto:</strong> Reservar <strong>1 dia dedicado</strong> acompanhando na prática a rotina manual com a Letícia para mapear a origem exata dos dados e propor automação eliminando essa digitação.
+          </div>
+        </div>
+
+        <!-- DRE / RGI: Estável -->
+        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-emerald-950">✓ 23/12 Manhã · DRE e RGI Financeiro (OK)</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10.5px]">OPERACIONAL &amp; ESTÁVEL</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-emerald-100 text-slate-700 leading-relaxed">
+            <strong>Status Identificado:</strong> Rotinas de DRE e RGI Financeiro encontrando-se operacionais, ativas e sem bloqueios críticos imediatos nesta etapa da imersão.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-slate-200 text-slate-700 leading-relaxed">
+            <strong>Direcionamento Executivo:</strong> Manter o processo estável e concentrar o esforço de automação financeira no ponto de maior retrabalho diário (<strong>F1 · Conciliação Diária</strong>).
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><strong class="text-blue-700">ETAPA 1 · Imersão Prática (1 Dia)</strong><p class="text-slate-600 mt-1">Acompanhar o fechamento diário real junto à equipe da Letícia para capturar arquivos e telas exatas.</p></div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><strong class="text-blue-700">ETAPA 2 · Mapeamento da Origem</strong><p class="text-slate-600 mt-1">Identificar de onde vêm motorista, dia e valor (bilhetagem, extrato ou Transnet) para eliminar digitação manual.</p></div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><strong class="text-blue-700">ETAPA 3 · Proposta no Master Plan</strong><p class="text-slate-600 mt-1">Incorporar a automação validada ao plano final de 08/01 com ganho diário mensurado.</p></div>
+      </div>
+      ${slideFooter('Frente Financeiro — Letícia (22–23/12 · Caixa/Conciliações e DRE/RGI)')}
+    </section>
+  `;
+}
+
+/* ==================== SLIDE 15: 24/12 TRATATIVAS (TIAGO) — T1 A T4 ==================== */
+function s15() {
+  const trat = [
+    {
+      code: 'T1', title: 'Report Automático Hora a Hora & Top 20', badge: 'P1 · Zero Excel',
+      hoje: 'Montagem manual em Excel e envio manual a cada hora + Top 20 diário no grupo da Manutenção.',
+      como: 'i9 consolida as ocorrências e dispara automaticamente o report hora a hora e o Top 20 no grupo.'
+    },
+    {
+      code: 'T2', title: 'Fluxo Único i9 + Manutenção + Botão Transnet', badge: '🤖 RPA · 3× → 1×',
+      hoje: 'Incidente circula no WhatsApp e é digitado 3 vezes (Excel → i9 → Transnet).',
+      como: 'Registro único no i9 com parecer técnico da Manutenção no mesmo chamado + botão "Enviar ao Transnet".'
+    },
+    {
+      code: 'T3', title: 'Guia de Rotas & Pontos de Parada Ilimitados', badge: 'P2 · 2 Opções',
+      hoje: 'Google Maps limita a 10 paradas e não exibe pontos oficiais de ônibus — motorista pergunta aos passageiros.',
+      como: 'App do Motorista no i9 (PWA sem limite de paradas) OU ferramenta pronta (Cittati ICS / OsmAnd GPX / GTFS).'
+    },
+    {
+      code: 'T4', title: 'Biblioteca Viva de Processos (POPs) + IA', badge: 'Estrutural · IA',
+      hoje: 'Regras e fluxos ficam apenas na cabeça das pessoas, gerando dependência e dificultando treinamentos.',
+      como: 'POPs oficiais no i9 + Assistente de IA consultiva que responde dúvidas citando o procedimento oficial.'
+    },
+  ];
+  return `
+    <section class="deck-card rounded-3xl p-6 sm:p-8 space-y-5">
+      ${slideHeader('24/12 · TIAGO / JOSUÉ (TRATATIVAS OPERACIONAIS) · T1 A T4', 'Tratativas Operacionais: 5 Dores Mapeadas → 4 Frentes de Automação & IA', '4 Protótipos Prontos')}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+        ${trat.map(t => `
+          <div class="p-4 rounded-2xl bg-slate-50/70 border border-blue-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sm text-slate-900"><span class="font-mono text-blue-700 mr-1">${t.code}</span> · ${t.title}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[10.5px] font-bold shrink-0">${t.badge}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-100 text-slate-700"><strong class="text-red-700">✕ Hoje:</strong> ${t.hoje}</div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 text-slate-800"><strong class="text-emerald-700">✓ Como ficará:</strong> ${t.como}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#0b2244] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-sky-300">📋 Protótipos Interativos Disponíveis:</strong> Simule ao vivo o disparo do Report Hora a Hora (T1), o Chamado Integrado com Botão Transnet (T2), o comparativo de Rotas (T3) e o Chat com a IA de Processos (T4).
+        </div>
+        <a href="previa-tratativas.html" class="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold whitespace-nowrap transition shrink-0">📋 Abrir Protótipos Tratativas ↗</a>
+      </div>
+      ${slideFooter('Frente Tratativas — Tiago / Josué (24/12 · T1 a T4)')}
+    </section>
+  `;
+}
+
+/* ==================== SLIDE 16: 28-29/12 CCO (DANIEL) — C1 ==================== */
+function s16() {
   const conflito = S.ccoCarro === '4127';
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8 space-y-5">
@@ -1282,8 +1379,8 @@ function s14() {
   `;
 }
 
-/* ==================== SLIDE 15: ARQUITETURA ALVO ==================== */
-function s15() {
+/* ==================== SLIDE 17: ARQUITETURA ALVO ==================== */
+function s17() {
   return `
     <section class="deck-card rounded-3xl p-6 sm:p-8">
       ${slideHeader('VISÃO SISTÊMICA', 'Arquitetura Alvo: i9 (CRM Evoluído) Integrado ao Transnet & GoSystem', 'Escalável para Novas Áreas')}
@@ -1332,8 +1429,8 @@ function s15() {
   `;
 }
 
-/* ==================== SLIDE 16: PRIORIZAÇÃO ==================== */
-function s16() {
+/* ==================== SLIDE 18: PRIORIZAÇÃO ==================== */
+function s18() {
   const items = [
     ['M1', 'Conciliador de Folha (PDF × CSV)', '21/12 · Simoni', 'Cruza PDF e CSV em < 5s e aponta exatamente os eventos divergentes.', 'P1 · QUICK WIN', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
     ['M2', 'Base Unificada no i9 (100% do Quadro)', '22/12 · Gabi / TI', 'Incluir Equipe Interna (Adm/Manutenção) junto aos Motoristas no i9.', 'P1 · FUNDAÇÃO', 'bg-blue-50 text-blue-700 border-blue-200'],
@@ -1369,8 +1466,8 @@ function s16() {
   `;
 }
 
-/* ==================== SLIDE 17: ENCERRAMENTO (AZUL MARINHO ESCURO) ==================== */
-function s17() {
+/* ==================== SLIDE 19: ENCERRAMENTO (AZUL MARINHO ESCURO) ==================== */
+function s19() {
   return `
     <section class="navy-slide rounded-3xl p-6 sm:p-10 shadow-xl space-y-6">
       <div class="flex flex-wrap justify-between items-start gap-3">
@@ -1422,7 +1519,7 @@ function s17() {
   `;
 }
 
-const VIEWS = { 1:s1, 2:s2, 3:s3, 4:s4, 5:s5, 6:s6, 7:s7, 8:s8, 9:s9, 10:s10, 11:s11, 12:s12, 13:s13, 14:s14, 15:s15, 16:s16, 17:s17 };
+const VIEWS = { 1:s1, 2:s2, 3:s3, 4:s4, 5:s5, 6:s6, 7:s7, 8:s8, 9:s9, 10:s10, 11:s11, 12:s12, 13:s13, 14:s14, 15:s15, 16:s16, 17:s17, 18:s18, 19:s19 };
 
 function render() {
   const m = SLIDES[S.slide - 1];
@@ -1433,23 +1530,20 @@ function render() {
   document.getElementById('btnNext').disabled = S.slide >= SLIDES.length;
 
   const activeNav = S.slide === 1 ? 'capa'
-    : (S.slide === 2 || S.slide === 3) ? 'melhorias'
-    : (S.slide === 4 || S.slide === 5) ? 'folha'
-    : (S.slide === 6 || S.slide === 7 || S.slide === 8 || S.slide === 10) ? 'atestados'
-    : S.slide === 9 ? 'rpa'
-    : (S.slide >= 11 && S.slide <= 13) ? 'disc'
-    : S.slide === 14 ? 'cco'
-    : S.slide === 15 ? 'arq'
+    : S.slide === 2 ? 'resumo'
+    : S.slide === 3 ? 'agenda'
+    : (S.slide === 4 || S.slide === 5) ? 'simoni'
+    : (S.slide >= 6 && S.slide <= 13) ? 'gabi'
+    : S.slide === 14 ? 'leticia'
+    : S.slide === 15 ? 'tiago'
+    : S.slide === 16 ? 'daniel'
+    : S.slide === 17 ? 'arq'
     : 'plano';
 
   document.querySelectorAll('.nav-pill').forEach(btn => {
     const key = btn.dataset.nav;
     const isAct = key === activeNav;
-    if (key === 'rpa') {
-      btn.className = isAct
-        ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition'
-        : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition';
-    } else if (key === 'cco') {
+    if (key === 'daniel') {
       btn.className = isAct
         ? 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-600 text-white shadow-sm transition'
         : 'nav-pill px-2 py-1 rounded-lg text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition';
@@ -1462,6 +1556,21 @@ function render() {
 
   document.getElementById('stage').innerHTML = `<div class="slide-enter">${VIEWS[S.slide]()}</div>`;
 }
+
+function syncFromHash() {
+  const h = window.location.hash.match(/^#slide-(\d+)$/);
+  if (h) {
+    const n = parseInt(h[1], 10);
+    if (n >= 1 && n <= SLIDES.length && n !== S.slide) {
+      S.slide = n;
+      render();
+      return true;
+    }
+  }
+  return false;
+}
+
+window.addEventListener('hashchange', syncFromHash);
 
 (function init() {
   const h = window.location.hash.match(/^#slide-(\d+)$/);
