@@ -77,6 +77,7 @@
       <!-- Direct Presentation Shortcuts organized by Day & Integration Manager -->
       <nav class="flex flex-wrap items-center justify-center gap-1 py-0.5">
         <a href="index.html" class="px-2 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">← Caderno</a>
+        <a href="previa-tratativas.html" class="px-2 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-bold transition">📋 Tratativas</a>
         <a href="prototipo-cco-escala.html" class="px-2 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold transition">🚌 Protótipo CCO</a>
         <a href="plano-rpa-atestados.html" class="px-2 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold transition">🤖 Projeto RPA</a>
         <button data-nav="capa" onclick="goTo(1)" class="nav-pill px-2 py-1 rounded-lg text-xs font-semibold transition">Capa</button>
@@ -373,6 +374,19 @@ function s1() {
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button onclick="goTo(14)" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">Ver Slide CCO (14) →</button>
           <a href="prototipo-cco-escala.html" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-emerald-300/40 text-white text-xs font-extrabold transition">Abrir Protótipo CCO ↗</a>
+        </div>
+      </div>
+
+      <!-- Clean 1-Line Executive Spotlight: Tratativas Operacionais (Tiago 24/12) -->
+      <div class="mt-3 p-4 rounded-2xl bg-blue-400/10 border border-blue-400/35 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300">📋 Protótipos Interativos · Tratativas Operacionais (Tiago · 24/12 · T1–T4)</div>
+          <div class="text-xs sm:text-sm font-bold text-white leading-snug">
+            Report Hora a Hora &amp; Top 20 + <span class="text-sky-200">Chamado Único i9 → Transnet</span> + <span class="text-amber-300">Guia de Rotas</span> + <span class="text-teal-300">IA de Processos (POPs)</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="previa-tratativas.html" class="px-3.5 py-2 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold transition">Abrir Protótipos Tratativas ↗</a>
         </div>
       </div>
 
@@ -1397,7 +1411,12 @@ function s17() {
           <div><div class="text-slate-400 uppercase font-semibold">Responsável</div><div class="text-white font-bold">Antonio · Dados &amp; Processos</div></div>
           <div><div class="text-slate-400 uppercase font-semibold">Marco Final</div><div class="text-teal-300 font-bold">08/01/2027 · Conversa Final</div></div>
         </div>
-        <button onclick="goTo(1)" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition">↺ Voltar ao Início</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="previa-tratativas.html" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition">📋 Protótipos Tratativas ↗</a>
+          <a href="prototipo-cco-escala.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">🚌 Protótipo CCO ↗</a>
+          <a href="plano-rpa-atestados.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">🤖 Projeto RPA ↗</a>
+          <button onclick="goTo(1)" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition">↺ Voltar ao Início</button>
+        </div>
       </div>
     </section>
   `;
