@@ -75,13 +75,13 @@
         <div class="mt-4 pt-3.5 border-t border-slate-100">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="font-semibold text-slate-600">Progresso da Imersão</span>
-            <span class="font-bold text-slate-900">5 / 11 áreas</span>
+            <span class="font-bold text-slate-900">6 / 11 áreas</span>
           </div>
           <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="h-full bg-[#0b2244] rounded-full" style="width: 45%"></div>
+            <div class="h-full bg-[#0b2244] rounded-full" style="width: 55%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
-            <span>8 melhorias · 1 em análise</span>
+            <span>9 melhorias · 1 em análise</span>
             <span>Entrega: 08/01</span>
           </div>
         </div>
@@ -92,8 +92,9 @@
 
       <!-- Sidebar Footer -->
       <div class="px-5 py-3.5 border-t border-slate-100 text-[11px] text-slate-500 space-y-2 bg-slate-50/60">
+        <a href="prototipo-cco-escala.html" class="block w-full text-center py-2 px-3 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 font-bold text-emerald-800 transition">🚌 Protótipo CCO · Daniel ↗</a>
         <a href="plano-rpa-atestados.html" class="block w-full text-center py-2 px-3 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 font-bold text-indigo-800 transition">🤖 Projeto RPA Atestados ↗</a>
-        <a href="slides.html" class="block w-full text-center py-2 px-3 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 font-bold text-slate-700 transition">Abrir em Modo Slides (16) ↗</a>
+        <a href="slides.html" class="block w-full text-center py-2 px-3 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 font-bold text-slate-700 transition">Abrir em Modo Slides (17) ↗</a>
         <div class="space-y-1 pt-1">
           <div class="flex justify-between"><span>Analista:</span><strong class="text-slate-700">Antonio</strong></div>
           <div class="flex justify-between"><span>Diretoria:</span><strong class="text-slate-700">Guilherme Máximo</strong></div>
@@ -343,10 +344,30 @@ const AREAS = [
     date: '28 e 29/12',
     period: 'Integral / Manhã e Tarde',
     macro: 'Operação / CCO',
-    title: 'CCO (Cittati & Indicadores) e Rituais',
-    gestor: 'Daniel · Larissa / Guilherme Máximo',
-    status: 'next',
-    scope: 'Imersão no CCO (Cittati — incluindo verificação do ICS Motorista para rotas/paradas —, operação e indicadores) e acompanhamento dos rituais de gestão de Pessoal e Combustível.',
+    title: 'CCO (Cittati, Operações & Indicadores)',
+    gestor: 'Daniel · (Tarde 29/12: Larissa / Guilherme)',
+    status: 'done',
+    summary: 'Mapeado fluxo crítico de disponibilidade de frota (Manutenção D-1) e controle de escala: hoje depende de print do i9 no WhatsApp, Excel manual e dupla redigitação no GoSystem e Transnet.',
+    notes: [
+      'A Manutenção já trabalha dentro do sistema i9, mas tira um print da tela contendo os ônibus disponíveis e o encerramento da manutenção do dia anterior (D-1) e envia em um grupo do WhatsApp.',
+      'Daniel consulta esse print no WhatsApp, baixa manualmente o relatório de escala e preenche uma planilha de controle em Excel cruzando escala, turno e veículos disponíveis.',
+      'Com essa planilha em mãos, realiza dupla redigitação manual: lança todas as informações no GoSystem e digita novamente no Transnet.',
+      'Agenda da tarde de 29/12 (Rituais de Pessoal e Combustível com Larissa / Guilherme Máximo) segue no cronograma para registro complementar.',
+    ],
+    suggestions: [
+      {
+        code: 'C1',
+        type: 'Automação i9 → Transnet + GoSystem',
+        isRpa: true,
+        priority: 'Prioridade 1 (Zero WhatsApp, Zero Excel e Zero Redigitação)',
+        title: 'Controle Automático de Escala, Turno & Frota no i9 → Envio Auto Transnet + GoSystem',
+        hoje: 'Recebe print do i9 no grupo do WhatsApp (ônibus disponíveis e encerramento D-1 da Manutenção), baixa relatório de escala, preenche controle manual em Excel e redigita tudo no GoSystem e no Transnet.',
+        proposta: 'Manutenção fecha disponibilidade e encerramento D-1 direto no i9 (fim do print/WhatsApp) → tela do Daniel já carrega automaticamente escala, turno e ônibus disponíveis (fim do Excel) com alerta de conflito de oficina → Daniel confere, dá o aceite e clica em Enviar → disparo automático para Transnet e GoSystem + Indicadores CCO em tempo real.',
+        ganho: 'Eliminação 100% do print no WhatsApp, do controle em Excel e da dupla digitação (GoSystem + Transnet), garantindo consistência entre os sistemas e indicadores de disponibilidade em tempo real.',
+        demo: 'cco_escala',
+        demoLabel: 'Simular Tela CCO (Aceite → 2 ERPs)',
+      },
+    ],
   },
   {
     id: '30-12-telemetria',
@@ -405,6 +426,8 @@ let demoTratStep = 1;
 let demoTratRotaTab = 'APP';
 let demoTratAiAns = 'Clique em uma pergunta abaixo ou digite sua dúvida para ver como a IA responde citando o POP oficial da área.';
 let demoTratAiSrc = 'Base Oficial · Tratativas';
+let demoCcoCarro = '4127';
+let demoCcoSent = false;
 
 function toggleMobileMenu() {
   const sb = document.getElementById('sidebar');
@@ -486,7 +509,7 @@ function renderOverview() {
       <!-- Clean Header -->
       <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-200">
         <div class="space-y-2 max-w-2xl">
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acompanhamento Executivo · Diretoria (Parcial 28/12)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acompanhamento Executivo · Diretoria (Parcial 29/12)</div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             Caderno de Imersão, Melhorias &amp; Automação
           </h1>
@@ -495,11 +518,14 @@ function renderOverview() {
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 no-print">
+          <a href="prototipo-cco-escala.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            🚌 Protótipo CCO · Daniel ↗
+          </a>
           <a href="plano-rpa-atestados.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
             🤖 Projeto RPA Atestados ↗
           </a>
           <a href="slides.html" class="px-3.5 py-2 rounded-xl bg-[#0b2244] hover:bg-blue-800 text-white text-xs font-semibold transition">
-            Modo Slides (16) ↗
+            Modo Slides (17) ↗
           </a>
           <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
             Exportar PDF
@@ -511,25 +537,25 @@ function renderOverview() {
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Áreas no Cronograma</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">5 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
-          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni, Gabi, Letícia (2) e Tiago</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">6 <span class="text-sm font-medium text-slate-400">de 11 concluídas</span></div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">Simoni, Gabi, Letícia (2), Tiago e Daniel</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Melhorias &amp; Pontos de Atenção</div>
-          <div class="text-2xl font-extrabold text-slate-900 mt-1">8 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
-          <div class="text-xs text-amber-700 font-medium mt-1">M1–M4 (Adm/DP) · T1–T4 (Tratativas) · F1 (Caixa)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">9 + 1 <span class="text-sm font-medium text-slate-400">em aprofundamento</span></div>
+          <div class="text-xs text-amber-700 font-medium mt-1">M1–M4 · T1–T4 · C1 (CCO) · F1 (Caixa)</div>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200">
           <div class="text-xs font-medium text-slate-500">Destaques Estratégicos</div>
-          <div class="text-2xl font-extrabold text-[#0b2244] mt-1">RPA + IA POPs</div>
-          <div class="text-xs text-blue-700 font-medium mt-1">RPA Transnet Web + IA de Processos no i9</div>
+          <div class="text-2xl font-extrabold text-[#0b2244] mt-1">i9 → 2 ERPs + IA</div>
+          <div class="text-xs text-blue-700 font-medium mt-1">RPA Transnet + GoSystem + IA de Processos</div>
         </div>
       </div>
 
       <!-- Summary List: Visual HOJE -> COMO FICARÁ -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">8 Melhorias + 1 Ponto em Análise (Como Está Hoje → Como Ficará)</h2>
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">9 Melhorias + 1 Ponto em Análise (Como Está Hoje → Como Ficará)</h2>
           <span class="text-xs text-slate-500">DRE/RGI (23/12 · Letícia) está <strong class="text-emerald-700">operacional e estável</strong></span>
         </div>
         <div class="space-y-3">
@@ -703,6 +729,14 @@ function renderAreaDetail(area) {
                     ${s.code === 'M3' ? `
                       <a href="plano-rpa-atestados.html" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
                         🤖 Abrir Plano + Exemplos RPA ↗
+                      </a>
+                    ` : ''}
+                    ${s.code === 'C1' ? `
+                      <a href="prototipo-cco-escala.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                        🚌 Abrir Protótipo CCO Completo ↗
+                      </a>
+                      <a href="plano-cco-escala.html" class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition">
+                        Plano Detalhado CCO ↗
                       </a>
                     ` : ''}
                   </div>
@@ -982,6 +1016,50 @@ function renderModalContent() {
           <div class="pt-2 border-t border-slate-200 text-blue-700 font-bold">📄 Fonte oficial: ${demoTratAiSrc}</div>
         </div>
         <div class="flex justify-end"><a href="previa-tratativas.html" target="_blank" class="text-blue-700 font-semibold hover:underline">Abrir chat livre completo ↗</a></div>
+      </div>
+    `;
+  } else if (currentDemo === 'cco_escala') {
+    ey.textContent = '28 e 29/12 · Daniel (CCO / Cittati) — Sugestão C1';
+    ti.textContent = 'Tela CCO no i9: Manutenção D-1 × Escala → Aceite → Transnet + GoSystem';
+    const conflito = demoCcoCarro === '4127';
+    bd.innerHTML = `
+      <div class="space-y-4 text-xs">
+        <p class="text-slate-600">A Manutenção fecha disponibilidade e encerramento D-1 direto no <strong>i9</strong> (zero print no WhatsApp) e a escala já chega cruzada (zero Excel). Resolva o conflito abaixo e acione o envio automático duplo:</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+              <tr><th class="py-2 px-3">Turno / Linha</th><th class="py-2 px-3">Status Manutenção (i9)</th><th class="py-2 px-3">Ônibus Confirmado</th><th class="py-2 px-3">Transnet</th><th class="py-2 px-3">GoSystem</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2.5 px-3 font-bold">Manhã · 204 Planalto</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">Liberado D-1</span></td>
+                <td class="py-2.5 px-3 font-mono font-bold">4118</td>
+                <td class="py-2.5 px-3">${demoCcoSent ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✓ TRN-2901</span>' : '<span class="text-slate-400">Aguardando</span>'}</td>
+                <td class="py-2.5 px-3">${demoCcoSent ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✓ GOS-2901</span>' : '<span class="text-slate-400">Aguardando</span>'}</td>
+              </tr>
+              <tr class="${conflito ? 'bg-red-50' : 'bg-emerald-50/40'}">
+                <td class="py-2.5 px-3 font-bold">Manhã · 305 Terminal</td>
+                <td class="py-2.5 px-3">${conflito ? '<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">⚠ 4127 Em Oficina</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✓ Reserva 4190 OK</span>'}</td>
+                <td class="py-2.5 px-3">
+                  <select onchange="demoCcoCarro=this.value; demoCcoSent=false; renderModalContent()" class="border border-slate-300 rounded-lg px-2 py-1 font-mono font-bold bg-white">
+                    <option value="4127" ${demoCcoCarro==='4127'?'selected':''}>4127 (Oficina)</option>
+                    <option value="4190" ${demoCcoCarro==='4190'?'selected':''}>4190 (Reserva OK)</option>
+                    <option value="4192" ${demoCcoCarro==='4192'?'selected':''}>4192 (Reserva OK)</option>
+                  </select>
+                </td>
+                <td class="py-2.5 px-3">${demoCcoSent ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✓ TRN-2902</span>' : '<span class="text-slate-400">Aguardando</span>'}</td>
+                <td class="py-2.5 px-3">${demoCcoSent ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">✓ GOS-2902</span>' : '<span class="text-slate-400">Aguardando</span>'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button onclick="if(demoCcoCarro==='4127'){alert('Troque o carro 4127 (Em Oficina) por um Reserva antes do aceite!'); return;} demoCcoSent=true; renderModalContent()" class="px-4 py-2 rounded-xl ${conflito ? 'bg-slate-300 text-slate-600' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} font-bold transition">
+            ${demoCcoSent ? '✓ Aceito & Enviado para Transnet + GoSystem' : '✓ Dar Aceite e Enviar (Transnet + GoSystem)'}
+          </button>
+          <a href="prototipo-cco-escala.html" class="text-emerald-700 font-bold hover:underline">Abrir Protótipo CCO Completo ↗</a>
+        </div>
       </div>
     `;
   }
