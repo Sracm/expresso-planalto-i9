@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma i9 · Módulo CCO (Escala, Turno &amp; Frota → Transnet + GoSystem)</title>
+  <style>
+    :root {
+      --navy-950: #061326;
+      --navy-900: #0B1F3A;
+      --navy-800: #122E54;
+      --blue-600: #1D63ED;
+      --blue-50: #EFF6FF;
+      --teal-600: #0D9488;
+      --teal-50: #F0FDFA;
+      --emerald-600: #059669;
+      --emerald-50: #ECFDF5;
+      --amber-600: #D97706;
+      --amber-50: #FFFBEB;
+      --red-600: #DC2626;
+      --red-50: #FEF2F2;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.4;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--teal-600);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--teal-600));
+      display: grid; place-items: center; font-weight: 900; font-size: 16px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 12px; color: #94A3B8; }
+
+    .status-chips { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .live-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(13, 148, 136, 0.22); color: #5EEAD4; border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+
+    .container { max-width: 1320px; margin: 22px auto; padding: 0 20px 40px; }
+
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy-900); color: var(--white); border-color: var(--navy-900);
+      box-shadow: 0 4px 14px rgba(11, 31, 58, 0.18);
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 16px 18px; border-top: 4px solid var(--blue-600);
+    }
+    .kpi-card.teal { border-top-color: var(--teal-600); }
+    .kpi-card.red { border-top-color: var(--red-600); }
+    .kpi-card.green { border-top-color: var(--emerald-600); }
+    .kpi-lbl { font-size: 11.5px; color: var(--slate-500); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--navy-900); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--slate-500); }
+
+    .panel {
+      background: var(--white); border: 1px solid var(--slate-200); border-radius: 14px;
+      padding: 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .panel-head h2 { font-size: 17px; color: var(--navy-900); }
+    .panel-head p { font-size: 12.5px; color: var(--slate-500); }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: none; border-radius: 9px; padding: 9px 15px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: filter 0.15s;
+    }
+    .btn:hover { filter: brightness(0.95); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--blue-600); color: var(--white); }
+    .btn-success { background: var(--emerald-600); color: var(--white); }
+    .btn-outline { background: var(--white); color: var(--navy-900); border: 1px solid var(--slate-200); }
+    .btn-danger { background: var(--red-600); color: var(--white); }
+
+    .filters {
+      display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    select, input[type="text"], input[type="date"] {
+      padding: 7px 10px; border: 1px solid var(--slate-200); border-radius: 8px;
+      font-size: 12.5px; color: var(--slate-900); background: var(--white);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; background: var(--slate-50); color: var(--slate-700);
+      padding: 10px; border-bottom: 2px solid var(--slate-200); font-size: 11.5px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    td { padding: 10px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+    tr.conflict-row { background: var(--red-50); }
+    tr.approved-row { background: #F7FEE7; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill.green { background: #D1FAE5; color: #065F46; }
+    .pill.blue { background: #DBEAFE; color: #1E40AF; }
+    .pill.red { background: #FEE2E2; color: #991B1B; }
+    .pill.amber { background: #FEF3C7; color: #92400E; }
+    .pill.gray { background: #E2E8F0; color: #334155; }
+
+    .banner {
+      padding: 12px 16px; border-radius: 10px; font-size: 12.5px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .banner.warn { background: var(--amber-50); border: 1px solid #FCD34D; color: #92400E; }
+    .banner.ok { background: var(--emerald-50); border: 1px solid #6EE7B7; color: #065F46; }
+
+    .hidden { display: none; }
+
+    .log-box {
+      margin-top: 16px; background: var(--navy-950); color: #E2E8F0;
+      border-radius: 10px; padding: 14px; font-family: Consolas, monospace; font-size: 12px;
+      max-height: 210px; overflow-y: auto;
+    }
+    .log-line { margin-bottom: 5px; }
+    .log-ts { color: #5EEAD4; margin-right: 8px; }
+    .bar-wrap { background: var(--slate-200); height: 12px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue-600), var(--teal-600)); }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">i9</div>
+    <div>
+      <h1>Plataforma i9 · Módulo CCO (Escala, Turno &amp; Frota)</h1>
+      <p>Expresso Planalto · Daniel (Cittati &amp; Operações) · Automação i9 → Transnet + GoSystem</p>
+    </div>
+  </div>
+  <div class="status-chips">
+    <a href="slides.html#slide-14" class="live-pill" style="text-decoration:none;background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.28);">← Voltar aos Slides</a>
+    <a href="index.html" class="live-pill" style="text-decoration:none;background:rgba(255,255,255,0.08);color:#CBD5E1;border-color:rgba(255,255,255,0.2);">Caderno</a>
+    <a href="plano-cco-escala.html" class="live-pill" style="text-decoration:none;background:rgba(255,255,255,0.08);color:#CBD5E1;border-color:rgba(255,255,255,0.2);">Plano CCO</a>
+    <span class="live-pill" id="manutBadge">● MANUTENÇÃO D-1 FECHADA (04:15)</span>
+    <span class="live-pill" style="background:rgba(29,99,237,0.22);color:#93C5FD;border-color:rgba(147,197,253,0.35);">ZERO WHATSAPP · ZERO EXCEL</span>
+  </div>
+</header>
+
+<main class="container">
+  <div class="kpi-grid">
+    <div class="kpi-card teal">
+      <div class="kpi-lbl">Frota Disponível (i9)</div>
+      <div class="kpi-val" id="kpiDisp">0 / 0</div>
+      <div class="kpi-sub" id="kpiDispPct">0% disponível para operação</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Liberados Encerramento D-1</div>
+      <div class="kpi-val" id="kpiD1">0</div>
+      <div class="kpi-sub">Publicados direto pela Manutenção</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-lbl">Conflitos de Frota</div>
+      <div class="kpi-val" id="kpiConflitos">0</div>
+      <div class="kpi-sub">Carros escalados em oficina</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-lbl">Envios Automáticos (2 ERPs)</div>
+      <div class="kpi-val" id="kpiEnvios">0 / 0</div>
+      <div class="kpi-sub">Transnet + GoSystem sincronizados</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('cco')">1. Conferência &amp; Aceite CCO (Daniel)</button>
+    <button class="tab-btn" onclick="switchTab('manutencao')">2. Visão Manutenção no i9 (Fim do Print)</button>
+    <button class="tab-btn" onclick="switchTab('indicadores')">3. Indicadores CCO Realtime</button>
+  </div>
+
+  <!-- TAB 1: CCO CONFERÊNCIA & ENVIO -->
+  <section id="tab-cco" class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Controle Automático de Escala, Turno e Ônibus Disponíveis</h2>
+        <p>Cruzamento automático Manutenção (i9) × Escala. Daniel apenas confere, resolve conflitos e aciona o envio duplo.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="sincronizarEscala()">↻ Sincronizar Escala Auto</button>
+        <button class="btn btn-success" id="btnAprovarTodos" onclick="aprovarEEnviarLote()">✓ Dar Aceite e Enviar (Transnet + GoSystem)</button>
+      </div>
+    </div>
+
+    <div id="alertBanner" class="banner warn"></div>
+
+    <div class="filters">
+      <label style="font-size:12px;font-weight:700;color:#475569;">Turno:</label>
+      <select id="filtroTurno" onchange="renderAll()">
+        <option value="TODOS">Todos os turnos</option>
+        <option value="MANHA">Manhã</option>
+        <option value="TARDE">Tarde</option>
+        <option value="NOITE">Noite</option>
+      </select>
+      <label style="font-size:12px;font-weight:700;color:#475569;">Somente conflitos:</label>
+      <input type="checkbox" id="filtroConflitos" onchange="renderAll()" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Turno</th>
+          <th>Linha / Tabela</th>
+          <th>Saída</th>
+          <th>Previsto</th>
+          <th>Status Manutenção (i9)</th>
+          <th>Ônibus Confirmado</th>
+          <th>Aceite CCO</th>
+          <th>Transnet</th>
+          <th>GoSystem</th>
+        </tr>
+      </thead>
+      <tbody id="ccoTableBody"></tbody>
+    </table>
+
+    <div class="log-box" id="logBox"></div>
+  </section>
+
+  <!-- TAB 2: MANUTENÇÃO NO i9 -->
+  <section id="tab-manutencao" class="panel hidden">
+    <div class="panel-head">
+      <div>
+        <h2>Lançamento da Manutenção no i9 (Substitui o Print no WhatsApp)</h2>
+        <p>Qualquer mudança feita aqui reflete instantaneamente na tela de conferência do Daniel (Supabase Realtime).</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="fecharEncerramentoD1()">✓ Publicar Encerramento D-1 para o CCO</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Prefixo</th>
+          <th>Garagem</th>
+          <th>Status Atual no i9</th>
+          <th>Observação da Oficina</th>
+          <th>Alterar Status (Realtime)</th>
+        </tr>
+      </thead>
+      <tbody id="manutTableBody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB 3: INDICADORES CCO -->
+  <section id="tab-indicadores" class="panel hidden">
+    <div class="panel-head">
+      <div>
+        <h2>Painel Automático de Indicadores CCO (Daniel)</h2>
+        <p>Alimentado em tempo real pela base unificada no Supabase — sem montar planilhas manuais.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
+      <div class="panel" style="background:var(--slate-50);">
+        <h3 style="font-size:14px;margin-bottom:8px;color:var(--navy-900);">Disponibilidade Operacional da Frota</h3>
+        <div id="indDispText" style="font-size:13px;color:var(--slate-700);"></div>
+        <div class="bar-wrap"><div class="bar-fill" id="indDispBar" style="width:0%"></div></div>
+      </div>
+      <div class="panel" style="background:var(--slate-50);">
+        <h3 style="font-size:14px;margin-bottom:8px;color:var(--navy-900);">Taxa de Integração Automática (Transnet + GoSystem)</h3>
+        <div id="indSyncText" style="font-size:13px;color:var(--slate-700);"></div>
+        <div class="bar-wrap"><div class="bar-fill" id="indSyncBar" style="width:0%;background:linear-gradient(90deg,#059669,#0D9488);"></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <h3 style="font-size:14px;margin-bottom:8px;color:var(--navy-900);">Resumo de Remanejamentos (Trocas por Manutenção)</h3>
+      <div id="indTrocas" style="font-size:13px;color:var(--slate-700);"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Base simulada em memória (espelha tabelas Supabase: frota_manutencao_disponibilidade + cco_escala_controle + cco_integracao_fila)
+  const frota = [
+    { prefixo: '4102', garagem: 'Matriz', status: 'DISPONIVEL', obs: 'Preventiva em dia' },
+    { prefixo: '4118', garagem: 'Matriz', status: 'LIBERADO_D1', obs: 'Freio concluído no encerramento D-1 (22:40)' },
+    { prefixo: '4127', garagem: 'Matriz', status: 'EM_MANUTENCAO', obs: 'Aguardando peça de suspensão' },
+    { prefixo: '4133', garagem: 'Filial Sul', status: 'DISPONIVEL', obs: 'Liberado p/ operação' },
+    { prefixo: '4145', garagem: 'Matriz', status: 'LIBERADO_D1', obs: 'Elétrica encerrada ontem às 23:10' },
+    { prefixo: '4151', garagem: 'Filial Sul', status: 'EM_MANUTENCAO', obs: 'Troca de embreagem em andamento' },
+    { prefixo: '4190', garagem: 'Matriz', status: 'RESERVA', obs: 'Carro reserva revisado e abastecido' },
+    { prefixo: '4192', garagem: 'Filial Sul', status: 'RESERVA', obs: 'Carro reserva pronto na garagem' }
+  ];
+
+  const escalas = [
+    { id: 1, turno: 'MANHA', linha: '101 · Centro / Sul', tabela: 'T-01', saida: '05:00', previsto: '4102', confirmado: '4102', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' },
+    { id: 2, turno: 'MANHA', linha: '204 · Planalto', tabela: 'T-02', saida: '05:15', previsto: '4118', confirmado: '4118', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' },
+    { id: 3, turno: 'MANHA', linha: '305 · Terminal', tabela: 'T-03', saida: '05:30', previsto: '4127', confirmado: '4127', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' },
+    { id: 4, turno: 'TARDE', linha: '108 · Expresso', tabela: 'T-04', saida: '13:00', previsto: '4133', confirmado: '4133', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' },
+    { id: 5, turno: 'TARDE', linha: '412 · Circular', tabela: 'T-05', saida: '13:20', previsto: '4145', confirmado: '4145', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' },
+    { id: 6, turno: 'NOITE', linha: '501 · Corujão', tabela: 'T-06', saida: '21:00', previsto: '4151', confirmado: '4151', aceite: 'AGUARDANDO_ACEITE', transnet: 'AGUARDANDO', gosystem: 'AGUARDANDO', protoT: '', protoG: '' }
+  ];
+
+  const logs = [];
+
+  function addLog(msg) {
+    const ts = new Date().toLocaleTimeString('pt-BR');
+    logs.unshift({ ts, msg });
+    const box = document.getElementById('logBox');
+    box.innerHTML = logs.map(l => `<div class="log-line"><span class="log-ts">[${l.ts}]</span>${l.msg}</div>`).join('');
+  }
+
+  function getStatusFrota(prefixo) {
+    const item = frota.find(f => f.prefixo === prefixo);
+    return item ? item.status : 'NAO_ENCONTRADO';
+  }
+
+  function getReservasDisponiveis() {
+    return frota.filter(f => f.status === 'RESERVA' || f.status === 'DISPONIVEL' || f.status === 'LIBERADO_D1');
+  }
+
+  function statusBadge(st) {
+    if (st === 'DISPONIVEL') return '<span class="pill green">Disponível</span>';
+    if (st === 'LIBERADO_D1') return '<span class="pill blue">Liberado D-1</span>';
+    if (st === 'RESERVA') return '<span class="pill gray">Reserva</span>';
+    if (st === 'EM_MANUTENCAO') return '<span class="pill red">⚠ Em Oficina</span>';
+    return '<span class="pill gray">N/D</span>';
+  }
+
+  function erpBadge(st, proto, id, destino) {
+    if (st === 'AGUARDANDO') return '<span class="pill gray">Aguardando Aceite</span>';
+    if (st === 'NA_FILA') return '<span class="pill amber">⏳ Na Fila (pgmq)</span>';
+    if (st === 'ENVIANDO') return '<span class="pill blue">⚙ Enviando...</span>';
+    if (st === 'ENVIADO') return `<span class="pill green" title="Protocolo ${proto}">✓ ${proto}</span>`;
+    return `<button class="btn btn-danger" style="padding:3px 8px;font-size:10.5px;" onclick="reenviarDestino(${id},'${destino}')">↻ Reenviar</button>`;
+  }
+
+  function trocarCarro(id, novoPrefixo) {
+    const row = escalas.find(e => e.id === id);
+    if (!row) return;
+    row.confirmado = novoPrefixo;
+    row.aceite = 'AGUARDANDO_ACEITE';
+    row.transnet = 'AGUARDANDO';
+    row.gosystem = 'AGUARDANDO';
+    addLog(`Daniel (CCO) ajustou linha ${row.linha}: prefixo ${row.previsto} → ${novoPrefixo}.`);
+    renderAll();
+  }
+
+  function alterarStatusManutencao(prefixo, novoStatus) {
+    const v = frota.find(f => f.prefixo === prefixo);
+    if (!v) return;
+    v.status = novoStatus;
+    addLog(`Manutenção (i9 Realtime) alterou prefixo ${prefixo} para ${novoStatus}. Tela do CCO atualizada sem WhatsApp.`);
+    renderAll();
+  }
+
+  function fecharEncerramentoD1() {
+    const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('manutBadge').textContent = `● MANUTENÇÃO D-1 PUBLICADA (${hora})`;
+    addLog(`Manutenção publicou fechamento D-1 no i9 às ${hora} (disponível em tempo real para o Daniel).`);
+    switchTab('cco');
+  }
+
+  function sincronizarEscala() {
+    addLog('Captura automática executada: Relatório de Escala sincronizado com a base de Manutenção no Supabase (0 planilhas usadas).');
+    renderAll();
+  }
+
+  function aprovarEEnviarLote() {
+    const conflitos = escalas.filter(e => getStatusFrota(e.confirmado) === 'EM_MANUTENCAO');
+    if (conflitos.length > 0) {
+      alert(`Existem ${conflitos.length} escala(s) ainda apontando para ônibus EM OFICINA (${conflitos.map(c => c.confirmado).join(', ')}). Selecione um ônibus reserva antes de dar o aceite!`);
+      return;
+    }
+
+    escalas.forEach((row, idx) => {
+      if (row.aceite !== 'APROVADO_CCO') {
+        row.aceite = 'APROVADO_CCO';
+        row.transnet = 'NA_FILA';
+        row.gosystem = 'NA_FILA';
+        dispararWorkerSimulado(row, 'transnet', 500 + idx * 250);
+        dispararWorkerSimulado(row, 'gosystem', 750 + idx * 280);
+      }
+    });
+    addLog('TRAVA DE ACEITE ACIONADA POR DANIEL: Lote congelado no Supabase e enfileirado em paralelo para TRANSNET e GOSYSTEM.');
+    renderAll();
+  }
+
+  function dispararWorkerSimulado(row, destino, delayMs) {
+    setTimeout(() => {
+      row[destino] = 'ENVIANDO';
+      renderAll();
+      setTimeout(() => {
+        const prefix = destino === 'transnet' ? 'TRN' : 'GOS';
+        const proto = `${prefix}-${20261229}-${String(row.id).padStart(3, '0')}`;
+        row[destino] = 'ENVIADO';
+        if (destino === 'transnet') row.protoT = proto;
+        else row.protoG = proto;
+        addLog(`Worker ${destino.toUpperCase()} concluiu linha ${row.linha} (carro ${row.confirmado}) → Protocolo ${proto}.`);
+        renderAll();
+      }, 650);
+    }, delayMs);
+  }
+
+  function reenviarDestino(id, destino) {
+    const row = escalas.find(e => e.id === id);
+    if (!row) return;
+    row[destino] = 'NA_FILA';
+    renderAll();
+    dispararWorkerSimulado(row, destino, 300);
+  }
+
+  function switchTab(name) {
+    ['cco', 'manutencao', 'indicadores'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+    });
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      const names = ['cco', 'manutencao', 'indicadores'];
+      b.classList.toggle('active', names[i] === name);
+    });
+  }
+
+  function renderAll() {
+    const totalFrota = frota.length;
+    const dispFrota = frota.filter(f => f.status !== 'EM_MANUTENCAO').length;
+    const libD1 = frota.filter(f => f.status === 'LIBERADO_D1').length;
+    const conflitosAbertos = escalas.filter(e => getStatusFrota(e.confirmado) === 'EM_MANUTENCAO').length;
+    const totalJobs = escalas.length * 2;
+    const concluidos = escalas.reduce((acc, e) => acc + (e.transnet === 'ENVIADO' ? 1 : 0) + (e.gosystem === 'ENVIADO' ? 1 : 0), 0);
+    const pctDisp = Math.round((dispFrota / totalFrota) * 100);
+    const pctSync = Math.round((concluidos / totalJobs) * 100);
+
+    document.getElementById('kpiDisp').textContent = `${dispFrota} / ${totalFrota}`;
+    document.getElementById('kpiDispPct').textContent = `${pctDisp}% disponível para operação`;
+    document.getElementById('kpiD1').textContent = `+${libD1}`;
+    document.getElementById('kpiConflitos').textContent = conflitosAbertos;
+    document.getElementById('kpiEnvios').textContent = `${concluidos} / ${totalJobs}`;
+
+    const banner = document.getElementById('alertBanner');
+    if (conflitosAbertos > 0) {
+      banner.className = 'banner warn';
+      banner.innerHTML = `<div><strong>⚠ Atenção Daniel:</strong> ${conflitosAbertos} escala(s) com ônibus previsto em oficina. Troque o prefixo confirmado por um carro disponível/reserva na tabela abaixo para liberar o envio automático.</div><span class="pill red">${conflitosAbertos} conflito(s)</span>`;
+    } else {
+      banner.className = 'banner ok';
+      banner.innerHTML = `<div><strong>✓ Escala 100% compatível com a Manutenção D-1:</strong> Nenhum carro em oficina escalado. Pronto para dar o Aceite e disparar automaticamente para Transnet e GoSystem.</div><span class="pill green">Pronto p/ Envio</span>`;
+    }
+
+    // Tabela CCO
+    const turnoFiltro = document.getElementById('filtroTurno').value;
+    const soConflitos = document.getElementById('filtroConflitos').checked;
+    const opcoesDisponiveis = getReservasDisponiveis();
+
+    const rowsHtml = escalas
+      .filter(e => turnoFiltro === 'TODOS' || e.turno === turnoFiltro)
+      .filter(e => !soConflitos || getStatusFrota(e.confirmado) === 'EM_MANUTENCAO')
+      .map(e => {
+        const stConfirmado = getStatusFrota(e.confirmado);
+        const stPrevisto = getStatusFrota(e.previsto);
+        const emConflito = stConfirmado === 'EM_MANUTENCAO';
+        const rowClass = emConflito ? 'conflict-row' : (e.aceite === 'APROVADO_CCO' ? 'approved-row' : '');
+        const options = [
+          `<option value="${e.previsto}" ${e.confirmado === e.previsto ? 'selected' : ''}>${e.previsto} (${stPrevisto})</option>`,
+          ...opcoesDisponiveis
+            .filter(v => v.prefixo !== e.previsto)
+            .map(v => `<option value="${v.prefixo}" ${e.confirmado === v.prefixo ? 'selected' : ''}>${v.prefixo} (${v.status})</option>`)
+        ].join('');
+
+        return `
+          <tr class="${rowClass}">
+            <td><strong>${e.turno}</strong></td>
+            <td><strong>${e.linha}</strong> <span style="color:#64748B;">(${e.tabela})</span></td>
+            <td>${e.saida}</td>
+            <td><strong>${e.previsto}</strong></td>
+            <td>${statusBadge(stConfirmado)}</td>
+            <td>
+              <select onchange="trocarCarro(${e.id}, this.value)" ${e.aceite === 'APROVADO_CCO' ? 'disabled' : ''}>
+                ${options}
+              </select>
+            </td>
+            <td>${e.aceite === 'APROVADO_CCO' ? '<span class="pill green">✓ Aceito</span>' : '<span class="pill amber">Pendente</span>'}</td>
+            <td>${erpBadge(e.transnet, e.protoT, e.id, 'transnet')}</td>
+            <td>${erpBadge(e.gosystem, e.protoG, e.id, 'gosystem')}</td>
+          </tr>
+        `;
+      }).join('');
+    document.getElementById('ccoTableBody').innerHTML = rowsHtml;
+
+    // Tabela Manutenção
+    document.getElementById('manutTableBody').innerHTML = frota.map(v => `
+      <tr>
+        <td><strong>${v.prefixo}</strong></td>
+        <td>${v.garagem}</td>
+        <td>${statusBadge(v.status)}</td>
+        <td>${v.obs}</td>
+        <td>
+          <select onchange="alterarStatusManutencao('${v.prefixo}', this.value)">
+            <option value="DISPONIVEL" ${v.status === 'DISPONIVEL' ? 'selected' : ''}>Disponível</option>
+            <option value="LIBERADO_D1" ${v.status === 'LIBERADO_D1' ? 'selected' : ''}>Liberado D-1</option>
+            <option value="RESERVA" ${v.status === 'RESERVA' ? 'selected' : ''}>Reserva</option>
+            <option value="EM_MANUTENCAO" ${v.status === 'EM_MANUTENCAO' ? 'selected' : ''}>Em Oficina</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+
+    // Indicadores CCO
+    document.getElementById('indDispText').textContent = `${dispFrota} de ${totalFrota} ônibus disponíveis (${pctDisp}%) · ${libD1} liberados no encerramento D-1.`;
+    document.getElementById('indDispBar').style.width = `${pctDisp}%`;
+    document.getElementById('indSyncText').textContent = `${concluidos} de ${totalJobs} lançamentos automáticos concluídos em Transnet + GoSystem (${pctSync}%).`;
+    document.getElementById('indSyncBar').style.width = `${pctSync}%`;
+
+    const trocas = escalas.filter(e => e.confirmado !== e.previsto);
+    document.getElementById('indTrocas').innerHTML = trocas.length === 0
+      ? 'Nenhuma troca de veículo registrada até o momento.'
+      : trocas.map(t => `• Linha <strong>${t.linha}</strong> (${t.turno}): previsto <strong>${t.previsto}</strong> substituído por <strong>${t.confirmado}</strong>`).join('<br>');
+  }
+
+  addLog('Sistema i9 iniciado: Disponibilidade da Manutenção D-1 e Relatório de Escala carregados automaticamente (zero WhatsApp / zero Excel).');
+  renderAll();
+</script>
+</body>
+</html>
