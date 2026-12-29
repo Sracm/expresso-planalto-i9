@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano de Melhoria CCO (Daniel) — i9 → Transnet + GoSystem · Expresso Planalto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #eef3f9; color: #0b1f3a; }
+    .navy-hero {
+      background:
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.24), transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.22), transparent 45%),
+        linear-gradient(135deg, #07152b 0%, #0b2244 55%, #0d2b57 100%);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-teal-500 text-white font-black text-xs flex items-center justify-center shadow-sm">C1</div>
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wide text-slate-900">Expresso Planalto · Módulo CCO (Daniel)</div>
+          <div class="text-[11px] text-slate-500">Cittati, Operações &amp; CCO Indicadores · i9 → Transnet + GoSystem</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 font-bold transition">← Caderno Executivo</a>
+        <a href="slides.html#slide-14" class="px-2.5 py-1.5 rounded-lg bg-[#0b2244] text-white hover:bg-blue-800 font-bold transition">Slides (Slide 14) ↗</a>
+        <a href="plano-rpa-atestados.html" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 font-bold transition">🤖 Projeto RPA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6 pb-16">
+    <!-- HERO -->
+    <section class="navy-hero rounded-3xl p-6 sm:p-8 text-white shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-emerald-200 text-xs font-bold uppercase tracking-wider">Reunião 28–29/12 · Daniel (CCO / Cittati) · Iniciativa C1</span>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-cyan-200 text-xs font-semibold">Zero WhatsApp · Zero Excel · Zero Redigitação</span>
+      </div>
+      <div class="space-y-2 max-w-3xl">
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+          Plano de Melhoria &amp; Automação:
+          <span class="text-emerald-300">Escala, Turno e Frota Disponível no i9 → Transnet + GoSystem</span>
+        </h1>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          Elimina 100% o print da Manutenção no grupo de WhatsApp, o controle manual em Excel e a dupla redigitação no GoSystem e no Transnet — unificando Manutenção D-1, Escala, Conferência com Trava de Aceite do Daniel e Disparo Duplo Automático dentro da Plataforma i9 (Supabase).
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2">
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><div class="text-slate-300">Manutenção → CCO</div><div class="text-base font-black text-emerald-300 mt-0.5">Realtime no i9</div></div>
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><div class="text-slate-300">Planilha Excel</div><div class="text-base font-black text-white mt-0.5">100% Eliminada</div></div>
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><div class="text-slate-300">Envio pós-Aceite</div><div class="text-base font-black text-cyan-300 mt-0.5">Transnet + GoSystem</div></div>
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15"><div class="text-slate-300">CCO Indicadores</div><div class="text-base font-black text-amber-300 mt-0.5">Painel Automático</div></div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="setTab('plano')" id="btn-plano" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition">1. Plano AS-IS → TO-BE</button>
+      <button onclick="setTab('simulador')" id="btn-simulador" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition">2. Simulador Tela CCO (Daniel)</button>
+      <button onclick="setTab('manutencao')" id="btn-manutencao" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition">3. Visão Manutenção D-1 (i9)</button>
+      <button onclick="setTab('roadmap')" id="btn-roadmap" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition">4. Roadmap &amp; Validações</button>
+    </div>
+
+    <!-- TAB 1: PLANO -->
+    <section id="tab-plano" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+        <div class="bg-white rounded-2xl border border-red-200 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-red-900">✕ Cenário Atual (AS-IS — 4 Quebras Manuais)</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">Gargalo Diário</span>
+          </div>
+          <ol class="space-y-2.5 text-slate-700 leading-relaxed">
+            <li class="p-3 rounded-xl bg-red-50/70 border border-red-100"><strong>1. Print no Grupo de WhatsApp:</strong> A Manutenção já lança tudo no i9, mas tira um print (ônibus disponíveis + encerramento da manutenção D-1) e envia no grupo.</li>
+            <li class="p-3 rounded-xl bg-red-50/70 border border-red-100"><strong>2. Extração Manual da Escala:</strong> Daniel baixa manualmente o relatório de escala para cruzar com os carros recebidos no print.</li>
+            <li class="p-3 rounded-xl bg-red-50/70 border border-red-100"><strong>3. Planilha Excel Paralela:</strong> Preenche manualmente um controle em Excel consolidando escala, turno e veículos disponíveis.</li>
+            <li class="p-3 rounded-xl bg-red-50/70 border border-red-100"><strong>4. Dupla Redigitação (GoSystem + Transnet):</strong> Usando o Excel como ponte, redigita tudo manualmente no GoSystem e depois novamente no Transnet.</li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-emerald-200 p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-emerald-900">✓ Processo Automatizado (TO-BE — 100% i9)</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold">Fluxo Contínuo</span>
+          </div>
+          <ol class="space-y-2.5 text-slate-800 leading-relaxed">
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><strong>1. Manutenção fecha direto no i9:</strong> Disponibilidade de frota e encerramento D-1 publicados em tempo real no Supabase (fim do print e do WhatsApp).</li>
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><strong>2. Escala Automática + Cruzamento:</strong> Captura agendada da escala cruza automaticamente Escala × Turno × Manutenção e destaca conflitos de oficina (fim do Excel).</li>
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><strong>3. Tela CCO &amp; Trava de Aceite (Daniel):</strong> Tela já nasce pré-preenchida; Daniel apenas confere, ajusta eventual troca por reserva e dá o Aceite.</li>
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><strong>4. Disparo Automático Duplo:</strong> Botão único <strong>"Enviar"</strong> enfileira (<code>FOR UPDATE SKIP LOCKED</code>) lançamentos paralelos no <strong>Transnet</strong> e no <strong>GoSystem</strong> (API ou RPA Playwright) + gera <strong>Indicadores CCO Realtime</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3">Ganho Direto para Daniel (CCO Indicadores) e Operações</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900">Consistência 100% entre ERPs</strong><p class="text-slate-600 mt-1">Transnet e GoSystem recebem exatamente o mesmo lote aprovado pelo Daniel, sem divergência de prefixo ou turno.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900">Alertas de Conflito Antes da Saída</strong><p class="text-slate-600 mt-1">Se um ônibus escalado ainda está na oficina, o i9 trava o envio e já sugere a lista de carros reservas disponíveis.</p></div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900">Indicadores CCO sem Retrabalho</strong><p class="text-slate-600 mt-1">% disponibilidade de frota, pontualidade do encerramento D-1 da manutenção e trocas por turno gerados automaticamente.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SIMULADOR CCO -->
+    <section id="tab-simulador" class="hidden space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 border-t-4 border-t-teal-600"><div class="text-slate-500 font-bold uppercase">Frota Disponível</div><div id="kpiDisp" class="text-2xl font-black text-slate-900 mt-1">0/0</div><div id="kpiDispPct" class="text-slate-500 mt-0.5">0%</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 border-t-4 border-t-blue-600"><div class="text-slate-500 font-bold uppercase">Liberados D-1</div><div id="kpiD1" class="text-2xl font-black text-blue-700 mt-1">+0</div><div class="text-slate-500 mt-0.5">Encerramento Manutenção</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 border-t-4 border-t-red-600"><div class="text-slate-500 font-bold uppercase">Conflitos de Frota</div><div id="kpiConflitos" class="text-2xl font-black text-red-600 mt-1">0</div><div class="text-slate-500 mt-0.5">Carros em oficina na escala</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 border-t-4 border-t-emerald-600"><div class="text-slate-500 font-bold uppercase">Envios (2 ERPs)</div><div id="kpiEnvios" class="text-2xl font-black text-emerald-700 mt-1">0/0</div><div class="text-slate-500 mt-0.5">Transnet + GoSystem</div></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Tela de Conferência &amp; Aceite CCO — Daniel (Substitui o Excel)</h2>
+            <p class="text-slate-500">Resolva os carros em oficina trocando por um ônibus reserva disponível e clique em <strong>Dar Aceite e Enviar</strong>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filtroTurno" onchange="renderSim()" class="border border-slate-200 rounded-xl px-3 py-2 font-semibold bg-slate-50">
+              <option value="TODOS">Todos os turnos</option>
+              <option value="MANHA">Manhã</option>
+              <option value="TARDE">Tarde</option>
+              <option value="NOITE">Noite</option>
+            </select>
+            <button onclick="aprovarEEnviar()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition shadow-sm">✓ Dar Aceite e Enviar (Transnet + GoSystem)</button>
+          </div>
+        </div>
+
+        <div id="alertBanner" class="p-3.5 rounded-xl font-medium"></div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+              <tr>
+                <th class="py-2.5 px-3">Turno</th>
+                <th class="py-2.5 px-3">Linha / Tabela</th>
+                <th class="py-2.5 px-3">Previsto</th>
+                <th class="py-2.5 px-3">Status Manutenção (i9)</th>
+                <th class="py-2.5 px-3">Ônibus Confirmado</th>
+                <th class="py-2.5 px-3">Aceite CCO</th>
+                <th class="py-2.5 px-3">Transnet</th>
+                <th class="py-2.5 px-3">GoSystem</th>
+              </tr>
+            </thead>
+            <tbody id="ccoBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="logBox" class="p-3.5 rounded-xl bg-[#07152b] text-slate-200 font-mono text-[11.5px] max-h-44 overflow-y-auto space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VISÃO MANUTENÇÃO -->
+    <section id="tab-manutencao" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Visão da Manutenção no i9 (Fim do Print no WhatsApp)</h2>
+          <p class="text-slate-500">Altere o status de qualquer veículo abaixo — a atualização reflete na hora na aba do Daniel.</p>
+        </div>
+        <button onclick="publicarD1()" class="px-4 py-2 rounded-xl bg-[#0b2244] hover:bg-blue-800 text-white font-bold transition">✓ Publicar Encerramento D-1 para o CCO</button>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+            <tr><th class="py-2.5 px-3">Prefixo</th><th class="py-2.5 px-3">Garagem</th><th class="py-2.5 px-3">Status no i9</th><th class="py-2.5 px-3">Observação Oficina</th><th class="py-2.5 px-3">Alterar (Realtime)</th></tr>
+          </thead>
+          <tbody id="manutBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: ROADMAP & VALIDAÇÕES -->
+    <section id="tab-roadmap" class="hidden space-y-4 text-xs">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-sm">
+          <h2 class="text-base font-extrabold text-slate-900">Fases de Implantação (C1)</h2>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-blue-700">FASE 1 — Mapeamento Fino:</strong> Coletar 1 relatório real de escala, Excel atual do Daniel e telas/APIs do GoSystem e Transnet.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-blue-700">FASE 2 — Módulo CCO no i9:</strong> Conectar Manutenção D-1 em tempo real + carga automática da escala + tela de conferência e Aceite (fim WhatsApp e Excel).</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-blue-700">FASE 3 — Conectores Transnet + GoSystem:</strong> Fila atômica Supabase + workers independentes (API ou RPA Playwright) com homologação assistida com o Daniel.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-blue-700">FASE 4 — Indicadores CCO Realtime:</strong> Dashboards de disponibilidade, SLA da manutenção D-1 e trocas por turno.</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 space-y-3 shadow-sm">
+          <h2 class="text-base font-extrabold text-amber-950">5 Pontos para Validar com Daniel / TI</h2>
+          <ul class="space-y-2 text-slate-700 leading-relaxed">
+            <li class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100"><strong>1. Origem da escala:</strong> Sistema exato (Cittati, Transnet ou outro) e formato (API, CSV, Excel ou PDF).</li>
+            <li class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100"><strong>2. Campos por destino:</strong> Quais campos são idênticos e quais são exclusivos entre GoSystem e Transnet.</li>
+            <li class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100"><strong>3. API vs. RPA:</strong> Verificar se GoSystem ou Transnet liberam API ou se ambos rodam via RPA Playwright.</li>
+            <li class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100"><strong>4. Janela de corte:</strong> Fechamento diário único ou por turno, e horário-limite da Manutenção D-1.</li>
+            <li class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100"><strong>5. Troca no meio do turno:</strong> Permitir retificação no i9 com reenvio automático da alteração aos dois sistemas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const frota = [
+    { prefixo: '4102', garagem: 'Matriz', status: 'DISPONIVEL', obs: 'Preventiva em dia' },
+    { prefixo: '4118', garagem: 'Matriz', status: 'LIBERADO_D1', obs: 'Freio encerrado D-1 às 22:40' },
+    { prefixo: '4127', garagem: 'Matriz', status: 'EM_MANUTENCAO', obs: 'Aguardando peça de suspensão' },
+    { prefixo: '4133', garagem: 'Filial Sul', status: 'DISPONIVEL', obs: 'Liberado p/ operação' },
+    { prefixo: '4145', garagem: 'Matriz', status: 'LIBERADO_D1', obs: 'Elétrica encerrada D-1 às 23:10' },
+    { prefixo: '4151', garagem: 'Filial Sul', status: 'EM_MANUTENCAO', obs: 'Troca de embreagem em andamento' },
+    { prefixo: '4190', garagem: 'Matriz', status: 'RESERVA', obs: 'Reserva pronto e revisado' },
+    { prefixo: '4192', garagem: 'Filial Sul', status: 'RESERVA', obs: 'Reserva disponível na garagem' },
+  ];
+
+  const escalas = [
+    { id: 1, turno: 'MANHA', linha: '101 · Centro/Sul', tabela: 'T-01', previsto: '4102', confirmado: '4102', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+    { id: 2, turno: 'MANHA', linha: '204 · Planalto', tabela: 'T-02', previsto: '4118', confirmado: '4118', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+    { id: 3, turno: 'MANHA', linha: '305 · Terminal', tabela: 'T-03', previsto: '4127', confirmado: '4127', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+    { id: 4, turno: 'TARDE', linha: '108 · Expresso', tabela: 'T-04', previsto: '4133', confirmado: '4133', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+    { id: 5, turno: 'TARDE', linha: '412 · Circular', tabela: 'T-05', previsto: '4145', confirmado: '4145', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+    { id: 6, turno: 'NOITE', linha: '501 · Corujão', tabela: 'T-06', previsto: '4151', confirmado: '4151', aceite: false, trn: 'WAIT', gos: 'WAIT', pT: '', pG: '' },
+  ];
+
+  const logs = [];
+  function log(msg) {
+    const ts = new Date().toLocaleTimeString('pt-BR');
+    logs.unshift(`[${ts}] ${msg}`);
+    document.getElementById('logBox').innerHTML = logs.map(l => `<div><span class="text-teal-300">${l.slice(0,10)}</span> ${l.slice(11)}</div>`).join('');
+  }
+
+  function stFrota(p) { return (frota.find(f => f.prefixo === p) || {}).status || 'N/D'; }
+  function pillFrota(st) {
+    if (st === 'DISPONIVEL') return '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Disponível</span>';
+    if (st === 'LIBERADO_D1') return '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">Liberado D-1</span>';
+    if (st === 'RESERVA') return '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 font-bold">Reserva</span>';
+    return '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">⚠ Em Oficina</span>';
+  }
+  function pillErp(st, proto) {
+    if (st === 'WAIT') return '<span class="text-slate-400">Aguardando</span>';
+    if (st === 'QUEUE') return '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⏳ Na Fila</span>';
+    if (st === 'RUN') return '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">⚙ Enviando</span>';
+    return `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✓ ${proto}</span>`;
+  }
+
+  function setTab(name) {
+    ['plano', 'simulador', 'manutencao', 'roadmap'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      const b = document.getElementById('btn-' + t);
+      b.className = t === name
+        ? 'tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#0b2244] text-white shadow-sm transition'
+        : 'tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+    });
+  }
+
+  function trocar(id, val) {
+    const r = escalas.find(e => e.id === id);
+    r.confirmado = val; r.aceite = false; r.trn = 'WAIT'; r.gos = 'WAIT';
+    log(`Daniel alterou ${r.linha}: ${r.previsto} → ${val}.`);
+    renderSim();
+  }
+
+  function mudarFrota(prefixo, st) {
+    const f = frota.find(x => x.prefixo === prefixo);
+    f.status = st;
+    log(`Manutenção (i9 Realtime) mudou prefixo ${prefixo} para ${st}.`);
+    renderSim();
+  }
+
+  function publicarD1() {
+    log('Manutenção publicou encerramento D-1 no i9 (zero print / zero WhatsApp).');
+    setTab('simulador');
+  }
+
+  function aprovarEEnviar() {
+    const conf = escalas.filter(e => stFrota(e.confirmado) === 'EM_MANUTENCAO');
+    if (conf.length) {
+      alert(`Troque os ônibus em oficina (${conf.map(c => c.confirmado).join(', ')}) por carros disponíveis/reserva antes de dar o aceite!`);
+      return;
+    }
+    log('ACEITE DO DANIEL REGISTRADO: Enfileirando envios paralelos para TRANSNET e GOSYSTEM...');
+    escalas.forEach((e, idx) => {
+      if (!e.aceite) {
+        e.aceite = true; e.trn = 'QUEUE'; e.gos = 'QUEUE';
+        setTimeout(() => { e.trn = 'RUN'; renderSim(); setTimeout(() => { e.trn = 'OK'; e.pT = `TRN-29${String(e.id).padStart(2,'0')}`; log(`Transnet OK: ${e.linha} (carro ${e.confirmado}) → ${e.pT}`); renderSim(); }, 500); }, 350 + idx * 180);
+        setTimeout(() => { e.gos = 'RUN'; renderSim(); setTimeout(() => { e.gos = 'OK'; e.pG = `GOS-29${String(e.id).padStart(2,'0')}`; log(`GoSystem OK: ${e.linha} (carro ${e.confirmado}) → ${e.pG}`); renderSim(); }, 550); }, 500 + idx * 200);
+      }
+    });
+    renderSim();
+  }
+
+  function renderSim() {
+    const disp = frota.filter(f => f.status !== 'EM_MANUTENCAO').length;
+    const d1 = frota.filter(f => f.status === 'LIBERADO_D1').length;
+    const conf = escalas.filter(e => stFrota(e.confirmado) === 'EM_MANUTENCAO').length;
+    const okJobs = escalas.reduce((a, e) => a + (e.trn === 'OK' ? 1 : 0) + (e.gos === 'OK' ? 1 : 0), 0);
+    document.getElementById('kpiDisp').textContent = `${disp} / ${frota.length}`;
+    document.getElementById('kpiDispPct').textContent = `${Math.round(disp / frota.length * 100)}% disponível`;
+    document.getElementById('kpiD1').textContent = `+${d1}`;
+    document.getElementById('kpiConflitos').textContent = conf;
+    document.getElementById('kpiEnvios').textContent = `${okJobs} / ${escalas.length * 2}`;
+
+    const banner = document.getElementById('alertBanner');
+    if (conf > 0) {
+      banner.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-medium';
+      banner.innerHTML = `<strong>⚠ Atenção Daniel:</strong> ${conf} escala(s) com carro em oficina. Selecione um carro reserva/disponível na coluna "Ônibus Confirmado" para liberar o envio automático.`;
+    } else {
+      banner.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium';
+      banner.innerHTML = `<strong>✓ Tudo certo com a frota D-1:</strong> Nenhum conflito aberto. Clique em <strong>Dar Aceite e Enviar</strong> para gravar automaticamente no Transnet e no GoSystem.`;
+    }
+
+    const tf = document.getElementById('filtroTurno').value;
+    const disponiveis = frota.filter(f => f.status !== 'EM_MANUTENCAO');
+    document.getElementById('ccoBody').innerHTML = escalas
+      .filter(e => tf === 'TODOS' || e.turno === tf)
+      .map(e => {
+        const st = stFrota(e.confirmado);
+        const emConf = st === 'EM_MANUTENCAO';
+        const opts = [
+          `<option value="${e.previsto}" ${e.confirmado===e.previsto?'selected':''}>${e.previsto} (${stFrota(e.previsto)})</option>`,
+          ...disponiveis.filter(v => v.prefixo !== e.previsto).map(v => `<option value="${v.prefixo}" ${e.confirmado===v.prefixo?'selected':''}>${v.prefixo} (${v.status})</option>`)
+        ].join('');
+        return `
+          <tr class="${emConf ? 'bg-red-50/70' : e.aceite ? 'bg-emerald-50/35' : ''}">
+            <td class="py-2.5 px-3 font-bold">${e.turno}</td>
+            <td class="py-2.5 px-3"><strong>${e.linha}</strong> <span class="text-slate-400">(${e.tabela})</span></td>
+            <td class="py-2.5 px-3 font-mono font-bold">${e.previsto}</td>
+            <td class="py-2.5 px-3">${pillFrota(st)}</td>
+            <td class="py-2.5 px-3"><select onchange="trocar(${e.id}, this.value)" ${e.aceite?'disabled':''} class="border border-slate-300 rounded-lg px-2 py-1 font-mono font-bold bg-white">${opts}</select></td>
+            <td class="py-2.5 px-3">${e.aceite ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✓ Aceito</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Pendente</span>'}</td>
+            <td class="py-2.5 px-3">${pillErp(e.trn, e.pT)}</td>
+            <td class="py-2.5 px-3">${pillErp(e.gos, e.pG)}</td>
+          </tr>
+        `;
+      }).join('');
+
+    document.getElementById('manutBody').innerHTML = frota.map(f => `
+      <tr>
+        <td class="py-2.5 px-3 font-mono font-bold">${f.prefixo}</td>
+        <td class="py-2.5 px-3">${f.garagem}</td>
+        <td class="py-2.5 px-3">${pillFrota(f.status)}</td>
+        <td class="py-2.5 px-3 text-slate-600">${f.obs}</td>
+        <td class="py-2.5 px-3">
+          <select onchange="mudarFrota('${f.prefixo}', this.value)" class="border border-slate-300 rounded-lg px-2 py-1 font-semibold bg-white">
+            <option value="DISPONIVEL" ${f.status==='DISPONIVEL'?'selected':''}>Disponível</option>
+            <option value="LIBERADO_D1" ${f.status==='LIBERADO_D1'?'selected':''}>Liberado D-1</option>
+            <option value="RESERVA" ${f.status==='RESERVA'?'selected':''}>Reserva</option>
+            <option value="EM_MANUTENCAO" ${f.status==='EM_MANUTENCAO'?'selected':''}>Em Oficina</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  setTab('simulador');
+  log('i9 carregado: Manutenção D-1 e Escala sincronizadas automaticamente (zero WhatsApp / zero Excel).');
+  renderSim();
+</script>
+</body>
+</html>
